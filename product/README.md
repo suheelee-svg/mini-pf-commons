@@ -1,15 +1,16 @@
 # Product
 
-PM팀이 관리하는 기획 문서 모음입니다.
+PM팀이 관리하는 기획 문서 모음입니다.  
+PMチームが管理する企画ドキュメントのまとめです。
 
-## 구조
+## 구조 / 構造
 
 ```
 product/
-├── prd/       # 기능별 PRD (Product Requirements Document)
-└── policy/    # 공통 기능 정책 (수수료, 권한, 약관 등)
+├── prd/       # 기능별 PRD / 機能別PRD
+└── policy/    # 공통 기능 정책 (수수료, 권한, 약관 등) / 共通機能ポリシー（手数料、権限、利用規約など）
 ```
 
-## 담당
+## 담당 / 担当
 
-PM팀 (@kyungmin-chune)
+PM팀 / PMチーム (@kyungmin-chune)
