@@ -32,12 +32,11 @@
 ---
 title: 문서 제목 / ドキュメントタイトル
 owner: 담당자 GitLab ID / 担当者のGitLab ID
-status: draft | review | approved
 last_updated: YYYY-MM-DD
 ---
 ```
 
-- `approved` 문서만 팀 전체 공유 기준으로 사용 / `approved`のドキュメントのみチーム全体の参照基準として使用
+- 이 레포에 올리는 문서는 승인 완료된 것만 / このリポジトリに上げるドキュメントは承認済みのもののみ
 - `last_updated`는 내용 변경 시 반드시 갱신 / `last_updated`は内容変更時に必ず更新
 
 ---
