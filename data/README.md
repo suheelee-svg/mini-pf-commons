@@ -31,14 +31,19 @@ data/
 
 ```
 Data팀 분석 완료 (→ wiki 업데이트, optional)
+Dataチーム分析完了 (→ wiki更新, optional)
        ↓
 Data팀이 담당 폴더에 직접 push (main)
+Dataチームが担当フォルダに直接push (main)
        ↓
 GitHub Actions → Slack 자동 알림 (변경 내용 포함)
+GitHub Actions → Slack自動通知（変更内容を含む）
        ↓
 프로젝트 담당 PM 확인
+プロジェクト担当PM確認
        ↓
 프로젝트 담당 PM이 Claude에게 요청 → pm2-dashboard 업데이트
+プロジェクト担당PMがClaudeに依頼 → pm2-dashboard更新
 ```
 
 > 각자 담당 폴더는 본인이 직접 push합니다. PM merge 대기 없이 독립적으로 운영합니다.  
