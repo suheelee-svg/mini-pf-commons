@@ -25,7 +25,7 @@ data/
 | Data팀 / Dataチーム | `release-impact.json` — 릴리즈 효과 분석 결과 / リリース効果分析結果 |
 | Data팀 / Dataチーム | `kpi/` — 데이터 분석을 위한 테이블 정보 / データ分析のためのテーブル情報 |
 | Data팀 / Dataチーム | `queries/` — 데이터 분석 활용 정보 및 참고 쿼리 / データ分析活用情報および参考クエリ |
-| 프로젝트 담당 PM | Slack 알림 확인 후 dashboard 업데이트 요청 / Slack通知確認後にdashboard更新依頼 |
+| 프로젝트 담당 PM | push 확인 후 dashboard 업데이트 요청 / push確認後にdashboard更新依頼 |
 
 ## 운영 Flow / 運用フロー
 
@@ -36,11 +36,8 @@ Dataチーム分析完了 (→ wiki更新, optional)
 Data팀이 담당 폴더에 직접 push (main)
 Dataチームが担当フォルダに直接push (main)
        ↓
-GitHub Actions → Slack 자동 알림 (변경 내용 포함)
-GitHub Actions → Slack自動通知（変更内容を含む）
-       ↓
-프로젝트 담당 PM 확인
-プロジェクト担当PM確認
+프로젝트 담당 PM이 push 확인
+プロジェクト担当PMがpushを確認
        ↓
 프로젝트 담당 PM이 Claude에게 요청 → pm2-dashboard 업데이트
 プロジェクト担당PMがClaudeに依頼 → pm2-dashboard更新
