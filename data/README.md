@@ -1,30 +1,33 @@
 # data
 
-MINI PF와 Data팀이 함께 MINI 서비스의 공식 분석 데이터를 축적하는 폴더입니다.
-Data팀이 분석한 릴리즈 효과, 테이블 정보, 참고 쿼리 등을 한 곳에서 관리하고,
-이를 기반으로 [MINI PF Dashboard](https://mini-pf-dashboard.website.line-apps-dev.com/#release-impact)를 함께 만들어나갑니다.
+MINI PF와 Data팀이 함께 MINI 서비스의 공식 분석 데이터를 축적하는 폴더입니다.  
+MINI PFとDataチームが共同でMINIサービスの公式分析データを蓄積するフォルダです。
 
-> **주의:** Raw Data는 PIA/DD 이슈가 있으므로, **분석 결과 및 통계성 데이터만** 업로드합니다.
+이를 기반으로 [MINI PF Dashboard](https://mini-pf-dashboard.website.line-apps-dev.com/#release-impact)를 함께 만들어나갑니다.  
+これをもとに[MINI PF Dashboard](https://mini-pf-dashboard.website.line-apps-dev.com/#release-impact)を共同で構築していきます。
 
-## 폴더 구조
+> **주의 / 注意:** Raw Data는 PIA/DD 이슈가 있으므로, **분석 결과 및 통계성 데이터만** 업로드합니다.  
+> Raw DataはPIA/DDの問題があるため、**分析結果および統計データのみ**アップロードします。
+
+## 구조 / 構造
 
 ```
 data/
-├── release-impact.json   ← 릴리즈별 효과 분석 수치
-├── kpi/                  ← 데이터 분석을 위한 테이블 정보
-└── queries/              ← 데이터 분석 활용 정보 및 참고 쿼리
+├── release-impact.json   ← 릴리즈별 효과 분석 수치 / リリース別効果分析数値
+├── kpi/                  ← 데이터 분석을 위한 테이블 정보 / データ分析のためのテーブル情報
+└── queries/              ← 데이터 분석 활용 정보 및 참고 쿼리 / データ分析活用情報および参考クエリ
 ```
 
-## 담당자별 역할
+## 담당자별 역할 / 担当者別役割
 
-| 담당 | 내용 |
+| 담당 / 担当 | 내용 / 内容 |
 |------|------|
-| Data팀 | `release-impact.json` — 릴리즈 효과 분석 결과 업로드 |
-| Data팀 | `kpi/` — 데이터 분석을 위한 테이블 정보 |
-| Data팀 | `queries/` — 데이터 분석 활용 정보 및 참고 쿼리 |
-| 프로젝트 담당 PM | Slack 알림 확인 후 dashboard 업데이트 요청 |
+| Data팀 / Dataチーム | `release-impact.json` — 릴리즈 효과 분석 결과 / リリース効果分析結果 |
+| Data팀 / Dataチーム | `kpi/` — 데이터 분석을 위한 테이블 정보 / データ分析のためのテーブル情報 |
+| Data팀 / Dataチーム | `queries/` — 데이터 분석 활용 정보 및 참고 쿼리 / データ分析活用情報および参考クエリ |
+| 프로젝트 담당 PM | Slack 알림 확인 후 dashboard 업데이트 요청 / Slack通知確認後にdashboard更新依頼 |
 
-## 운영 Flow
+## 운영 Flow / 運用フロー
 
 ```
 Data팀 분석 완료 (→ wiki 업데이트, optional)
@@ -38,19 +41,20 @@ GitHub Actions → Slack 자동 알림 (변경 내용 포함)
 프로젝트 담당 PM이 Claude에게 요청 → pm2-dashboard 업데이트
 ```
 
-> 각자 담당 폴더는 본인이 직접 push합니다. PM merge 대기 없이 독립적으로 운영합니다.
+> 각자 담당 폴더는 본인이 직접 push합니다. PM merge 대기 없이 독립적으로 운영합니다.  
+> 各自の担当フォルダは本人が直接pushします。PMのmerge待ちなく独立して運用します。
 
-## release-impact.json 데이터 구조
+## release-impact.json 데이터 구조 / データ構造
 
-| 필드 | 설명 |
+| 필드 / フィールド | 설명 / 説明 |
 |------|------|
-| `version` | 배포 버전 (예: v26.4.0) |
-| `title` | 기능명 |
-| `releaseDate` | 배포일 |
-| `ctrDelta` | CTR 변화량 (예: +1.2%p) |
-| `miniAuDelta` | MINI AU 변화량 |
-| `dauDelta` | DAU 변화량 |
-| `sessionDelta` | Session 변화량 |
-| `impact` | 판정 결과 (Major Impact / Limited Impact / Needs Further Analysis / TBU / N/A) |
-| `effectAnalysisUrl` | 효과 분석 Wiki 링크 |
-| `etc` | 분석 기준 영역 및 비고 |
+| `version` | 배포 버전 / デプロイバージョン (예: v26.4.0) |
+| `title` | 기능명 / 機能名 |
+| `releaseDate` | 배포일 / デプロイ日 |
+| `ctrDelta` | CTR 변화량 / CTR変化量 (예: +1.2%p) |
+| `miniAuDelta` | MINI AU 변화량 / MINI AU変化量 |
+| `dauDelta` | DAU 변화량 / DAU変化量 |
+| `sessionDelta` | Session 변화량 / Session変化量 |
+| `impact` | 판정 결과 / 判定結果 (Major Impact / Limited Impact / Needs Further Analysis / TBU / N/A) |
+| `effectAnalysisUrl` | 효과 분석 Wiki 링크 / 効果分析Wikiリンク |
+| `etc` | 분석 기준 영역 및 비고 / 分析基準領域および備考 |
