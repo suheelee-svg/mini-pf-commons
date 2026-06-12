@@ -26,7 +26,8 @@ mini-pf-commons/
 ├── product/          # PRD, 기능 정책 / PRD、機能ポリシー
 ├── design/           # 디자인 가이드라인, 결정 기록 / デザインガイドライン、意思決定記録
 ├── engineering/      # 아키텍처, 기술 결정 기록 / アーキテクチャ、技術意思決定記録
-└── qa/               # 테스트 정책, 체크리스트 / テストポリシー、チェックリスト
+├── qa/               # 테스트 정책, 체크리스트 / テストポリシー、チェックリスト
+└── data/        # MINI 데이터 분석 자료 / MINIデータ分析資料
 ```
 
 각 폴더의 README에서 세부 구조와 담당자를 확인할 수 있습니다.  
@@ -50,3 +51,4 @@ mini-pf-commons/
 | Design | MUX팀 / MUXチーム |
 | Engineering | 개발팀 / 開発チーム |
 | QA | QA팀 / QAチーム |
+| data | Data팀 / Dataチーム |
