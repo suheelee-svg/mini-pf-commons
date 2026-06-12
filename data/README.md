@@ -13,7 +13,11 @@ MINI PFとDataチームが共同でMINIサービスの公式分析データを�
 
 ```
 data/
-├── release-impact.json   ← 릴리즈별 효과 분석 수치 / リリース別効果分析数値
+├── release-impact.json   ← 릴리즈별 효과 분석 수치 (자동 생성) / リリース別効果分析数値（自動生成）
+├── releases/             ← 릴리즈별 상세 분석 MD (Data팀 작성) / リリース別詳細分析MD（Dataチーム記入）
+│   ├── featured-mini-v1.md
+│   ├── history-expansion-ph1.md
+│   └── ...
 ├── kpi/                  ← 데이터 분석을 위한 테이블 정보 / データ分析のためのテーブル情報
 └── queries/              ← 데이터 분석 활용 정보 및 참고 쿼리 / データ分析活用情報および参考クエリ
 ```
