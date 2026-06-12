@@ -29,4 +29,9 @@ My MINI HistoryにLIFF 5種追加
 
 ## Data팀 메모 / Dataチームメモ
 
-(분석 완료 후 유진님이 채워주세요 / 分析完了後にysonさんが記入してください)
+**판정: Limited Impact**
+
+- My MINI History Session -1.0%, DAU -2.9% (유의미한 변화 없음)
+- 신규 LIFF 5종 일평균 View 4.6K · Click 0.1K (전체 비중 0.1% 수준)
+- CTR -0.0%p로 사실상 변화 없음
+- **결론:** 신규 LIFF 추가는 됐으나 전체 History 지표 개선으로 이어지지 않음. 상위 지표 개선 미확인.

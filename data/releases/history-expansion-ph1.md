@@ -29,4 +29,9 @@ My MINI History 기준 / Targeting PopUp 감소 병행 관측 (Session -57.1%)
 
 ## Data팀 메모 / Dataチームメモ
 
-(분석 완료 후 유진님이 채워주세요 / 分析完了後にysonさんが記入してください)
+**판정: Major Impact**
+
+- My MINI History Session +15.1%, DAU +6.5% 증가
+- CTR +0.3%p 소폭 개선
+- 동기간 Targeting PopUp Session -57.1% 감소 병행 관측 (팝업 노출 감소가 History 유입 증가에 영향 가능성)
+- **결론:** OA-LIFF 3종 추가로 History 탭 활성화에 유의미한 기여 확인됨

@@ -29,4 +29,8 @@ Sally Campaign 유입 기준 / 캠페인 기간 한정 (before: 3/18-3/31, after
 
 ## Data팀 메모 / Dataチームメモ
 
-(분석 완료 후 유진님이 채워주세요 / 分析完了後にysonさんが記入してください)
+**판정: Major Impact**
+
+- Sally Campaign 유입 기준: Session +20.1%, DAU +19.8% 증가
+- 분석 기간: before 3/18–3/31 → after 4/2–4/15 (캠페인 기간 한정)
+- **결론:** 캠페인 기간 동안 MINI 유입 및 활성 사용자 수에 유의미한 증가 확인됨
