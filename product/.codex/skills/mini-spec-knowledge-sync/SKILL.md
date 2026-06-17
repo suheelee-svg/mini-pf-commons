@@ -1,25 +1,30 @@
 ---
 name: mini-spec-knowledge-sync
-description: Sync completed MINI project docs from `/Users/user/mini-pm-docs/팀공통/projects/done` into `/Users/user/mini-pf-commons/product/policy` by creating missing backfill notes or, when explicitly requested, refreshing existing generated backfill notes with a spec-centric template. Use when the user asks to 자산화, policy sync, done 문서 반영, release 문서 policy 자산화, existing backfill note refresh, or commit/push/Slack announce the sync result.
+description: Sync completed MINI project docs from `/Users/user/mini-pm-docs/팀공통/projects/done` into `/Users/user/mini-pf-commons/product/policy` and mirror the same policy archive into `/Users/user/mini-pm-docs/팀공통/projects/policy`, following `/Users/user/mini-pf-commons/CONTRIBUTING.md` metadata and bilingual documentation rules. Use when the user asks to 자산화, policy sync, done 문서 반영, release 문서 policy 자산화, existing backfill note refresh, team policy mirror, or commit/push/Slack announce the sync result.
 ---
 
 # MINI Spec Knowledge Sync
 
-Sync MINI release docs from `done/` into `product/policy/`.
+Sync MINI release docs from `done/` into `product/policy/`, then mirror the same policy archive into the team projects folder.
 
 ## Paths
 
 - Source: `/Users/user/mini-pm-docs/팀공통/projects/done`
-- Target: `/Users/user/mini-pf-commons/product/policy`
-- Repo: `/Users/user/mini-pf-commons/product`
+- Primary Target: `/Users/user/mini-pf-commons/product/policy`
+- Team Mirror Target: `/Users/user/mini-pm-docs/팀공통/projects/policy`
+- Contributor Guide: `/Users/user/mini-pf-commons/CONTRIBUTING.md`
+- Primary Repo: `/Users/user/mini-pf-commons`
+- Team Mirror Repo: `/Users/user/mini-pm-docs`
 - Slack: `C0AK2BBRAAD`
 
 ## Default Behavior
 
 - Treat `done/` as the canonical source.
-- Treat `policy/` as a derived archive for spec and policy lookup.
+- Treat the Primary Target `policy/` as the derived archive for spec and policy lookup.
+- After creating or refreshing Primary Target files, copy the full Primary Target directory to the Team Mirror Target so `/Users/user/mini-pm-docs/팀공통/projects/policy` stays identical.
 - Default mode is `create missing only`.
 - Refresh existing files only when the user explicitly asks to refresh, update, or regenerate generated backfill notes.
+- Before writing policy files, read the Contributor Guide and follow its current document requirements.
 
 ## Candidate Rules
 
@@ -37,7 +42,7 @@ Only use `done/*.md` files that satisfy all of:
 
 Refresh only when all of these are true:
 
-- exact target path exists at `policy/<category>/<source-basename>.md`
+- exact target path exists at Primary Target path `policy/<category>/<source-basename>.md`
 - the file is a generated backfill note tied to the same `done` basename
 - the file is not a numbered curated spec like `01-...`, `02-...`
 
@@ -47,12 +52,29 @@ Never overwrite numbered core specs or category `README.md` unless the user expl
 
 Use this section order for generated backfill notes:
 
-1. `# {feature title}`
-2. `## 0. Quick Reference`
-3. `## 1. Scenario Scope`
-4. `## 2. Spec Index`
-5. `## 3. Detailed Specs`
-6. `## 4. Related Notes`
+1. YAML frontmatter required by the Contributor Guide
+2. `# {feature title}`
+3. `## 0. Quick Reference`
+4. `## 1. Scenario Scope`
+5. `## 2. Spec Index`
+6. `## 3. Detailed Specs`
+7. `## 4. Related Notes`
+
+Use this frontmatter for every created or refreshed markdown file:
+
+```yaml
+---
+title: "{feature title}"
+owner: Jean.sjkim
+last_updated: YYYY-MM-DD
+name: "{existing name or feature title}"
+status: "release"
+category: "{category}"
+wikiurl: "{primary source URL when available}"
+---
+```
+
+If an existing file already has extra frontmatter fields, keep them unless they are clearly stale. Always ensure `title`, `owner`, and `last_updated` exist and update `last_updated` to the execution date when content changes.
 
 ## Writing Rules
 
@@ -70,7 +92,19 @@ Use this section order for generated backfill notes:
   - XLT or message detail
   - history or rollout note
 - Keep important source bullets and tables under each detailed spec when they carry real product detail.
+- Follow the Contributor Guide language policy: every policy markdown should include Korean and Japanese content in one file.
 - When creating or refreshing a target note, keep the original Korean/English content and add a Japanese `## 日本語訳` or `## 日本語要約` section so multinational teams can review the policy content.
+- Do not leave a created or refreshed markdown without `title`, `owner`, `last_updated`, and Japanese coverage.
+- Preserve `Release Analysis` as `-` unless the source policy archive already contains a confirmed value or the user explicitly asks to sync release-effect analysis into policy.
+
+## Team Mirror Sync
+
+After the Primary Target is updated and validated:
+
+1. Replace `/Users/user/mini-pm-docs/팀공통/projects/policy` with a fresh copy of `/Users/user/mini-pf-commons/product/policy`.
+2. Verify the mirror using `diff -qr /Users/user/mini-pf-commons/product/policy /Users/user/mini-pm-docs/팀공통/projects/policy`.
+3. If `diff -qr` reports differences, stop and resolve before committing.
+4. Stage only `팀공통/projects/policy` in the Team Mirror Repo; do not stage unrelated files such as `.obsidian/workspace.json`.
 
 ## Root Docs
 
@@ -78,6 +112,8 @@ When the sync creates or refreshes generated backfill notes, update:
 
 - `/Users/user/mini-pf-commons/product/policy/README.md`
 - `/Users/user/mini-pf-commons/product/policy/KEYWORD-INDEX.md`
+- then mirror those root docs to `/Users/user/mini-pm-docs/팀공통/projects/policy/README.md`
+- and `/Users/user/mini-pm-docs/팀공통/projects/policy/KEYWORD-INDEX.md`
 
 For `KEYWORD-INDEX.md`:
 
@@ -89,14 +125,19 @@ For `KEYWORD-INDEX.md`:
 
 If the sync created or refreshed any generated backfill notes:
 
-- stage only the intentional `policy` sync files
-- commit with:
+- In the Primary Repo, stage only intentional `product/policy` sync files and commit with:
 
 ```bash
 [policy] sync done MINI projects (+N)
 ```
 
-- push the current branch
+- In the Team Mirror Repo, stage only `팀공통/projects/policy` and commit with:
+
+```bash
+[policy] mirror MINI spec knowledge (+N)
+```
+
+- Push each current branch only after confirming it is not behind its upstream. If a push is rejected because the remote has new commits, fetch and report the ahead/behind state; do not auto-rebase or merge unless the user asks.
 - after a successful push, post a plain-text notice to Slack channel `C0AK2BBRAAD`
 
 ## Reporting
@@ -107,6 +148,7 @@ Report:
 - how many files were refreshed
 - any skipped files and why
 - whether root docs changed
-- commit hash
-- push result
+- whether the Team Mirror Target was updated
+- Primary Repo commit hash and push result
+- Team Mirror Repo commit hash and push result
 - Slack result
