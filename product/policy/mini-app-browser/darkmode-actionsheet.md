@@ -1,4 +1,7 @@
 ---
+title: "DarkMode Support for ActionSheet"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "DarkMode Support for ActionSheet"
 status: "release"
 category: "mini-app-browser"

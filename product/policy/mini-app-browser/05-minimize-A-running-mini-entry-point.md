@@ -1,4 +1,7 @@
 ---
+title: "Minimize A - Running MINI Entry Point / Minimize UI"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "2025 MINI App browser"
 status: "release"
 category: "mini-app-browser"

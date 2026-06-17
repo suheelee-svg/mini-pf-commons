@@ -1,4 +1,7 @@
 ---
+title: "Channel Verification Screen 사양 자산화"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "Channel Verification Screen"
 status: "active"
 category: "channel_verification_screen"

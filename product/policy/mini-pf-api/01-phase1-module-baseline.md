@@ -1,4 +1,7 @@
 ---
+title: "MINI Tab Phase1 Module Baseline"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "MINI Tab - Specification"
 status: "release"
 category: "mini-pf-api"

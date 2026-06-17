@@ -1,4 +1,7 @@
 ---
+title: "'HISTORY_PAGE_ON' Feature Flag 일원화"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "'HISTORY_PAGE_ON' Feature Flag 일원화"
 status: "release"
 category: "mini-pf-api"

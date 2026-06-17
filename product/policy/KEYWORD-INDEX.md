@@ -1,5 +1,10 @@
-# policy Keyword Index
+---
+title: "policy Keyword Index"
+owner: Jean.sjkim
+last_updated: 2026-06-17
+---
 
+# policy Keyword Index
 이 문서는 `키워드 -> 설명 -> 바로 가기` 순으로 정리한 검색용 인덱스다.
 
 - 먼저 이 파일에서 용어를 찾고, 해당 feature 파일로 들어가면 된다.

@@ -1,4 +1,7 @@
 ---
+title: "Ranking Tab Filter Out Logic"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "Ranking Tab Filter Out Logic"
 status: "release"
 category: "mini-pf-api"

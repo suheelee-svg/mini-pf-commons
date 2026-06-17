@@ -1,4 +1,7 @@
 ---
+title: "Full-Flex View (Pilot)"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "Full-Flex View (Pilot)"
 status: "release"
 category: "mini-app-browser"

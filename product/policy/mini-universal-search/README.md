@@ -1,4 +1,7 @@
 ---
+title: "Universal Search 2025 사양 자산화"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "Universal search 2025"
 status: "release"
 category: "mini-universal-search"

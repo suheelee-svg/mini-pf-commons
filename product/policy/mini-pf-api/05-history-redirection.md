@@ -1,4 +1,7 @@
 ---
+title: "MINI App History Redirection Logic"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "MINI Tab - Specification"
 status: "release"
 category: "mini-pf-api"

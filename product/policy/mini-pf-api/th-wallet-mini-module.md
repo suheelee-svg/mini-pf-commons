@@ -1,4 +1,7 @@
 ---
+title: "TH 월렛탭 내 미니앱 모듈 개선"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "TH 월렛탭 내 미니앱 모듈 개선"
 status: "release"
 category: "mini-pf-api"

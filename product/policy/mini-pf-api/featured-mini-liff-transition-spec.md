@@ -1,4 +1,7 @@
 ---
+title: "Featured MINI (LIFF Transition Spec)"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "Featured MINI (LIFF Transition Spec)"
 status: "release"
 category: "mini-pf-api"

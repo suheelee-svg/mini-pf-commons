@@ -1,4 +1,7 @@
 ---
+title: "Universal Search MINI API Migration"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "Universal Search MINI API Migration"
 status: "release"
 category: "mini-universal-search"

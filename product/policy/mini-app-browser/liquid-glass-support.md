@@ -1,4 +1,7 @@
 ---
+title: "Support for Liquid Glass"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "Support for Liquid Glass"
 status: "release"
 category: "mini-app-browser"

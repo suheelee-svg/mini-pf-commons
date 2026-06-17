@@ -1,4 +1,7 @@
 ---
+title: "Featured MINI 2-depth Landing Page"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "MINI Tab - Specification"
 status: "release"
 category: "mini-pf-api"

@@ -1,4 +1,7 @@
 ---
+title: "History Scope Expansion (Phase 1)"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "History Scope Expansion (Phase 1)"
 status: "release"
 category: "mini-pf-api"

@@ -1,4 +1,7 @@
 ---
+title: "Close Button UI Improvement on the Consent Screen"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "Close Button UI Improvement on the Consent Screen"
 status: "active"
 category: "channel_verification_screen"

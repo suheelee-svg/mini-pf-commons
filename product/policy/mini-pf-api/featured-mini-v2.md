@@ -1,4 +1,7 @@
 ---
+title: "Featured MINI V.2"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "Featured MINI V.2"
 status: "release"
 category: "mini-pf-api"

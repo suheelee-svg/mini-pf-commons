@@ -1,4 +1,7 @@
 ---
+title: "Minimize Browser IAB/LIFF - Reopen"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "Minimize Browser IAB/LIFF - Reopen"
 status: "release"
 category: "mini-app-browser"

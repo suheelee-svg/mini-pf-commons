@@ -1,4 +1,7 @@
 ---
+title: "MINI AOA Update"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "MINI AOA Update"
 status: "release"
 category: "mini-pf-api"

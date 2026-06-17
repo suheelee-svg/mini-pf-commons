@@ -1,4 +1,7 @@
 ---
+title: "Sally Campaign MINI App 미션 지원"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "Sally Campaign MINI App 미션 지원"
 status: "release"
 category: "mini-pf-api"

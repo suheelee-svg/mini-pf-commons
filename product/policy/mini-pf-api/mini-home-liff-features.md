@@ -1,4 +1,7 @@
 ---
+title: "MINI Home - LIFF Features"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "MINI Home - LIFF Features"
 status: "release"
 category: "mini-pf-api"

@@ -1,4 +1,7 @@
 ---
+title: "Ranking Tab_Expanding MINI Apps"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "Ranking Tab_Expanding MINI Apps"
 status: "release"
 category: "mini-pf-api"

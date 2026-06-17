@@ -1,4 +1,7 @@
 ---
+title: "History Expansion (LIFF 5건 추가)"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "History Expansion (LIFF 5건 추가)"
 status: "release"
 category: "mini-pf-api"

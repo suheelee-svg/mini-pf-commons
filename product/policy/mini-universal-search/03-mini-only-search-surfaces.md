@@ -1,4 +1,7 @@
 ---
+title: "MINI-only Search Surfaces"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "Universal search 2025"
 status: "release"
 category: "mini-universal-search"

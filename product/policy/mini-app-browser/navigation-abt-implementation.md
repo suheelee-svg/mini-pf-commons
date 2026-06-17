@@ -1,4 +1,7 @@
 ---
+title: "Navigation ABT Implementation"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "Navigation ABT Implementation"
 status: "release"
 category: "mini-app-browser"

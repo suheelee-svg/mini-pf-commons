@@ -1,4 +1,7 @@
 ---
+title: "Skip the channel verification screen"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "Skip the channel verification screen"
 status: "active"
 category: "channel_verification_screen"

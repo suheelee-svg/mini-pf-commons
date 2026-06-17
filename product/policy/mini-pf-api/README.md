@@ -1,4 +1,7 @@
 ---
+title: "MINI Tab - Specification 사양 자산화"
+owner: Jean.sjkim
+last_updated: 2026-06-17
 name: "MINI Tab - Specification"
 status: "release"
 category: "mini-pf-api"

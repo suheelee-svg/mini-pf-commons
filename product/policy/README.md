@@ -1,5 +1,10 @@
-# MINI PF policy
+---
+title: "MINI PF policy"
+owner: Jean.sjkim
+last_updated: 2026-06-17
+---
 
+# MINI PF policy
 이 폴더는 MINI 관련 사양을 `category` 기준으로 다시 찾기 쉽게 묶어 둔 로컬 knowledge index다.
 
 - 정본은 각 담당자 `projects/` 폴더와 `팀공통/projects/done/`의 프로젝트 `.md`다.
