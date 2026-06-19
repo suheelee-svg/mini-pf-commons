@@ -8,7 +8,7 @@
     "dailySessionMoM": "-11.7%",
     "dailySessionYoY": "+171.6%",
     "dailyAsOf": "2026-05-19",
-    "totalReleaseCount": 9,
+    "totalReleaseCount": 10,
     "totalReleaseLabel": "v26.3 ~ v26.7"
   },
   "kpiData": [
@@ -235,6 +235,21 @@
       "etc_en": "FFV (Full-Flex View) foundation established",
       "improvedCategory": ["MINI app"],
       "color": "#2e7d32", "status": "CLOSED",
+      "effectAnalysisUrl": ""
+    },
+    {
+      "id": 10,
+      "version": "v26.7.0", "releaseMonth": "2026-05",
+      "name": "MINI AOA Update", "category": "PLATFORM", "domain": "PLATFORM",
+      "overview": "AOA 알림을 통한 MINI Tab 진입 유도 및 CTR 개선",
+      "overview_ja": "AOA通知によるMINI Tab誘導およびCTR改善",
+      "overview_en": "Drive MINI Tab entry via AOA notification and improve CTR",
+      "ctr": "-", "ctrType": "none",
+      "dau": "-", "dauType": "none",
+      "sessionCnt": "-", "sessionType": "none",
+      "etc": "", "etc_ja": "", "etc_en": "",
+      "improvedCategory": [],
+      "color": "#0097a7", "status": "RELEASED",
       "effectAnalysisUrl": ""
     }
   ]
