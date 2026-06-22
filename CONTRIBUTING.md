@@ -14,12 +14,12 @@
 
 ```
 mini-pf-commons/
-├── ko/                  ← 원문 (한국어)
+├── ko/              한국어 문서 / 韓国語ドキュメント
 │   ├── product/
 │   ├── design/
 │   ├── engineering/
 │   └── data/
-└── ja/                  ← PF Commons Updater가 자동 생성 / PF Commons Updaterが自動生成
+└── ja/              일본어 문서 / 日本語ドキュメント
     ├── product/
     ├── design/
     ├── engineering/
@@ -30,13 +30,13 @@ mini-pf-commons/
 
 ## 언어 정책 / 言語ポリシー
 
-본 레포는 **한국어 원문(`ko/`)에만 작성**하면 됩니다. PF Commons Updater가 push를 감지하여 자동으로 일본어 번역(`ja/`)을 생성·갱신합니다.  
-このリポジトリは**韓国語原文（`ko/`）への記載のみ**で構いません。PF Commons Updaterがpushを検知し、自動的に日本語翻訳（`ja/`）を生成・更新します。
+**어느 언어로 작성해도 됩니다.** MINI PF Repo Manager가 push를 감지하여 반대 언어로 자동 번역합니다.  
+**どちらの言語で書いても構いません。** MINI PF Repo Managerがpushを検知し、自動的に逆言語へ翻訳します。
 
-**작성 방법**:
-- `ko/` 아래 해당 폴더에 한국어로 작성하고 push
-- 번역은 Updater가 자동 처리 (push 후 수 분 내 `ja/` 파일 생성)
-- 번역 결과 확인 및 수정 요청은 슬랙 노티 또는 PR로
+**작성 방법 / 作成方法**:
+- 자기 언어로 해당 폴더(`ko/` 또는 `ja/`)에 작성하고 push / 自分の言語で該当フォルダ（`ko/`または`ja/`）に書いてpush
+- MINI PF Repo Manager가 반대 언어 파일을 자동 생성 (push 후 수 분 내) / MINI PF Repo Managerが逆言語ファイルを自動生成（push後数分以内）
+- 번역 결과는 슬랙 노티로 확인, 오역 시 해당 파일 직접 수정 / 翻訳結果はSlack通知で確認、誤訳は該当ファイルを直接修正
 
 **번역 자동화 참고**:
 - 자동 번역된 파일 상단에는 `<!-- auto-translated: YYYY-MM-DD -->` 태그가 삽입됨
@@ -68,9 +68,9 @@ last_updated: YYYY-MM-DD
 
 | 폴더 (`ko/` 기준) | 담당 | 업데이트 방식 |
 |-----------------|------|------------|
-| `product/` | PM팀 | PF Commons Updater 자동 생성 (mini-pm-docs 기반) |
+| `product/` | PM팀 | MINI PF Repo Manager 자동 생성 (mini-pm-docs 기반) |
 | `design/` | MUX팀 | MUX 판단하여 직접 작성. 필요 시 Updater 확장 |
-| `engineering/` | 개발팀 | PF Commons Updater 주 1회 자동 추적 (Phase 2) |
+| `engineering/` | 개발팀 | MINI PF Repo Manager 주 1회 자동 추적 (Phase 2) |
 | `data/` | Data PM | 자율 참여 |
 | `qa/` | QA팀 | 자율 참여 |
 
