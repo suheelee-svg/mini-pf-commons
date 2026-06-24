@@ -1,9 +1,13 @@
 <!-- auto-translated: 2026-06-24 -->
 
 ---
-
-title: "Minimize C - MINI Audio Policy" owner: Jean.sjkim last_updated: 2026-06-17 name: "2025 MINI App browser" status: "release" category: "mini-app-browser" wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=2951240411"
-
+title: "Minimize C - MINI Audio Policy"
+owner: Jean.sjkim
+last_updated: 2026-06-17
+name: "2025 MINI App browser"
+status: "release"
+category: "mini-app-browser"
+wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=2951240411"
 ---
 
 # Minimize C - MINI Audio Policy

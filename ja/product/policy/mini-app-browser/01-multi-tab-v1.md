@@ -1,6 +1,6 @@
 <!-- auto-translated: 2026-06-24 -->
 
-```yaml
+---
 title: "Multi-tab v1 基準仕様"
 owner: Jean.sjkim
 last_updated: 2026-06-17
@@ -8,7 +8,7 @@ name: "2025 MINI App browser"
 status: "release"
 category: "mini-app-browser"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=1975822010"
-```
+---
 
 # Multi-tab v1 基準仕様
 
