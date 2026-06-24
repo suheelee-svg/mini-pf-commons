@@ -253,3 +253,26 @@ last_updated: 2026-06-23
   - 특정 사용자 시나리오 (즐겨찾기 등)의 데이터 일관성이 높게 유지될 수 있어야 하며, 추가적인 테스팅과 검증이 필요할 수 있습니다.
 
 이 가이드를 통해 관련 기능을 구현함에 있어 고려하셔야 할 제약사항 및 의존성을 파악할 수 있습니다. 추가적인 상세 요구사항에 따라 기능 확장 여부를 판단하세요.
+
+---
+
+# LIFF 브라우저 — 디바이스 분기 (2026-06-24 추가)
+
+> 소스: `lib/minimize-browser-impl/`, `lib/liff-impl/`
+
+## 태블릿 전용 분기: 없음
+
+`minimize-browser-impl`과 `liff-impl` 모두 태블릿(폰 vs 태블릿) 분기 없음.
+
+## 실제 존재하는 분기
+
+| 모듈 | 분기 기준 | 용도 |
+|------|----------|------|
+| `minimize-browser-impl/UiModeChangeObserver.kt` | `Configuration.UI_MODE_NIGHT_MASK` | 다크모드 감지 |
+| `liff-impl/multitab/component/LiffAppCardLayoutParams.kt` | `ORIENTATION_PORTRAIT` vs 기타 | 멀티탭 카드 레이아웃 크기 조정 |
+
+## PM 주의사항
+
+- Android는 iOS의 `isPad` 같은 태블릿 전용 처리 없음
+- 화면 크기 대응은 Orientation(가로/세로) 기준이며, 태블릿과 폰을 구별하지 않음
+- 태블릿 레이아웃 이슈 발생 시 Android 네이티브 코드가 아닌 CP 웹앱 CSS 문제일 가능성 높음

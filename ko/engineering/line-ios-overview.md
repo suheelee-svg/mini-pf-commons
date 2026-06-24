@@ -337,3 +337,39 @@ last_updated: 2026-06-23
 - 저장소 사용: Badge 탭 기록은 JSON 파일로 저장됩니다. 이 과정에서 FileManager 사용 시 에러 처리 로직이 필요합니다.
 - UI 상태: 확장/축소 상태는 사용자의 입력에 따라 동기적으로 업데이트되며, UI 상태 변화 시 refreshHandler가 호출됩니다.
 - 이벤트 트래킹: 이벤트 트래킹이 구현되어 있어 로그 수집 기능이 내장되어 있습니다.
+
+---
+
+# LIFF 브라우저 — 디바이스 분기 (2026-06-24 추가)
+
+> 소스: `LIFF/LIFF/ActionSheet/UI/LIFFDeviceMode.swift`, `LIFF/LIFF/LIFFBrowser/MainWindow/Presentation/LIFFViewPresentationType+Presentation.swift`
+
+## LIFFDeviceMode
+
+`UIDevice.current.isPad`를 기준으로 3종 분기:
+
+```swift
+enum LIFFDeviceMode {
+    case portraitPhone    // 세로 스마트폰
+    case landscapePhone   // 가로 스마트폰
+    case pad              // iPad (방향 무관)
+}
+```
+
+`EnvironmentValues`에 주입되어 하위 뷰들이 `@Environment(\.deviceMode)`로 참조.
+
+## isPad 기준 기능별 동작 차이
+
+| 기능 | 폰 | iPad |
+|------|-----|------|
+| 모달 표시 방식 | `.sheet` / `.fullScreen` (타입별) | 항상 `.formSheet` |
+| 배경 오버레이 | fullScreen이면 숨김 | formSheet이므로 항상 표시 |
+| PiP(최소화 브라우저) | full/fullFlex 타입만 활성화 | formSheet이면 항상 비활성화 |
+| 가시성 변경 이벤트 | fullScreen이면 미전송 | formSheet이므로 항상 전송 |
+| Action Sheet 닫기 UTS | 없음 | iPad만 전송 |
+
+## PM 주의사항
+
+- **iPad에서 PiP 불가**: formSheet 방식으로 열리기 때문에 최소화 브라우저 기능이 원천 차단됨
+- **플로팅 버튼 등 오버레이 구현 시**: `isPad` 분기 고려 필요. formSheet 위에 오버레이를 얹는 방식은 폰과 다른 레이아웃 처리 필요할 수 있음
+- **MINI Tab UI (LineWallet/MiniTab/)**: 별도 iPad 분기 없음 — 이 디바이스 분기는 LIFF 브라우저 모달에만 적용
