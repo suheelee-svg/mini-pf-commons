@@ -183,7 +183,7 @@ MINI PF Repo Manager가 주 1회 자동 업데이트:
 
 | 파일 | 내용 |
 |------|------|
-| `ko/engineering/liff-server-overview.md` | liff-server API 카탈로그 |
-| `ko/engineering/liff-sdk-overview.md` | liff-sdk SDK 기능 카탈로그 |
-| `ko/engineering/line-ios-overview.md` | iOS MINI Tab 화면/기능 구조 |
-| `ko/engineering/line-android-overview.md` | Android MINI Tab 화면/기능 구조 |
+| `ko/product/dev-overview/liff-server-overview.md` | liff-server API 카탈로그 |
+| `ko/product/dev-overview/liff-sdk-overview.md` | liff-sdk SDK 기능 카탈로그 |
+| `ko/product/dev-overview/line-ios-overview.md` | iOS MINI Tab 화면/기능 구조 |
+| `ko/product/dev-overview/line-android-overview.md` | Android MINI Tab 화면/기능 구조 |
