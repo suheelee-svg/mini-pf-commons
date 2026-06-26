@@ -29,9 +29,9 @@ improvedCategory: ["MINI app"]
 overview: "LIFF Browser 내비게이션 UI 개선"
 overview_ja: "LIFF Browser ナビゲーション UI 改善"
 overview_en: "LIFF Browser navigation UI improvement"
-etc: "FFV(Full-Flex View) 기반 마련 / 26.7.0 비중 79%(5/27 기준) 확보 / Needs Further Analysis / "Session/User"는 지역별로 상이한 추이를 보여 유의미한 변화로 해석하기 어려움(JP +2.17%, TW +4.04%, TH -1.38%, Others -6.99%) / See More CTR 0.01%""
+etc: "FFV(Full-Flex View) 기반 마련 / 26.7.0 비중 79%(5/27 기준) 확보 / Needs Further Analysis / \"Session/User\"는 지역별로 상이한 추이를 보여 유의미한 변화로 해석하기 어려움(JP +2.17%, TW +4.04%, TH -1.38%, Others -6.99%) / See More CTR 0.01%""
 etc_ja: "FFV (Full-Flex View) 基盤整備 / 26.7.0比率79%(5/27時点)確保 /  Needs Further Analysis / 「Session/User」は地域ごとに異なる傾向を示しており、有意な変化と解釈することは困難（JP +2.17%、TW +4.04%、TH -1.38%、Others -6.99%） / See More CTR 0.01%"
-etc_en: "FFV (Full-Flex View) foundation established / 26.7.0 adoption reached 79% (as of May 27) /  Needs Further Analysis / ”Session/User” showed different trends across regions, making it difficult to conclude a meaningful impact (JP +2.17%, TW +4.04%, TH -1.38%, Others -6.99%). / See More CTR 0.01%"
+etc_en: "FFV (Full-Flex View) foundation established / 26.7.0 adoption reached 79% (as of May 27) /  Needs Further Analysis / \"Session/User\" showed different trends across regions, making it difficult to conclude a meaningful impact (JP +2.17%, TW +4.04%, TH -1.38%, Others -6.99%). / See More CTR 0.01%"
 ---
 
 ## 개요 / 概要
