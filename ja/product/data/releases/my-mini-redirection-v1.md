@@ -60,4 +60,46 @@ etc_en: ""
 
 ## Data팀 메모 / Dataチームメモ
 
-(분석 결과 기입 예정 / 分析結果記入予定)
+> **[PM速報確認 — 2026-06-30]** 正式分析前の事前データ確認メモ。曜日補正なしの単純前後比較のため参考値として扱うこと。
+
+### データソース確認
+
+- **MINI App Session（history経由）**: `line_minitab_pro.mini_session_from_minitab` (`utm_content = 'app-suggestions_history'`)
+- **Click（1-depth / 2-depth）**: `line_minitab.uts_line_minitab_v2` (`event_category = 'my_mini'` / `'my_mini_seemore'`)
+
+### 26.9.0 配信状況
+
+| タイミング | 26.9.0 比率 |
+|---|---|
+| ～6/15 | ～0%（Pre） |
+| 6/16～6/22 | 1～20%（移行期） |
+| 6/23～ | 44%→95%（Post） |
+
+### 数値状況（単純前後平均）
+
+| 指標 | Pre（6/1～6/15） | Post（6/23～6/28） | 変化 |
+|---|---|---|---|
+| session_history（日平均） | **613K** | **594K** | -3% |
+| click_1depth（日平均） | **1,048K** | **1,124K** | +7% |
+| click_2depth（日平均） | **327K** | **353K** | +8% |
+
+### 現時点の判断
+
+- Post期間が**6日間**のみで曜日補正未適用 → 効果判断は時期尚早
+- 期待値：Moderate +31K/day → **現時点では明確なuplift未確認**
+- **7月初旬以降のデータ蓄積後（2週間以上）に正式な前後比較分析を予定**
+
+### 📋 Dataチームへの確認事項 (2026-06-30)
+
+**効果測定の定義がまだ未確定** — Dataチームと以下を確認中。
+
+**論点：キャッシュ復元ケースがsessionにカウントされないリスク**
+
+Redirection V1はセッションが有効な場合にLIFF reloadなしで最終ページを復元する構造。  
+`mini_session_from_minitab`が`liff_event_log_minimum_columns`のLiffView Startイベント基準であれば、キャッシュ復元ケースはsessionとしてカウントされない可能性がある。
+
+その場合、リリース後にsession数が減少しているとしても、それは「効果なし」ではなく「redirectionが多く発生している」シグナルである可能性がある。
+
+→ この観点も含め、**本リリースの効果をどの指標・テーブルで測定すべきか**をDataチームに確認中。
+
+- Slack確認スレッド: https://group-workers-hub.slack.com/archives/C08EQC9QZRD/p1782810651390609?thread_ts=1781148586.051459&cid=C08EQC9QZRD
