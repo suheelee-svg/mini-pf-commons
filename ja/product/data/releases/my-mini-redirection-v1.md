@@ -102,4 +102,5 @@ Redirection V1はセッションが有効な場合にLIFF reloadなしで最終�
 
 → この観点も含め、**本リリースの効果をどの指標・テーブルで測定すべきか**をDataチームに確認中。
 
-- Slack確認スレッド: https://group-workers-hub.slack.com/archives/C08EQC9QZRD/p1782810651390609?thread_ts=1781148586.051459&cid=C08EQC9QZRD
+- Dataチームへの確認スレッド: https://group-workers-hub.slack.com/archives/C08EQC9QZRD/p1782810651390609?thread_ts=1781148586.051459&cid=C08EQC9QZRD
+- LIFF Devチームへの確認スレッド（LiffView Startログ発生条件）: https://group-workers-hub.slack.com/archives/C08EQC9QZRD/p1782880054896589
