@@ -96,3 +96,36 @@ wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=2946763300"
 ## 4. 関連ノート
 
 - `pageId=3565837187`: ツールチップリリース効果
+
+## 5. リリース効果データ
+
+**出典:** [LINE MINI PF - Release Effect on Tooltip-Display](https://wiki.workers-hub.com/pages/viewpage.action?pageId=3565837187)
+
+**測定期間:** 2025.12.04 – 2026.01.04 / JP / iOS + Android
+
+**前提:** ツールチップ自体のUTSログ未収集のため直接測定不可。**前月比の指標変化から傾向を参照する間接データ。**
+
+### Tooltip Trigger Volume
+
+| Action | avg. Daily Count | avg. DAU Rate | MAU Rate |
+| --- | --- | --- | --- |
+| MINI Close (通常) | 8.5M | 67.5% | 25.3% |
+| Minimize Close | 1.33M | N/A (匿名収集) | N/A |
+
+- 通常クローズがMinimizeクローズの約6.5倍 → ツールチップ表示の主要トリガー
+- ツールチップはユーザーあたり1回限りのため、実際の影響ユーザー比率は上記より低い
+
+### MINI Module 指標変化（前月比）
+
+| 指標 | As-Is (前月) | To-Be (当月) | 増減率 |
+| --- | --- | --- | --- |
+| View_cnt | 299.5M | 327.8M | **+9.47%** |
+| View_uu | 154.3M | 168.9M | **+9.42%** |
+| View_per_uu | 1.94 | 1.94 | +0.05% |
+| Click_cnt | 10.4M | 14.5M | **+39.77%** |
+| Click_uu | 4.5M | 6.1M | **+33.39%** |
+
+**解釈:**
+- View増加(+9%)に対しClick増加(+39.8%)が大きく上回る → ツールチップによる認知後、積極的な利用行動への転換が示唆される
+- View_per_uuはほぼ横ばい → 既存ユーザーの行動変化ではなく、新規流入による規模拡大
+- ツールチップが直接原因とは断定できないが、**指標改善に肯定的に寄与した可能性あり**
