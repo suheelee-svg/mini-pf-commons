@@ -1,0 +1,474 @@
+<!-- auto-translated: 2026-07-06 -->
+---
+title: "Favorite Nudge PRD"
+owner: yongmin-kim
+commons_last_updated: 2026-07-03
+name: Favorite Nudge
+status: IN PROGRESS
+target: "26.14.0"
+startDate: "2026-06-12"
+endDate: "2026-10-20"
+pic: 김용민
+domain: UX
+expectedImpact: "일간 Favorite 순증 ~10만 건 (잠정)"
+wikiUrl: "https://wiki.workers-hub.com/display/CommunicationCompany/LINE+MINI+PF+-+Favorite+Nudge"
+milestones:
+  kickoff: "2026-06-19"
+  designStart: "2026-06-16"
+  designEnd: "2026-06-30"
+  devStart: "2026-07-27"
+  devEnd: "2026-08-07"
+  qaStart: "2026-08-14"
+  qaEnd: "2026-08-28"
+  release: "2026-08-31"
+  abtStart: "2026-09-28"
+  # 위키 Schedule 기준으로 동기화 (2026-07-02). 이전값: devStart=7/14, devEnd=8/11, qaStart=8/13, qaEnd=8/27
+---
+
+## 関連ドキュメント
+
+- 📄 [スペックWiki](https://wiki.workers-hub.com/display/CommunicationCompany/LINE+MINI+PF+-+Favorite+Nudge)
+- 📄 [デザインWiki](https://wiki.workers-hub.com/display/CommunicationCompany/260601+Favorite+Nudge)
+- 🎨 [iOS Design Guide (Figma)](https://www.figma.com/design/AlLMcRJA9yqCgzKEOqaUTH/-MUX-1546--LINE-MINI-App--Favorite-Nudge)
+- 🎨 [Android Design Guide (Figma)](https://www.figma.com/design/bmeWSSIOpLZXvCswMqbOhg/-MUX-1547--LINE-MINI-App--Favorite-Nudge)
+- 📊 [ABT Design Draft (ユジンさん)](https://wiki.workers-hub.com/display/linecpo/20260520+MINI+Favorite+Nudge+AB+Test+Design)
+- 🎫 [Plan Ticket: LINEPLAN-82448](https://jira.workers-hub.com/browse/LINEPLAN-82448)
+- 🎫 [WALLETPLAN-873](https://jira.workers-hub.com/browse/WALLETPLAN-873) (ミニタブチーム用、キョンジンさん作成)
+- 📄 [Impact Analysis Wiki](https://wiki.workers-hub.com/display/linecpo/20260421+MINI+PF+-+Favorite+Nudge+Impact+Analysis)
+- 📄 [Non-triggering cases (Open Questions)](https://wiki.workers-hub.com/display/frontier/%28Open+Questions%29+Non-triggering+cases)
+- 📄 [LINE Touch Motion スペック](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4156460554)
+
+---
+
+## 1. 背景と目的
+
+Favoriteのquality addを増やし、Favorite追加後のオンボーディング体験を改善することで、実際の再訪問につなげ、MINI全体のセッション増加に貢献する。
+
+- Net Active Favorite: 880K (26.04.12時点)
+- **Favoriteユーザーの再訪問率: 77.6% vs 全体平均 44.8% (+32.8%p)**
+- 現状は機能の価値を体感する前に離脱するユーザーが多く、Favorite追加後に実際の再アクセスに十分につながっていない
+- したがって必要なのは単にFavorite addを増やすことではなく、**意味のあるFavorite addを増やし、実際の再起動につなげること**
+
+**Goal**
+
+| 区分 | 内容 |
+|------|------|
+| UX Goal | ユーザーがFavoriteを追加したいタイミングで素早く追加できる |
+| Product Goal | quality add（追加後の維持率・再利用率が高い）の増加 |
+| Business Goal | Favoriteベースの再訪問によりMINI全体のセッション数を増加させる |
+
+## 2. 機能要件
+
+### 2.1 トリガー条件
+
+**Scope**
+
+| Category | Scope | Note |
+|----------|-------|------|
+| Country / Region | JP only | — |
+| LINE App Version | 26.14.0 | — |
+| OS / Device | iOS, Android | — |
+| MINI App | `MINI_FAVORITE = ON`のすべてのMINI/LIFFアプリ | LIFF Feature flag基準 |
+| Supported Mode | Landscape ✓ / Accessibility ✓ / Dark mode ✗ / Theme ✗ | — |
+
+**Final Triggers**
+
+| # | Trigger | 条件 | Estimated Reach |
+|---|---------|------|----------------|
+| T1 | repeat_use | クライアントローカルhistory範囲内、7日以内に同じMINIアプリを2回以上訪問後終了 | 1,195,701 user×app (全体比44%) |
+| T2 | history_reentry | History経路を通じて再アクセス後終了 | 298,503 user×app (全体比11%) |
+| T3 | category_task | カテゴリ別task完了後終了 | Backlog |
+| T4~T6 | search_entry / share_action / add_to_home | — | **Deprioritize** (各0.2~0.8%) |
+
+- T1 threshold: 2回以上 (2026-05-18 ユジンさん分析結果)
+- T1 期間: 7日以内 (2026-05-18 ユジンさん分析結果)
+- T4~T6 除外確定 (2026-05-11 分析)
+- **Non-triggering cases 合意 (2026-06-30)**: Android swipe dismissを含むトリガーO。既存の「close button only」→「swipe dismiss含む」に変更。Reach再算定およびスペックWiki反映が必要
+
+**Evaluation Timing**
+
+MINIアプリの**終了イベント**発生時に判定:
+- Close button click (全セッションの約51%)
+- Android: swipe down = Close buttonと同様に終了イベントとして判定
+- Back操作(1st page 戻る)および`liff.closeWindow()` JSは**対象外** (追跡のしやすさと測定の一貫性のため)
+
+**Exclusion 条件**
+
+| Case | Description | Config key | Default |
+|------|-------------|-----------|---------|
+| すでに該当MINIがFavoriteに登録されている場合 | 該当MINI表示禁止 | — | — |
+| Add後にRemoveした場合 | 同一MINI **720時間** (30日) 再表示禁止 | `remove_cooldown_hours` | 720 |
+| Favorite Nudge Dismissした場合 | 同一MINI **336時間** (14日) 再表示禁止 (Not Now クリック基準)。Android back buttonも同様に処理 | `dismiss_cooldown_hours` | 336 |
+| バックグラウンドタブ / 画面離脱 | dismiss処理なし — 表示回数未消費、次のタイミングで再表示 | — | — |
+| ユーザーあたり同一MINI表示上限 | 最大2回。2回ともdismissの場合、以降永久除外 | `per_app_lifetime_cap` | 2 |
+| 当日すでにFavorite Nudgeが表示された場合 | 同一ユーザー同一日付最大1回 | `same_day_nudge_cap` | 1 |
+| `MINI_FAVORITE = OFF`のアプリ | LIFF feature flagベースでFavorite機能が無効なアプリ — Nudge対象から除外 | — | — |
+
+**Config Key (Trigger Design)**
+
+| Config key | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `enable_repeat_use_trigger` | bool | true | T1 repeat_use ON/OFF |
+| `repeat_use_min_count` | int | 2 | T1 繰り返し使用の最小回数 |
+| `enable_history_trigger` | bool | true | T2 history_reentry ON/OFF |
+| `remove_cooldown_hours` | int | 720 | Remove後の該当アプリ再表示禁止期間 |
+| `dismiss_cooldown_hours` | int | 336 | Not Now クリック基準の再表示禁止期間 |
+| `per_app_lifetime_cap` | int | 2 | アプリあたりの生涯最大表示回数 |
+| `same_day_nudge_cap` | int | 1 | 当日最大表示回数 |
+
+### 2.2 UXフロー
+
+**Solution 方針**
+
+| 項目 | 内容 |
+|------|------|
+| Nudge popup | MINIアプリ終了タイミングに**Full Screenオーバーレイ** (フルスクリーン単一タイプ確定、2026-06-19) |
+| Post-add feedback | Favorite追加完了後、MINI Tabへ即座にLanding (Draft A採用) |
+| Favorite Add Snackbar | 既存Action menu経路Toast → Snackbar置き換え (MINI Tab Landing ボタン含む) — ABT除外範囲、Deferred |
+
+**Post-add モーション**
+
+- Mini tab client実装: **LINE Touch Motionと同一** (参照: [LINE Touch Motion スペック](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4156460554))
+- URL scheme:
+  - Unique ID取得可能: `https://line[-beta|-rc].me/nv/minitab/mymini2?highlight_app={UNIQUE_ID}` → モーション演出
+  - Unique ID取得不可: `https://line[-beta|-rc].me/nv/minitab/mymini2` → MyMini移動のみ、モーション非表示
+- Unique ID形式: `v1_<liffId>_<basicSearchId>` (issueLiffView経由で提供)
+
+**Unique ID 取得可否**
+
+| MINIアプリ種別 | 取得可能率 |
+|--------------|--------------|
+| Membership | 100% |
+| Shopcard | 99.47% |
+| **Coupon** | **3.22%** ← OA経由クーポンはbasicSearchId未包含ケースが多数 |
+
+- OA LIFFはお気に入り非対応 → Fav Nudge対象外。スコープ外確定 (2026-06-30)
+
+**Android 動作**
+
+- 戻るボタン: Dismiss処理確定 (2026-06-30、ユンジョンさん異論なし)。dismiss_cooldown適用。スペックWiki反映完了
+
+**Error Case (確定、2026-07-01)**
+
+| # | Case | Spec |
+|---|------|------|
+| 1 | お気に入り追加API失敗 (ネットワーク/サーバーエラー) | エラーポップアップ表示 + Nudgeポップアップ維持 + retry なし。[確認] タップ時: エラーポップアップ閉じる、Nudgeポップアップ維持。メッセージ: "お気に入り登録に失敗しました。もう一度お試しください。" |
+| 2 | API呼び出し中 (Loading) | デフォルトローディング表示。disabled中は重複タップ不可 |
+
+**LINE Touch × Favorite Nudge 優先順位**
+
+Favorite Nudge条件に同時該当する場合は**Favorite Nudge優先** (確定、キョンジンさん同意、2026-05-27)
+
+| # | Case | Behavior |
+|---|------|----------|
+| 1 | Fav Nudge条件該当 + **Add Favorite** クリック | Favorite追加 → MINI Tab移動 + 追加したFavoriteアプリのハイライトモーション |
+| 2 | Fav Nudge条件該当 + **Dismiss** クリック | Favorite未追加 → LINE Touch発動 → MINI Tab移動 + Recentアプリのハイライトモーション |
+| 3 | Fav Nudge条件非該当 (LINE Touch単独) | LINE Touch発動 → MINI Tab移動 + Recentアプリのハイライトモーション |
+
+### 2.3 UIスペック
+
+- **フルスクリーン単一タイプ**確定 (2026-06-19 キックオフ) — UIタイプはABT検証対象外
+- 文言: 「MY MINI」→「Apps tab」変更確定 (MINIタブ上部UI改善によりMY MINI領域削除に伴う反映)
+- Dark mode: ✗ (非対応) / Landscape: ✓ (対応) / Accessibility: ✓
+- デザイン担当: ~~イジヨンさん~~ → **ジュ・ユンジョンさん** (2026-06-09以降変更)。Accessibility検収含む。締め切り: 6/30
+
+**XLT 文言 (EN基準)**
+
+| # | EN |
+|---|----|
+| Message | "Use this MINI App often? Add it to Favorites." |
+| Sub | "Add it to Favorites and access it faster from Apps tab next time." |
+| CTA 1 | "Add to Favorite" |
+| CTA 2 | "Not now" |
+
+### 2.4 ポリシー
+
+- LINE Touch × Favorite Nudge 優先順位: **Favorite Nudge優先**確定 (キョンジンさん同意、2026-05-27)
+- ESC Config vs LIFF Admin: ESC確定 (Configlet: `mini_favorite_nudge`)
+- エラーケース処理 (確定、2026-07-01): エラーポップアップ + ローディングdisabled方式。スペックWiki反映完了
+
+## 4. ESC Config
+
+**Configlet**: `mini_favorite_nudge`
+
+| # | Config Key | Type | Default | 用途 |
+|---|-----------|------|---------|------|
+| 1 | `function.mini_favorite_nudge.repeat_use` | Boolean | false | Exp1 — C: ログのみ / T1: Nudge表示 |
+| 2 | `function.mini_favorite_nudge.history_reentry` | Boolean | false | Exp2 — C: ログのみ / T1: Nudge表示 |
+| 3 | `function.mini_favorite_nudge.enable_repeat_use_trigger` | Boolean | true | T1 repeat_useトリガー ON/OFF |
+| 4 | `function.mini_favorite_nudge.repeat_use_min_count` | int | 2 | T1 繰り返し使用の最小回数 |
+| 5 | `function.mini_favorite_nudge.enable_history_trigger` | Boolean | true | T2 history_reentryトリガー ON/OFF |
+| 6 | `function.mini_favorite_nudge.remove_cooldown_hours` | int | 720 | Remove後の再表示禁止期間 (時間) |
+| 7 | `function.mini_favorite_nudge.dismiss_cooldown_hours` | int | 336 | Not Now クリック後の再表示禁止期間 (時間) |
+| 8 | `function.mini_favorite_nudge.per_app_lifetime_cap` | int | 2 | アプリあたりの生涯最大表示回数 |
+| 9 | `function.mini_favorite_nudge.same_day_nudge_cap` | int | 1 | 当日最大表示回数 |
+
+**フェーズ別状態**
+
+| Config Key | AA Test | AB Test (C) | AB Test (T1) | Rollout |
+|-----------|---------|------------|--------------|---------|
+| `repeat_use` | false | false | **true** | true |
+| `history_reentry` | false | false | **true** | true |
+
+**ESC条件 (未定項目含む)**
+- APP_TYPE: iOS, iOSIPAD, ANDROID, ANDROIDSECONDARY
+- APP_VERSION: >= {target_version} — 開発工数確認後に確定
+- REGION: JP
+- LIBRA_ABTEST_GROUP: {Exp1/Exp2 Libra ID} — EPC実験作成後に発行
+
+**TBD**
+- `{target_version}` 開発確認後に確定
+- `{Exp1 Libra ID}` / `{Exp2 Libra ID}` — EPC実験作成後に発行
+- 「終了タイミング」にESC値を渡す方式の開発確認が必要
+
+## 5. UTS 定義
+
+**最終UTS イベント (確定、2026-06-30)**: impression / add / dismiss の3種
+- `favorite_nudge_trigger_evaluated` 削除確定
+- LIFFレイヤー帰属確定 (2026-06-19 キックオフ)
+- C/Tグループ情報: experimentカラム活用 (event paramsの重複不要)
+- UTSログ設計・Portal登録: TPM (丸さん) 担当確定 (2026-05-27)
+
+| Event | Log Name | Trigger Timing | Purpose | Required Params | Target Group |
+|-------|----------|---------------|---------|-----------------|--------------|
+| Nudge impression | `favorite_nudge_impression` | Nudgeポップアップ表示時 | impression数およびトリガー種別分布の測定 | mini_app_id | T group only |
+| "Add to Favorites" タップ | `favorite_nudge_add` | Addボタンタップ時 | nudge → add 転換率 (Primary metric) | mini_app_id | T group only |
+| "Not Now" タップ | `favorite_nudge_dismiss` | Dismissボタンタップ時 | nudge離脱率の測定 | mini_app_id | T group only |
+
+> **Android back button UTS cancel処理方針**: PM判断後に開発チームへの回答が必要 (小川さん Q2、未解決)
+
+## 6. KPI / 成果測定
+
+| KPI | Baseline | Target |
+|-----|----------|--------|
+| 日間Favorite純増数 | TBD (ユジンさん分析中) | **~10万件/日** (暫定、organic add率差し引き前) |
+| Nudge CTR | TBD | **10%** (Navigation Bar ABT T1結果9.35%参考) |
+| Favorite 14日remove率 | TBD | Control比悪化なし |
+
+- Net Active Favorite: 880K (26.04.12)、Favorite保有ユーザーWeekly Retention: **79.31%**
+- 計算式: Effective Reach(T1+T2 ~1.5M) × Nudge CTR 10% − Baseline organic add率
+
+## 6.5 Test Plan (ABT)
+
+**Hypothesis**
+- Primary: Favorite nudgeに露出されたユーザーはControlグループ比でFavorite add rateが増加する
+- Secondary (Follow-up): Nudgeで発生したFavorite addはMINIアプリの再利用・再訪問増加につながる
+
+**Success Metrics**
+
+| Type | Metric | Decision Rule |
+|------|--------|--------------|
+| Success | Favorite add rate (UU) | Nudgeを通じてFavorite addユーザーの比率上昇を確認 |
+| Sub | Favorite領域アクセスDAU | Favorite追加後に実際に活用するユーザーの増加を確認 |
+| Sub | Favorite経路App CTR | FavoriteショートカットからのApp再起動増加を確認 |
+| Sub | ユーザーあたり平均Favorite add数 | Nudge露出が件数増加につながるか確認 |
+| Sub | ユーザーあたり平均Favorite remove数 | 低品質addによるremove増加の有無を確認 |
+| Guardrail | MINI全体DAU / Session | Nudge導入により全体の使用量が減少していないか確認 |
+| Follow-up (P0) | MINI Tab再訪問率、Favorite領域再訪問率 | 実際の再訪問につながるか確認 (Decision Criteria直結) |
+
+**Libra Setting**
+
+| Category | Experiment 1 (repeat_use) | Experiment 2 (history_reentry) |
+|----------|--------------------------|-------------------------------|
+| Salt key | `EXPCENTER_abt_favorite_nudge` | `EXPCENTER_abt_favorite_nudge` (共通) |
+| Type | ab_test | ab_test |
+| Period | 2026-09-28 ~ 2026-10-16 (3 weeks) | 2026-09-28 ~ 2026-10-16 (3 weeks) |
+| Number of groups | 2 (C / T) | 2 (C / T) |
+| Target user slot | C: 0–119 / T: 120–239 | C: 501–745 / T: 746–990 |
+
+**Decision Criteria** _(2026-07-03更新、Wiki v185反映)_
+
+| Stage | Category | Metric | Criteria | Outcome |
+|---|---|---|---|---|
+| Stage 1 / AB Test → 100% Rollout | Success | Favorite add rate | p < 0.05、uplift AA後に確定 (TBD) | 下記Scenarios参照 |
+| | co-Success | Favorite App CTR | 上昇方向性 (基準はユジンさんと協議) | 下記Scenarios参照 |
+| | Guardrail | per-user session | C比で有意な悪化なし | 悪化時 → リリース保留 |
+| Stage 2 / Follow-up Monitoring | P0 | 14日間のMINI全体Session数 | 方向性確認 | - |
+| | P0 | MINI Tab 1日/7日以内再訪問率 | 方向性確認 | - |
+| | P1 | Favorite領域App Click rate (1日/7日) | 方向性確認 | - |
+
+**Scenarios**
+
+| Scenario | Decision |
+|---|---|
+| add rate ↑ + CTR ↑ | 100% Rollout実施 |
+| add rate ↑ + CTR flat | 原因分析後にiteration検討 |
+| add rate ↑ + CTR ↓ | Rollout保留、原因分析後にiteration |
+| add rate ↓ | 勝者なし |
+
+- CTR基準値未定 (ユジンさんと協議中)
+
+## 7. スケジュール
+
+> 公式ターゲット: **v26.14.0 (暫定)** | Dev: 7/27~8/7 | QA: 8/14~8/28 | Release: ~8/31 | ABT: 9/28~10/16
+
+**Dev & Release**
+
+| Part | Task | 日付 | 担当 | 備考 |
+|------|------|------|------|------|
+| Plan | Go/No-Go、Kickoff、UTS requirement | 6/19完了 | Yongmin | — |
+| Design | Design guide (Full screen) | ~6/26 | ユンジョンさん | Accessibility含む |
+| PIA/Legal | PIA / Legal / Patent / Security check | TBD | Yongmin | — |
+| DA | Baseline data、ABT Test Design | — | ユジンさん | — |
+| UTS | UTS spec / portal / PIA | ~7/24 | 丸さん | — |
+| Plan | ABT design fix、EPC ABT Setting | ~7/24 | Yongmin + ユジンさん | — |
+| XLT | Key prep + Translation | ~7/24 | Yongmin | — |
+| ESC BETA | ESC BETA 作成 + ON 有効化 | Dev着手前 (~7/24) | Yongmin | 開発中の機能確認用 |
+| ESC RC | ESC RC 作成 + ON 有効化 | Dev着手前 (~7/24) | Yongmin | RCビルド機能確認用 |
+| Dev | iOS + Android + Server | 7/27~8/7 | morikubo/Android Dev/onoue | — |
+| ESC REAL | ESC REAL 作成 | BETA QA完了後 | Yongmin | — |
+| Prep release | Gray PPT / CS共有 / Pre-QA / JIRA fix version / リリース・ロールバックシナリオ | ~8/13 | Yongmin | — |
+| QA | 機能/Design/Data/LQA + ESC BETA・RC ON検証 + ESC OFF影響確認 | 8/14~8/28 | QA | — |
+| Release | Release | ~8/31 | — | ESC=OFF状態でリリース |
+
+**ABT スケジュール**
+
+| Phase | 日付 | 期間 |
+|-------|------|------|
+| Release | ~2026-08-31 | — |
+| AA Test | 2026-09-14 ~ 09-16 | 3日 |
+| AA Analysis | 2026-09-17 ~ 09-18 | 2日 |
+| AB Test | 2026-09-28 ~ 10-16 | 3週間 |
+| AB Analysis | 2026-10-19 ~ 10-23 | 1週間 |
+| Post-Analysis | 2026-10-26 ~ 11-06 | 2週間 |
+
+## 8. エッジケース
+
+- **Favorite不可MINIアプリの処理**: `MINI_FAVORITE=OFF`のアプリはNudge対象から除外 (Exclusion条件に含む)
+- **Unique ID取得不可ケース**: モーション非表示(無視)処理 — 最もシンプルでQA負担が低い
+- **お気に入り対応アプリ範囲**: KPIアプリ = Fav対応全体？ファーストパーティ(LINEソリティアなど)の含有有無を要確認
+- **リリース判断基準**: 第1回AB結果のみで判断 vs 後続分析(再訪問・Fav品質)確認後に判断 — 未決
+- **MINI Tab reload**: MINI Tab進入後にアプリを起動して終了し、お気に入り追加時に、URLスキームでMINI Tabを再オープンする際にreloadが必要かどうかの開発確認が必要 (小川さん)
+
+## Deferred (Out of ABT Scope)
+
+**Post-add Snackbar** — Action menu経路でFavoriteを追加した場合の既存Toast → Snackbar置き換え
+- Snackbarメッセージ: "Added to favorites. You can find it in Apps tab."
+- Button: "Go to Apps" → MINI Tab移動 (Unique ID取得時にアプリハイライトモーション演出)
+- ABTスコープ外。今後の別途リリースを検討。
+
+---
+
+## チェックリスト
+
+> 最終更新: 2026-07-01 | 完了時にチェック、新規タスク発生時に追加。今週分は個人TODO.mdにpull。
+
+### 🔴 即時対応 (未解決)
+
+- [x] **[ユジンさん] Non-triggering cases 合意確認** — Android swipe dismissを含むトリガーOとして合意完了 (2026-06-30)。スペック反映が必要 (Reach再算定含む)
+- [x] **[小川さん] Q1 エラーケース PM決定後回答** — エラーポップアップ + ローディングdisabled方式でスペック確定 (2026-07-01)。Wiki反映完了、ユンジョンさんにUI作業依頼、小川さんに開発確認依頼中
+- [ ] **[小川さん] Q2 Android back button UTS cancel処理方針** — Dismiss処理有無のPM判断後に回答
+- [ ] **[ユジンさん] UTS liff_id 結果回信** — 実装可能確認完了、PIA検討要否の案内
+- [x] **[shuhei.nakano] OA Liff外 Unique ID取得不可ケースの範囲確認** — OA LIFFはお気に入り非対応のためFav Nudge対象外。スコープ外確定 (2026-06-30)
+
+### 🟡 Phase 1: Design完了 (~ 6/30)
+
+- [ ] **デザインガイド完了確認** (ユンジョンさん、6/30締め切り) — Accessibility検収含む
+- [x] **Android 戻るボタン動作** — Dismiss処理確定。スペックWiki反映完了 (2026-06-30)
+- [ ] **スペックWiki更新** — Post-addモーション URL scheme、Unique ID方式(`v1_<liffId>_<basicSearchId>`)反映。Reach再算定(swipe dismiss含む)反映
+- [ ] **[PIA] 事前検討依頼** — UTSログ(トリガー条件・クリック行動)の新規収集に該当。`#pia-pm` チャンネルにSlack問い合わせ
+- [ ] **[XLT] ポップアップ文言の多言語翻訳依頼** — 最大文字数確認含む。翻訳完了前にQAスケジュール固定禁止
+- [ ] **[デバイス対応] Dark mode非対応確定** — Full Screenポップアップ基準、スペック反映完了
+- [ ] **[特許/商標権] 検討依頼** — Nudge UIパターン対象、知的財産部に依頼
+
+### 🟡 Phase 2: Dev準備 (7/1 ~ 7/26)
+
+- [ ] **ABT構造の最終確定** — 小川さんからの回答受領後 (2実験同時進行の技術検討)
+- [ ] **Config管理方式の確定** — ESC Configlet `mini_favorite_nudge`確定。target_versionの開発確認が必要
+- [x] **UTSトリガー条件ログ** — `favorite_nudge_trigger_evaluated` 削除確定。最終イベント: impression / add / dismiss の3種
+- [ ] **Favorite不可MINIアプリの処理方法決定**
+- [ ] **Baseline数値確保** (ユジンさん) — organic add率、14日remove率、MINI Tab再訪問率
+- [ ] **お気に入り対応アプリ範囲確認**
+- [ ] **リリース判断基準の決定**
+- [ ] **ユジンさんのABT Design Wiki確認 + PM意見伝達**
+- [ ] **EPC ABT申請** (Baseline受領後) — `#help_experimentcenter` > Request AB testワークフロー提出
+- [ ] **ESC BETA 作成 + ON 有効化** — Dev着手前 (~7/24)
+- [ ] **ESC RC 作成 + ON 有効化** — Dev着手前 (~7/24)
+- [ ] **開発キックオフスペック最終確定 + 共有** — エラーケース全リストアップ含む
+- [ ] **[ABT] Test Requirement文書作成** — Background/Hypothesis/Target User/Key Metric/Schedule
+- [ ] **[ABT] Test Design文書作成** — Sampling rate・SRM level・MDS・有意水準・統計検出力・Success Metric・Guardrail Metric (ユジンさん協働)
+- [ ] **[リリース] リリースシナリオ作成** — Server/App順序、ESCパブリッシュタイミング含む
+- [ ] **[リリース] リリースチームにESC=OFF出荷の事実を事前共有** — Gray PPT提出時に併せて明記
+- [ ] **[リリース] ロールバックシナリオ作成**
+- [ ] **[セキュリティ] セキュリティコンサルティング依頼**
+- [ ] **[事業チーム] グローバル/JP事業チームとのリリース前最終同期** (山崎さんなど)
+- [ ] **[LMP] モニタリング影響確認** — 既存MINI Tab指標にABTの影響がないか事前確認
+
+### ⚪ Phase 3: Dev (7/27 ~ 8/7)
+
+- [ ] **EPC CMS実験詳細スペック入力** — Libra V1 / LINE Application(ESC)設定、C/T1/T2各10%、UTS連携
+- [ ] **ESC Config設定** — AA Test準備用Control/T同一値入力 (repeat_use=false、history_reentry=false)
+- [ ] **開発進行ブロッカーのモニタリング**
+- [ ] **[JIRA] Fix version確認およびPlan BTS更新**
+- [ ] **Pre-QA (Beta)** — Beta配布後にスペック・XLT・デザイン課題を直接確認
+- [ ] **[ABT] モニタリングダッシュボード構築確認** (ユジンさん)
+- [ ] **[セキュリティ] セキュリティ検収依頼**
+- [ ] **ESC REAL 作成** — BETA QA完了後
+
+### ⚪ Phase 4: QA (8/14 ~ 8/28)
+
+- [ ] **QAシナリオ準備** — トリガー条件(T1/T2)別、エラー、エッジケース
+- [ ] **AA Test運営** — ESC同一値設定(false)、最低3日運営後に結果確認
+- [ ] **QA完了確認**
+- [ ] **QA依頼メール送信** — LIFFベースのため別途依頼が必要
+- [ ] **LQA** (UXLTチーム)
+- [ ] **Data QA** — UTSログの正常収集確認 (impression/add/dismiss)
+- [ ] **デザインQA完了確認**
+- [ ] **ESC BETA/RC ON状態の検証**
+- [ ] **ESC OFF状態の影響確認** — 既存機能への影響なしか
+
+### ⚪ Phase 5: ABT & Release (9/1~)
+
+- [ ] **AB Test開始** — ESC repeat_use / history_reentry TグループをtrueOnChange (9/28)
+- [ ] **AB Test運営** — 3週間 (9/28~10/16)、中間結果モニタリング
+- [ ] **Final Approver承認取得後にリリース決定**
+- [ ] **リリース後の後続分析** — MINI Tab再訪問率、Favorite領域再訪問率 (P0 Blocking)
+- [ ] **CS/運営/PR 事前共有**
+- [ ] **SRM 確認**
+- [ ] **Test break モニタリング**
+- [ ] **AB Test終了処理** — Libra Inactive → ESC Config OFF
+- [ ] **最終レポート作成** (DA、ユジンさん)
+
+## 進行ログ
+
+_最終確認: 2026-07-03_
+
+- **2026-07-03**: Decision Criteria内部議論完了 (キョンミンさん協働)。co-SuccessとしてFavorite App CTR追加、Stage 2 Follow-up Monitoringに変更 (pass/fail基準なしで方向性モニタリングのみ)、Scenariosテーブル追加。Wiki v185反映完了。ユジンさんに変更内容を共有しCTR基準値の協議依頼を送信
+- **2026-07-01**: [小川さん] Q1 エラーケース — エラーポップアップ + ローディングdisabled方式でスペック確定。Wiki反映完了、ユンジョンさんにUI作業依頼、小川さんに開発確認依頼中
+- **2026-06-30**: Non-triggering cases合意完了 (ユジンさん) — Android swipe dismissを含むトリガーO。Reach再算定およびスペックWiki反映が必要
+- **2026-06-30**: Android戻るボタンのDismiss処理確定 (ユンジョンさん異論なし)。スペックWiki反映完了
+- **2026-06-30**: OA Liff外Unique ID取得不可ケース — OA LIFFはお気に入り非対応のためFav Nudge対象外確定 (shuhei.nakano)
+- **2026-06-29**: ESC=OFF状態でリリース、ABT開始時にON変更方式を追加 (遅延オープン基準を追加)
+- **2026-06-19**: キックオフ完了 — 大きな課題なし。26.14.0維持。UIタイプ フルスクリーン単一確定。UTS LIFFレイヤー帰属確定
+- **2026-06-16**: Post-addモーション動作方式確定 (Jeffさん × キョンジンさん) — LINE Touch Motionと同一。Unique ID方式 `v1_<liffId>_<basicSearchId>` 暫定確定
+- **2026-06-11**: 日本チーム(山崎さん・岡本さん・谷口さん)への共有完了。特記事項なし
+- **2026-06-09~11**: ターゲット26.13.0 → 26.14.0変更 (6/9 MINI Tab Bi-weekly)。UIタイプ フルスクリーン vs センターポップアップに変更 (ハーフモーダル除外)
+- **2026-06-04**: UIデザイン完了 (イジヨンさん、Full Screen / Half Modal 2タイプ)。ステークホルダー共有完了
+- **2026-05-27**: LINE Touch Motion MTG — Favorite Nudge post-add feedbackをTouch Motionと同一パターンで再利用する方向で確定。Unique ID取得可否を小野上さんに確認予定
+- **2026-05-27**: UTSログ設計・Portal登録はTPM(丸さん)担当確定。LINE Touch × Favorite Nudge優先順位 — Favorite Nudge優先確定 (キョンジンさん同意)
+- **2026-05-26**: ESC Config構造確定 (ユジンさんレビュー) — 独立実験2個方式。UTSログ3種確定 (impression/add/dismiss)
+- **2026-05-19**: 小野上さん — 「LibraだけでOK、EPC特別機能不要ならLibraで」との意見。EPC vs Libraの最終決定を保留
+- **2026-05-18**: T1条件確定 — 7日以内2回以上 (ユジンさん分析結果)。ABT構造変更を検討中
+- **2026-05-13**: EPC Operator権限申請完了 (`#help_experimentcenter`)
+- **2026-05-11**: ユジンさんのDA分析結果受領。T1/T2 Primary確定、T4/T5/T6除外推奨
+
+### 引き継ぎ履歴 (2026-05-28~06-12)
+
+> 📋 [引き継ぎWiki](https://wiki.workers-hub.com/display/CommunicationCompany/Product+2-A+-+Handover+-+26.05.28~06.12)
+
+| Task | 結果 |
+|------|------|
+| ユジンさんのDA分析回答確認 | ✅ T1 threshold分析 + Baseline数値は復帰後に処理 |
+
+## 関連Slack議論
+
+| 日付 | 内容 | リンク |
+|------|------|------|
+| 2026-05-18 | T1条件確定 (7日以内2回) + ABT構造議論 | [pj-miniplatform_browser](https://group-workers-hub.slack.com/archives/C08EQC9QZRD/p1779087765561889?thread_ts=1776386998.936899) |
+| 2026-05-20 | 開発チームESC Config命名規則 + UTSスペック議論 | [team-mini_platform](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1779271776370789?thread_ts=1776999890.346869) |
+| 2026-05-27 | UTSデザイン丸さん確認 — impression/add/dismissログ設計 | [team-mini_platform](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1779790251822659) |
+| 2026-06-04 | UI共有およびUXフィードバック — フルスクリーン/ハーフモーダルオプション、ツールチップドロップ・センターポップアップ検討 | [C08DKSGGEES](https://group-workers-hub.slack.com/archives/C08DKSGGEES/p1780281258390809?thread_ts=1780281040.502219) |
+| 2026-06-04 | ミニタブチームへのスケジュール問い合わせ (キョンジンさん) — 26.13.0暫定ターゲット共有 | [pj-minipf_minitab](https://group-workers-hub.slack.com/archives/C08P8RNNJLE/p1780537504800939) |
+| 2026-06-09 | MINI Tab Bi-weekly — ターゲット26.13.0 → 26.14.0変更確定 | — |
+| 2026-06-09~11 | UIタイプ確定 (フルスクリーン vs センターポップアップ)、デザインガイド依頼 | [C08DKSGGEES](https://group-workers-hub.slack.com/archives/C08DKSGGEES/p1780281040502219) |
+| 2026-06-11 | 日本チームへの共有完了 — 特記事項なし | [C08DKSGGEES](https://group-workers-hub.slack.com/archives/C08DKSGGEES/p1781143518704159) |
