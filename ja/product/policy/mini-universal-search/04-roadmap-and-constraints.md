@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 
 title: "Universal Searchのロードマップと制約"
@@ -96,3 +94,5 @@ Universal Search の phase roadmap と構造的制約をまとめた note です
 - Phase3 は recommend keyword、banner、discovery による探索強化が検討対象です。
 - OA information 表示と rolling search keyword は spec out です。
 - darkmode MINI icon など残タスクは別途管理します。
+
+<!-- auto-translated: 2026-06-24 -->

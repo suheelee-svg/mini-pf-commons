@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 title: "ランキングタブ フィルターアウトロジック"
 owner: Jean.sjkim
@@ -9,6 +7,8 @@ status: "release"
 category: "mini-pf-api"
 wikiurl: "https://jira.workers-hub.com/browse/LINEPLAN-82666"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # ランキングタブ フィルターアウトロジック
 

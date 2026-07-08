@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 title: "ランキングタブ_MINIアプリ拡大"
 owner: Jean.sjkim
@@ -9,6 +7,8 @@ status: "release"
 category: "mini-pf-api"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=3973887924"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # ランキングタブ_MINIアプリ拡大
 

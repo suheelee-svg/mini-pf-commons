@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 
 title: "Navigation ABT実装"
@@ -11,6 +9,8 @@ category: "mini-app-browser"
 wikiurl: "https://wiki.workers-hub.com/display/CommunicationCompany/LINE+MINI+PF+-+Navigation+ABT+Implementation"
 
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # Navigation ABT実装
 

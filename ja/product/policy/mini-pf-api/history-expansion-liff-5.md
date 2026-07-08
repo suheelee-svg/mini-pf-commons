@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 title: "History Expansion (LIFF 5件追加)"
 owner: Jean.sjkim
@@ -9,6 +7,8 @@ status: "release"
 category: "mini-pf-api"
 wikiurl: "https://wiki.workers-hub.com/display/CommunicationCompany/LINE+MINI+PF_MINI+Tab+History+Expansion+-+Specification"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # History Expansion (LIFF 5件追加)
 

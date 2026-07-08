@@ -1,9 +1,10 @@
-<!-- auto-translated: 2026-07-06 -->
 ---
 title: "policy Keyword Index"
 owner: Jean.sjkim
 last_updated: 2026-06-17
 ---
+<!-- auto-translated: 2026-07-06 -->
+
 
 # policy Keyword Index
 この文書は `キーワード -> 説明 -> ショートカット` の順で整理した検索用インデックスだ。

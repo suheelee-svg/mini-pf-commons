@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 
 title: "Full-Flex View（パイロット）"
@@ -11,6 +9,8 @@ category: "mini-app-browser"
 wikiurl: "https://wiki.workers-hub.com/display/CommunicationCompany/LINE+MINI+PF+-+Full-Flex+View+in+MINI+App"
 
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # Full-Flex View（パイロット）
 

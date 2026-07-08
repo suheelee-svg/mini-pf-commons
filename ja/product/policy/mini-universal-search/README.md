@@ -1,4 +1,3 @@
-<!-- auto-translated: 2026-07-06 -->
 ---
 title: "Universal Search 2025 사양 자산화"
 owner: Jean.sjkim
@@ -8,6 +7,8 @@ status: "release"
 category: "mini-universal-search"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=3670527038"
 ---
+<!-- auto-translated: 2026-07-06 -->
+
 
 # Universal Search 2025 仕様の資産化
 

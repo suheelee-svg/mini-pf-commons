@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 
 title: "MINI Home - LIFF Features"
@@ -11,6 +9,8 @@ category: "mini-pf-api"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=3903843089"
 
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # MINI Home - LIFF Features
 

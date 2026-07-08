@@ -1,11 +1,11 @@
-<!-- auto-translated: 2026-06-26 -->
-
 ---
 title: OA LIFF お気に入り対応 — PM Feasibility 分析
 scope: liff-server
 last-reviewed: 2026-06-24
 author: kyungmin (auto-generated via Repo Manager engineering scan)
 ---
+<!-- auto-translated: 2026-06-26 -->
+
 
 # OA LIFF お気に入り対応 — PM Feasibility 分析
 

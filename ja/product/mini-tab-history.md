@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 name: MINI Tab History
 status: ONGOING
@@ -16,6 +14,8 @@ releaseSchedule:
   "26.11.0": "2026-07-18"
 lastUpdated: "2026-06-16T10:00"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # MINI Tab History
 

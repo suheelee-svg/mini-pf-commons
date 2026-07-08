@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 # ── source (팀공통/done 원본 필드) ──────────────────────────────────
 name: Featured MINI V.1
@@ -37,6 +35,8 @@ etc: "Featured MINI 1+2depth: Session -10.7%, DAU +2.6% / 2depth 신규 유입 1
 etc_ja: "Featured MINI 1+2depth: Session -10.7%、DAU +2.6% / 2depth新規流入 1,894 Session、1,460 DAU（Limited Impact）/ 日平均クリック +12,971件"
 etc_en: "Featured MINI 1+2depth: Session -10.7%, DAU +2.6% / 2depth new inflow 1,894 Session, 1,460 DAU (Limited Impact) / Daily avg. clicks +12,971"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 ## 개요 / 概要
 

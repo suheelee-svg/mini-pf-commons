@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 title: "MINI Internal API Integration"
 owner: Jean.sjkim
@@ -9,6 +7,8 @@ status: "release"
 category: "mini-pf-api"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=3472517338"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # MINI Internal API Integration
 

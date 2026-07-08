@@ -1,4 +1,3 @@
-<!-- auto-translated: 2026-07-06 -->
 ---
 title: "2025 MINI App browser 사양 자산화"
 owner: Jean.sjkim
@@ -8,6 +7,8 @@ status: "release"
 category: "mini-app-browser"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=3652544018"
 ---
+<!-- auto-translated: 2026-07-06 -->
+
 
 # 2025 MINI App browser 仕様の資産化
 

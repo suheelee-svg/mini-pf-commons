@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 title: "MINIアプリの履歴リダイレクションロジック"
 owner: Jean.sjkim
@@ -9,6 +7,8 @@ status: "リリース"
 category: "mini-pf-api"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=3365002101"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # MINIアプリの履歴リダイレクションロジック
 

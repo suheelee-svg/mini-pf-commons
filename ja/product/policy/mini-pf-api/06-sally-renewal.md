@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 
 title: "Sallyキャンペーン更新"
@@ -11,6 +9,8 @@ category: "mini-pf-api"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=4109829517"
 
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # Sallyキャンペーン更新
 

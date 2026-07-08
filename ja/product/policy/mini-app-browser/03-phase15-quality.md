@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 
 タイトル: "Multi-tab Phase1.5 品質改善"
@@ -11,6 +9,8 @@
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=2953142445"
 
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # Multi-tab Phase1.5 品質改善
 

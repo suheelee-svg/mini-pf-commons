@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 
 title: "Search Entry Branding and Ordering"
@@ -11,6 +9,8 @@ category: "mini-universal-search"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=2462724657"
 
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # Search Entry Branding and Ordering
 

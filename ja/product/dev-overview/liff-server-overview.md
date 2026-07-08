@@ -1,10 +1,10 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 title: liff-server — エンジニアリング概要
 owner: mini-pf-repo-manager
 last_updated: 2026-06-23
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 > 自動生成 (MINI PF Repo Manager ベースラインスキャン 2026-06-23)
 > 実現可能性評価用の疑似コード — 実際の実装コードではありません

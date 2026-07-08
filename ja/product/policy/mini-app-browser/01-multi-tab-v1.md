@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 title: "Multi-tab v1 基準仕様"
 owner: Jean.sjkim
@@ -9,6 +7,8 @@ status: "release"
 category: "mini-app-browser"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=1975822010"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # Multi-tab v1 基準仕様
 

@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-26 -->
-
 ---
 # ── source (팀공통/done 원본 필드) ──────────────────────────────────
 name: MINI AOA Update
@@ -34,6 +32,8 @@ etc: "CTR Button 1(MINI Tab) :  0.98% → 0.77%, Button 2(LINE MINI OA) :  0.43%
 etc_ja: "CTR Button 1(MINI Tab) :  0.98% → 0.77%, Button 2(LINE MINI OA) :  0.43% → 0.36%, Button 3 (MINI User Guide by MKT team) :  0.45% → 0.43% / MINI Tab流入に占めるAOA経由の流入比率は約0.015%〜0.03%である / Limited Impact"
 etc_en: "CTR Button 1(MINI Tab) :  0.98% → 0.77%, Button 2(LINE MINI OA) :  0.43% → 0.36%, Button 3 (MINI User Guide by MKT team) :  0.45% → 0.43% / The share of AOA-driven traffic within MINI Tab is appx. 0.015%–0.03% / Limited Impact"
 ---
+<!-- auto-translated: 2026-06-26 -->
+
 
 ## 概要 / 개요
 

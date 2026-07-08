@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 # ── source (팀공통/done 원본 필드) ──────────────────────────────────
 name: "Navigation ABT Implementation"
@@ -35,6 +33,8 @@ etc: "FFV(Full-Flex View) 기반 마련"
 etc_ja: "FFV (Full-Flex View) 基盤整備"
 etc_en: "FFV (Full-Flex View) foundation established"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 ## 개요 / 概要
 

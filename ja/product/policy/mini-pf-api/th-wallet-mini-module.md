@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 title: "THウォレットタブ内ミニアプリモジュール改善"
 owner: Jean.sjkim
@@ -9,6 +7,8 @@ status: "release"
 category: "mini-pf-api"
 wikiurl: ""
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # THウォレットタブ内ミニアプリモジュール改善
 

@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 title: "MINI限定の検索サーフェス"
 owner: Jean.sjkim
@@ -9,6 +7,8 @@ status: "リリース"
 category: "mini-universal-search"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=2462724657"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # MINI限定の検索サーフェス
 

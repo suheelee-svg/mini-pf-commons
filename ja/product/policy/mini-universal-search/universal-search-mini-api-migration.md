@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 
 title: "Universal Search MINI APIマイグレーション"
@@ -11,6 +9,8 @@ category: "mini-universal-search"
 wikiurl: "https://wiki.workers-hub.com/display/CommunicationCompany/MINI+PF+-+Universal+Search_+MINI+API+Migration_API_Specification"
 
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # Universal Search MINI APIマイグレーション
 

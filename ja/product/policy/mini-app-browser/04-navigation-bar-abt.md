@@ -1,10 +1,10 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 
 title: "Navigation Bar A/B Test" owner: Jean.sjkim last_updated: 2026-06-17 name: "2025 MINI App browser" status: "release" category: "mini-app-browser" wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=3300107213"
 
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # Navigation Bar A/B Test
 

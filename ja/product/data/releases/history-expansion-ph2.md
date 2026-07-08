@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 # ── source (팀공통/done 원본 필드) ──────────────────────────────────
 name: History Expansion (LIFF 5件追加)
@@ -35,6 +33,8 @@ etc: "신규 LIFF 5종 일평균 View 4.6K · Click 0.1K (전체 비중 0.1%) ·
 etc_ja: "新規LIFF 5種 日平均View 4.6K · Click 0.1K（全体比0.1%）· 上位指標の改善なし"
 etc_en: "New LIFF 5 types daily avg View 4.6K · Click 0.1K (0.1% of total) · No uplift in top-level KPIs"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 ## 개요 / 概要
 

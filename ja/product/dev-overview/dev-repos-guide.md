@@ -1,10 +1,10 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 title: MINI PF 開発レポガイド
 owner: mini-pf-team
 last_updated: 2026-06-23
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 > PMがFeasibilityチェック、企画レビュー、開発チームコミュニケーション時に参照するレポ構造ガイド。
 > 各レポの役割とどこで何を確認できるかを整理する。

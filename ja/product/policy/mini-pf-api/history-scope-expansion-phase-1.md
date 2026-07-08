@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 title: "History Scope Expansion (Phase 1)"
 owner: Jean.sjkim
@@ -9,6 +7,8 @@ status: "release"
 category: "mini-pf-api"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=3656773685"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # History Scope Expansion (Phase 1)
 

@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 title: "Liquid Glassのサポート"
 owner: Jean.sjkim
@@ -9,6 +7,8 @@ status: "リリース"
 category: "mini-app-browser"
 wikiurl: "https://jira.workers-hub.com/browse/LINEPLAN-82782"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # Liquid Glassのサポート
 

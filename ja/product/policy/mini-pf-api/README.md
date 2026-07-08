@@ -1,4 +1,3 @@
-<!-- auto-translated: 2026-07-06 -->
 ---
 title: "MINI Tab - Specification 사양 자산화"
 owner: Jean.sjkim
@@ -8,6 +7,8 @@ status: "release"
 category: "mini-pf-api"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=3172045214"
 ---
+<!-- auto-translated: 2026-07-06 -->
+
 
 # MINI Tab - Specification 仕様の資産化
 

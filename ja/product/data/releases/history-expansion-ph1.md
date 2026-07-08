@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 # ── source (팀공통/done 원본 필드) ──────────────────────────────────
 name: "History Scope Expansion (Phase 1)"
@@ -35,6 +33,8 @@ etc: "My MINI History 기준 / Major Impact / Targeting PopUp 감소 병행 관�
 etc_ja: "My MINI History基準 / Major Impact / Targeting PopUp減少も同時観測（Session -57.1%）"
 etc_en: "Based on My MINI History / Major Impact / Targeting PopUp drop also observed (Session -57.1%)"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 ## 개요 / 概要
 

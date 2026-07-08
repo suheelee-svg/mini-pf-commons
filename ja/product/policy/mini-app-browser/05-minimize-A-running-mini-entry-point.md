@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 
 title: "Minimize A - Running MINI Entry Point / Minimize UI"  
@@ -10,6 +8,8 @@ status: "release"
 category: "mini-app-browser"  
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=2796063831"  
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # Minimize A - Running MINI Entry Point / Minimize UI
 

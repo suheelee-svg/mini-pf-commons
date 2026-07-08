@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 # ── source (팀공통/done 원본 필드) ──────────────────────────────────
 name: "Ranking Tab_Expanding MINI Apps"
@@ -37,6 +35,8 @@ etc: "4/18~5/1 기준 (26.5.0 비중 충분 확보 후) / Needs Further Analysis
 etc_ja: "4/18〜5/1基準（26.5.0比率十分確保後）/ Needs Further Analysis / Ranking Tab比率1.37%（+0.70%p）/ ミニタブ全体の減少影響により絶対数値は限定的"
 etc_en: "Based on 4/18–5/1 (after 26.5.0 sufficiently deployed) / Needs Further Analysis / Ranking Tab share 1.37% (+0.70%p) / absolute impact limited due to overall Mini Tab decline"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 ## 개요 / 概要
 

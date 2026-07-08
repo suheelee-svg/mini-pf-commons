@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 
 title: "ActionSheetのダークモード対応"
@@ -11,6 +9,8 @@ category: "mini-app-browser"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=4082420533"
 
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # ActionSheetのダークモード対応
 

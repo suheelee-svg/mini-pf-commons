@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 # ── source (팀공통/done 원본 필드) ──────────────────────────────────
 name: Sally Campaign MINI App 미션 지원
@@ -35,6 +33,8 @@ etc: "Sally Campaign 유입 기준 / Major Impact / 캠페인 기간 한정 (bef
 etc_ja: "Sally Campaign流入基準 / Major Impact / キャンペーン期間限定（before: 3/18-3/31、after: 4/2-4/15）"
 etc_en: "Based on Sally Campaign inflow / Major Impact / Limited to campaign period (before: 3/18-3/31, after: 4/2-4/15)"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 ## 개요 / 概要
 

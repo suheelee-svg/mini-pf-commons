@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 title: "同意画面でのクローズボタンUIの改善"
 owner: Jean.sjkim
@@ -9,6 +7,8 @@ status: "active"
 category: "channel_verification_screen"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=4281703616"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # 同意画面でのクローズボタンUIの改善
 

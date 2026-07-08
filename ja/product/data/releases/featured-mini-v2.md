@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 # ── source (팀공통/done 원본 필드) ──────────────────────────────────
 name: Featured MINI V.2
@@ -37,6 +35,8 @@ etc: "バックエンドのみの変更 — 効果分析対象外"
 etc_ja: "バックエンドのみの変更 — 効果分析対象外"
 etc_en: "Backend-only change — not applicable for impact analysis"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 ## 개요 / 概要
 

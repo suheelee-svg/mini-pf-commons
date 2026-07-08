@@ -1,4 +1,3 @@
-<!-- auto-translated: 2026-07-06 -->
 ---
 title: "Favorite Nudge PRD"
 owner: yongmin-kim
@@ -24,6 +23,8 @@ milestones:
   abtStart: "2026-09-28"
   # 위키 Schedule 기준으로 동기화 (2026-07-02). 이전값: devStart=7/14, devEnd=8/11, qaStart=8/13, qaEnd=8/27
 ---
+<!-- auto-translated: 2026-07-06 -->
+
 
 ## 関連ドキュメント
 

@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 
 title: "Favorite + Action Menu改善"
@@ -11,6 +9,8 @@ category: "mini-app-browser"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=2595699894"
 
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # Favorite + Action Menu改善
 

@@ -1,10 +1,10 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 
 title: "Sally Campaign v1 Support" owner: Jean.sjkim last_updated: 2026-06-17 name: "MINI Tab - Specification" status: "release" category: "mini-pf-api" wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=3633675032"
 
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # Sally Campaign v1 サポート
 

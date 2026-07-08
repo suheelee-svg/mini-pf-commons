@@ -1,9 +1,10 @@
-<!-- auto-translated: 2026-07-06 -->
 ---
 title: "MINI PF policy"
 owner: Jean.sjkim
 last_updated: 2026-06-17
 ---
+<!-- auto-translated: 2026-07-06 -->
+
 
 # MINI PF policy
 このフォルダは、MINI 関連仕様を `category` 基準で再検索しやすくまとめたローカル knowledge index です。

@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 title: "MINI AOA Update"
 owner: Jean.sjkim
@@ -9,6 +7,8 @@ status: "release"
 category: "mini-pf-api"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?spaceKey=CommunicationCompany&title=MINI+AOA+Landing+URL"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # MINI AOA Update
 

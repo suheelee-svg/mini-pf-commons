@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 title: "Minimize Browser IAB/LIFF - Reopen"
 owner: Jean.sjkim
@@ -9,6 +7,8 @@ status: "release"
 category: "mini-app-browser"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=917235203"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # Minimize Browser IAB/LIFF - Reopen
 

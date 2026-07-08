@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 
 title: "Featured MINI V.2"
@@ -71,3 +69,5 @@ wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=3973887924"
 - リリース分析: `https://wiki.workers-hub.com/display/CommunicationCompany/4.+FY26+Completed+Projects`
 - リリース概要: N/A (バックエンドスペックの更新、ユーザーへの影響は軽微), CLOSED
 - jira: -
+
+<!-- auto-translated: 2026-06-24 -->

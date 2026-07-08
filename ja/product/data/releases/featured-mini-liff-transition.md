@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 # ── source (팀공통/done 원본 필드) ──────────────────────────────────
 name: "Featured MINI (LIFF Transition Spec)"
@@ -37,6 +35,8 @@ etc: "minor update — 효과 분석 해당없음"
 etc_ja: "minor update — 効果分析対象外"
 etc_en: "minor update — not applicable for impact analysis"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 ## 개요 / 概要
 

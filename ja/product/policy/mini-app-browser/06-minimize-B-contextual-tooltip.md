@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 
 title: "最小化 B - ウォレットタブ再エントリーのコンテキストツールチップ"  
@@ -11,6 +9,8 @@ category: "mini-app-browser"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=2946763300"  
 
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # 最小化 B - ウォレットタブ再エントリーのコンテキストツールチップ
 

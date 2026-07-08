@@ -1,4 +1,3 @@
-<!-- auto-translated: 2026-07-06 -->
 ---
 title: "Channel Verification Screen 사양 자산화"
 owner: Jean.sjkim
@@ -8,6 +7,8 @@ status: "active"
 category: "channel_verification_screen"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=192550064"
 ---
+<!-- auto-translated: 2026-07-06 -->
+
 
 # Channel Verification Screen 仕様の資産化
 

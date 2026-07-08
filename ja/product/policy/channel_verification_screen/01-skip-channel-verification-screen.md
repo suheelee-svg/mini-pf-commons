@@ -1,5 +1,3 @@
-<!-- auto-translated: 2026-06-24 -->
-
 ---
 title: "チャネル確認画面をスキップ"
 owner: Jean.sjkim
@@ -9,6 +7,8 @@ status: "active"
 category: "channel_verification_screen"
 wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=192550064"
 ---
+<!-- auto-translated: 2026-06-24 -->
+
 
 # チャネル確認画面をスキップ
 
