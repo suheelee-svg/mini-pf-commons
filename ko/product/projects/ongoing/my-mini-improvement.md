@@ -1,3 +1,8 @@
+---
+owner: kyungmin-chune
+last_updated: 2026-07-15
+---
+
 # My MINI Improvement
 
 ## 기능 개요

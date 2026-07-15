@@ -13,6 +13,8 @@ milestones:
 releaseSchedule:
   "26.11.0": "2026-07-18"
 lastUpdated: "2026-06-16T10:00"
+owner: kyungmin-chune
+last_updated: 2026-07-15
 ---
 
 # MINI Tab History
