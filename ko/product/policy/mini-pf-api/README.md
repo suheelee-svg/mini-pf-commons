@@ -1,7 +1,7 @@
 ---
 title: "MINI Tab - Specification 사양 자산화"
 owner: Jean.sjkim
-last_updated: 2026-06-17
+last_updated: 2026-07-15
 name: "MINI Tab - Specification"
 status: "release"
 category: "mini-pf-api"
@@ -496,6 +496,7 @@ wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=3172045214"
 | History Expansion for LIFF 5 | [history-expansion-liff-5.md](history-expansion-liff-5.md) | done `RELEASE` 문서 backfill |
 | History page on feature flag unification | [history-page-on-feature-flag-unification.md](history-page-on-feature-flag-unification.md) | done `RELEASE` 문서 backfill |
 | History scope expansion - Phase 1 | [history-scope-expansion-phase-1.md](history-scope-expansion-phase-1.md) | done `RELEASE` 문서 backfill |
+| Support for OA-LIFF Dedup Removal in MyMINI | [support-for-oa-liff-dedup-removal-in-mymini.md](support-for-oa-liff-dedup-removal-in-mymini.md) | done `RELEASE` 문서 backfill |
 | MINI AOA update | [mini-aoa-update.md](mini-aoa-update.md) | done `RELEASE` 문서 backfill |
 | Ranking Tab_Expanding MINI Apps | [ranking-tab-expanding-mini-apps.md](ranking-tab-expanding-mini-apps.md) | done `RELEASE` 문서 backfill |
 | Ranking Tab Filter-out Logic | [ranking-tab-filter-out-logic.md](ranking-tab-filter-out-logic.md) | done `RELEASE` 문서 backfill |
@@ -969,6 +970,7 @@ wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=3172045214"
 | LIFF 5 の歴史の拡張 | [history-expansion-liff-5.md](history-expansion-liff-5.md) |完了 `RELEASE` 문서 バックフィル |
 |機能フラグの統合に関する履歴ページ | [機能フラグ統一の履歴ページ](機能フラグ統一の履歴ページ) |完了 `RELEASE` 문서 バックフィル |
 |履歴範囲の拡張 - フェーズ 1 | [履歴スコープ-拡張フェーズ-1.md](履歴スコープ-拡張フェーズ-1.md) |完了 `RELEASE` 문서 バックフィル |
+| OA-LIFF dedup 削除の MyMINI 対応 | [support-for-oa-liff-dedup-removal-in-mymini.md](support-for-oa-liff-dedup-removal-in-mymini.md) |完了 `RELEASE` 문서 バックフィル |
 | MINI AOA アップデート | [mini-aoa-update.md](mini-aoa-update.md) |完了 `RELEASE` 문서 バックフィル |
 |ランキングタブ_MINIアプリの展開 | [ランキングタブエキスパンディングミニアプリ.md](ランキングタブエキスパンディングミニアプリ.md) |完了 `RELEASE` 문서 バックフィル |
 | 「ランキング」タブのフィルタアウトロジック | [ランキング タブ フィルターアウト ロジック.md](ランキング タブ フィルターアウト ロジック.md) |完了 `RELEASE` 문서 バックフィル |

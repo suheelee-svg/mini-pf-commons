@@ -1,7 +1,7 @@
 ---
 title: "MINI PF policy"
 owner: Jean.sjkim
-last_updated: 2026-06-17
+last_updated: 2026-07-15
 ---
 
 # MINI PF policy
@@ -25,8 +25,8 @@ last_updated: 2026-06-17
 
 | Parent 주제 | category / folder | Parent Source | 관리 파일 수 | 주요 사양 축 |
 | --- | --- | --- | --- | --- |
-| 2025 MINI App browser | `mini-app-browser` | `pageId=3652544018` | 12 | `Multi-tab`, `Action Sheet`, `Favorite`, `Navigation Bar`, `Minimize`, `Full-Flex/Floating` |
-| MINI Tab - Specification | `mini-pf-api` | `pageId=3172045214` | 18 | `MINI Tab Phase1`, `Internal API`, `Featured MINI`, `Sally`, `History Redirect` |
+| 2025 MINI App browser | `mini-app-browser` | `pageId=3652544018` | 13 | `Multi-tab`, `Action Sheet`, `Favorite`, `Navigation Bar`, `Minimize`, `Full-Flex/Floating`, `Consent subWindow close UI` |
+| MINI Tab - Specification | `mini-pf-api` | `pageId=3172045214` | 19 | `MINI Tab Phase1`, `Internal API`, `Featured MINI`, `Sally`, `History Redirect`, `OA-LIFF dedup` |
 | Universal search 2025 | `mini-universal-search` | `pageId=3670527038` | 5 | `Universal Search Phase1`, `PRD`, `Search Entry/Result`, `MINI Home Search` |
 | Channel Verification Screen | `channel_verification_screen` | `pageId=192550064` / `pageId=4281703616` | 2 | `Channel consent simplification`, `Comprehensive agreement`, `Splash`, `Incremental agreement`, `Close button UI` |
 
@@ -35,8 +35,9 @@ last_updated: 2026-06-17
 - category를 알고 있으면 해당 폴더 `README.md`부터 본다.
 - 기능 단위로 바로 들어가고 싶으면 각 폴더의 `Feature Files` 섹션 또는 같은 폴더의 개별 `.md` 파일을 연다.
 - `mini-app-browser`에는 Running MINI 관련 `minimize` 상세 문서 `05~07`과 legacy minimize 운영 이력을 정리한 `minimize-browser-reopen.md`가 있다.
-- `mini-app-browser`의 release note에는 Game 카테고리 `Full-Flex/Floating View` pilot과 카테고리별 세션 baseline도 포함한다.
+- `mini-app-browser`의 release note에는 Game 카테고리 `Full-Flex/Floating View` pilot, 카테고리별 세션 baseline, consent subWindow close UI 변경도 포함한다.
 - `mini-pf-api`는 이름과 달리 MINI Tab 전반 스펙 묶음이므로, tab/featured/history/sally 계열은 여기서 찾는다.
+- `mini-pf-api`의 OA-LIFF history dedup 제거 기준은 `support-for-oa-liff-dedup-removal-in-mymini.md`에서 먼저 본다.
 - `mini-pf-api`의 feature flag 기준이 궁금하면 `mini-home-liff-features.md`에서 `MINI_HISTORY_PAGE / MINI_FAVORITE / MINI_RANKING / DISABLE_MULTI_TAB`를 먼저 본다.
 - `channel_verification_screen`은 권한 동의 화면, 채널 동의 간소화, 포괄 동의, 추가 동의, 닫기 버튼 UI 변경을 함께 찾는 category다.
 - `channel_verification_screen`에서 기존 동의 구조는 `01-skip-channel-verification-screen.md`, `26.11.0` 닫기 UI 변경은 `02-close-button-ui-improvement.md`를 먼저 본다.
@@ -72,16 +73,17 @@ last_updated: 2026-06-17
 
 | Parentトピック| category / folder | Parent Source |管理ファイル数主な仕様軸|
 | --- | --- | --- | --- | --- |
-| 2025 MINIアプリブラウザ| `mini-app-browser` | 「pageId = 3652544018」| 12 | 「Multi-tab」、「Action Sheet」、「Favorite」、「Navigation Bar」、「Minimize」、「Full-Flex / Floating」
-| MINI Tab - 仕様| `mini-pf-api` | 「pageId = 3172045214」| 18 | 「MINI Tab Phase1」、「Internal API」、「Featured MINI」、「Sally」、「History Redirect」
+| 2025 MINIアプリブラウザ| `mini-app-browser` | 「pageId = 3652544018」| 13 | 「Multi-tab」、「Action Sheet」、「Favorite」、「Navigation Bar」、「Minimize」、「Full-Flex / Floating」、「Consent subWindow close UI」
+| MINI Tab - 仕様| `mini-pf-api` | 「pageId = 3172045214」| 19 | 「MINI Tab Phase1」、「Internal API」、「Featured MINI」、「Sally」、「History Redirect」、「OA-LIFF dedup」
 | Universal search 2025 | `mini-universal-search` | 「pageId = 3670527038」| 5 | 「Universal Search Phase1」、「PRD」、「Search Entry / Result」、「MINI Home Search」|
 | Channel Verification Screen | `channel_verification_screen` | pageId = 192550064 / pageId = 4281703616 2 | Channel consent simplification、Comprehensive agreement、Splash、Incremental agreement、Close button UI
 
 ## 読み順- categoryを知っていれば該当フォルダ `README.md`から見る。
 - 機能単位にすぐに入れたい場合は、各フォルダの `Feature Files`セクションまたは同じフォルダの個々の `.md`ファイルを開きます。
 - `mini-app-browser`にはRunning MINI関連の `minimize`詳細文書 `05~07`とlegacy minimizeの運営履歴をまとめた `minimize-browser-reopen.md`がある。
-- `mini-app-browser`のリリースノートには、Gameカテゴリ `Full-Flex/Floating View` pilotとカテゴリ別セッションベースラインも含まれる。
+- `mini-app-browser`のリリースノートには、Gameカテゴリ `Full-Flex/Floating View` pilot、カテゴリ別セッションベースライン、consent subWindow close UI変更も含まれる。
 - `mini-pf-api`は名前とは異なり、MINI Tab全体の仕様の束であるため、tab/featured/history/sallyシリーズはここにあります。
+- `mini-pf-api`のOA-LIFF history dedup削除基準は `support-for-oa-liff-dedup-removal-in-mymini.md` を先に見る。
 - `mini-pf-api`の特徴フラグ基準が気になったら、 `mini-home-liff-features.md`で `MINI_HISTORY_PAGE / MINI_FAVORITE / MINI_RANKING / DISABLE_MULTI_TAB`を最初に見てください。
 - `channel_verification_screen`は権限同意画面、チャンネル同意の簡素化、包括同意、追加同意、閉じるボタンUIの変更を一緒に探すcategoryである。
 - `channel_verification_screen`で既存の同意構造は`01-skip-channel-verification-screen.md`、`26.11.0` 閉じるUI変更は`02-close-button-ui-improvement.md`を先に見る。

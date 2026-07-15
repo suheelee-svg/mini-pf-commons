@@ -1,7 +1,7 @@
 ---
 title: "2025 MINI App browser 사양 자산화"
 owner: Jean.sjkim
-last_updated: 2026-06-17
+last_updated: 2026-07-15
 name: "2025 MINI App browser"
 status: "release"
 category: "mini-app-browser"
@@ -518,6 +518,7 @@ wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=3652544018"
 | Full-Flex View (Pilot) | [full-flex-view-mini-app.md](full-flex-view-mini-app.md) | done `RELEASE` 문서 backfill |
 | Support for Liquid Glass | [liquid-glass-support.md](liquid-glass-support.md) | done `RELEASE` 문서 backfill |
 | Navigation ABT Implementation | [navigation-abt-implementation.md](navigation-abt-implementation.md) | done `RELEASE` 문서 backfill |
+| Close Button UI Improvement on Consent Screen | [close-button-ui-improvement-on-consent-screen.md](close-button-ui-improvement-on-consent-screen.md) | done `RELEASE` 문서 backfill |
 ---
 
 ## 日本語訳
@@ -1005,3 +1006,4 @@ wikiurl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=3652544018"
 |フルフレックス ビュー (パイロット) | [フルフレックスビューミニアプリ.md](フルフレックスビューミニアプリ.md) |完了 `RELEASE` 문서 バックフィル |
 |液体ガラスのサポート | [液体ガラスサポート.md](液体ガラスサポート.md) |完了 `RELEASE` 문서 バックフィル |
 |ナビゲーション ABT の実装 | [ナビゲーション-abt-implementation.md](ナビゲーション-abt-implementation.md) |完了 `RELEASE` 문서 バックフィル |
+| Consent Screen の Close Button UI 改善 | [close-button-ui-improvement-on-consent-screen.md](close-button-ui-improvement-on-consent-screen.md) |完了 `RELEASE` 문서 バックフィル |

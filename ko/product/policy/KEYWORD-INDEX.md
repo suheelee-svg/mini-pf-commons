@@ -1,7 +1,7 @@
 ---
 title: "policy Keyword Index"
 owner: Jean.sjkim
-last_updated: 2026-06-17
+last_updated: 2026-07-15
 ---
 
 # policy Keyword Index
@@ -49,6 +49,7 @@ last_updated: 2026-06-17
 | `full-flex view`, `floating view`, `pilot test`, `game mini app`, `darktranslucent`, `module_mode off`, `game session analysis`, `category session`, `session time`, `20.1분`, `2.12` | Game MINI App Full-Flex pilot / floating view 규칙과 카테고리별 세션 baseline | [full-flex-view-mini-app.md](mini-app-browser/full-flex-view-mini-app.md) |
 | `liquid glass`, `glass`, `iOS`, `browser UI`, `browser chrome`, `compatibility` | Liquid Glass 대응 범위와 QA 영향 점검 | [liquid-glass-support.md](mini-app-browser/liquid-glass-support.md) |
 | `T1 rollout`, `Full-Flex View`, `Family Service`, `ESC cleanup`, `26.7.0`, `navigation rollout` | Navigation ABT winner를 운영 규칙으로 rollout한 문서 | [navigation-abt-implementation.md](mini-app-browser/navigation-abt-implementation.md) |
+| `close button`, `Cancel`, `consent screen`, `subWindow`, `SUBWINDOW_HIDE_CLOSE_BUTTON`, `function.liff.consentscreen_ui_enabled`, `DenyPermission`, `26.11.0` | 권한 동의 subWindow의 Native X 버튼을 Login Web Page Cancel 흐름으로 옮긴 26.11.0 release note | [close-button-ui-improvement-on-consent-screen.md](mini-app-browser/close-button-ui-improvement-on-consent-screen.md) |
 
 ## mini-pf-api
 
@@ -72,6 +73,7 @@ last_updated: 2026-06-17
 | `history expansion`, `LIFF 5`, `My MINI`, `coverage`, `3rd party liff` | My MINI history 커버리지 확장과 LIFF 5건 추가 | [history-expansion-liff-5.md](mini-pf-api/history-expansion-liff-5.md) |
 | `history_page_on`, `MINI_HISTORY_PAGE`, `feature flag`, `on/off control`, `flag unification` | History/Favorite/Recommendation 제어용 feature flag 일원화 | [history-page-on-feature-flag-unification.md](mini-pf-api/history-page-on-feature-flag-unification.md) |
 | `history scope expansion`, `phase 1`, `OA LIFF`, `LIFF history`, `history phase 1` | History scope expansion phase 1 범위와 후속 결정 | [history-scope-expansion-phase-1.md](mini-pf-api/history-scope-expansion-phase-1.md) |
+| `OA-LIFF dedup`, `LIFF ID x botMID`, `My MINI history`, `LIFF-1422`, `coupon`, `shopcard`, `membership`, `Kafka`, `26.11.0` | My MINI에서 동일 OA 하위 OA-LIFF 접근 이력을 숨기지 않고 모두 표시하도록 dedup을 제거한 26.11.0 release note | [support-for-oa-liff-dedup-removal-in-mymini.md](mini-pf-api/support-for-oa-liff-dedup-removal-in-mymini.md) |
 | `AOA`, `landing URL`, `rich menu`, `version split`, `26.2.0` | AOA Rich Menu A 버튼의 MINI Tab 랜딩 업데이트 | [mini-aoa-update.md](mini-pf-api/mini-aoa-update.md) |
 | `ranking tab`, `top 50`, `trending now`, `DAU exposure`, `20 to 50` | Ranking Tab 노출 수를 20개에서 50개로 확장한 release note | [ranking-tab-expanding-mini-apps.md](mini-pf-api/ranking-tab-expanding-mini-apps.md) |
 | `filter-out`, `ranking tab`, `exposure control`, `maintenance`, `ranking filter` | Ranking Tab filter-out logic maintenance note | [ranking-tab-filter-out-logic.md](mini-pf-api/ranking-tab-filter-out-logic.md) |
