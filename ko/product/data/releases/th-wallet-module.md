@@ -1,4 +1,6 @@
 ---
+owner: bokyung-park
+last_updated: 2026-07-15
 # ── source (팀공통/done 원본 필드) ──────────────────────────────────
 name: TH 월렛탭 내 미니앱 모듈 개선
 status: RELEASE

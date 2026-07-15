@@ -1,3 +1,9 @@
+---
+title: "LIFF MINI App 개발 가이드"
+owner: kyungmin-chune
+last_updated: 2026-07-15
+---
+
 # LINE Mini App / LIFF 개발 가이드
 
 > 작성: 2026-05-07

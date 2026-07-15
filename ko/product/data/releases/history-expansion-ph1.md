@@ -1,4 +1,6 @@
 ---
+owner: bokyung-park
+last_updated: 2026-07-15
 # ── source (팀공통/done 원본 필드) ──────────────────────────────────
 name: "History Scope Expansion (Phase 1)"
 status: RELEASE

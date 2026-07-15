@@ -1,3 +1,9 @@
+---
+title: "LIFF UTM Parameters"
+owner: kyungmin-chune
+last_updated: 2026-07-15
+---
+
 # LIFF UTM Parameters 정리
 
 > 원본 위키: https://wiki.workers-hub.com/pages/viewpage.action?spaceKey=dpp&title=LIFF+-+LIFF+UTM+Parameters  

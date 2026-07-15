@@ -1,3 +1,9 @@
+---
+title: "LIFF Feature Flag 설정값 확인 쿼리"
+owner: kyungmin-chune
+last_updated: 2026-07-15
+---
+
 # DISABLE_MULTI_TAB=true 설정 Verified MINI 서비스 확인 쿼리
 
 Verified MINI 서비스 중 `DISABLE_MULTI_TAB` feature flag(`DMT`)가 true로 설정된 서비스 목록 조회.

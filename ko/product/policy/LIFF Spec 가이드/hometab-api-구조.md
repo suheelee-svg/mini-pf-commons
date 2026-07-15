@@ -1,3 +1,9 @@
+---
+title: "Hometab API 구조"
+owner: kyungmin-chune
+last_updated: 2026-07-15
+---
+
 # Home Tab 데이터 구조 — Recently Used vs MINI Tab MY MINI
 
 > 마지막 확인: 2026-06-16  

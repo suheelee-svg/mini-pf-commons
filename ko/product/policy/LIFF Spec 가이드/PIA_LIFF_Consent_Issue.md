@@ -1,3 +1,9 @@
+---
+title: "PIA LIFF Consent Issue"
+owner: kyungmin-chune
+last_updated: 2026-07-15
+---
+
 # PIA Issue: LIFF CP 정보이용 동의 미취득 문제
 
 ## 참조 문서

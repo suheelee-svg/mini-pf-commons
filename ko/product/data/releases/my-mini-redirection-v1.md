@@ -1,4 +1,6 @@
 ---
+owner: bokyung-park
+last_updated: 2026-07-15
 # ── source (팀공통/done 원본 필드) ──────────────────────────────────
 name: "MY MINI Redirection v1 — 마지막 조회 페이지 복원"
 status: RELEASE

@@ -1,3 +1,9 @@
+---
+title: "LIFF Jira Ticket 작성 가이드"
+owner: kyungmin-chune
+last_updated: 2026-07-15
+---
+
 # LIFF Jira Ticket 작성 가이드
 
 ## 배경

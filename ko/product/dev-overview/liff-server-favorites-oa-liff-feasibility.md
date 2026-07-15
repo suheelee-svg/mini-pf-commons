@@ -1,4 +1,6 @@
 ---
+owner: kyungmin-chune
+last_updated: 2026-07-15
 title: OA LIFF 즐겨찾기 지원 — PM Feasibility 분석
 scope: liff-server
 last-reviewed: 2026-06-24
