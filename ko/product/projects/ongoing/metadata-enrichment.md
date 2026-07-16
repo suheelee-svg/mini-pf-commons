@@ -1,20 +1,12 @@
 ---
-name: "Metadata Enrichment"
-status: "DEV REVIEW"
-target: "26.15.0 (TBD)"
-startDate: "2026-05-01"
-endDate: "2026-07-21"
-pic: "김소정"
-domain: "PLATFORM"
-expectedImpact: "Active MINI App Backfill 완료율 80%+"
-wikiUrl: "https://wiki.workers-hub.com/display/CommunicationCompany/LINE+MINI+PF+-+Data+Platform+-+Metadata+Enrichment"
-milestones:
-  devStart: ""
-  devEnd: ""
-  qaStart: ""
-  qaEnd: ""
+title: Metadata Enrichment
 owner: Jean.sjkim
-last_updated: 2026-07-15
+last_updated: 2026-07-16
+status: DEV REVIEW
+domain: PLATFORM
+target: 26.15.0 (TBD)
+startDate: 2026-07-15
+endDate: 2026-08-26
 ---
 
 # Metadata Enrichment Spec & Status
@@ -24,39 +16,28 @@ last_updated: 2026-07-15
 - PIC: `김소정`
 - Document Category: `기획 사양 / 상태 추적 / 히스토리 기준 문서`
 - Target Reader: `기획 / 개발 / QA / CBD 운영`
-- Primary Source: `LINE MINI PF - Data Platform - Metadata Enrichment` (`pageId=3854116559`, `v40`)
-- Related Docs: [pia-legal-slack.md](/Users/user/aiwork/md/2026/Metadata%20Enrichment/pia-legal-slack.md), [jira-tracking.md](/Users/user/aiwork/md/2026/Metadata%20Enrichment/jira-tracking.md), `PIA Request Summary (pageId=4099362335)`, `Developer Console research wiki`, `Research Result - Metadata Survey` (`pageId=4194710994`, `v102`), `Channel Description Methodology` (`pageId=4134140714`, `v13`), `Category data migration Slack` (`2026-06-17`), `Category rule review Slack` (`C08G6L1FFUJ / 1781744601.153999`), `Platform approach Slack` (`C08G6L1FFUJ / 1782279692.279919`), `Category display order Slack` (`C08G6L1FFUJ / 1775721596.760729`), `GENAICONTACT-2306`
-- Status Supplements: `Confluence v40 final wiki`, [ongoing.md](/Users/user/aiwork/md/me/ongoing.md), direct Jira checks (`2026-07-03`), `Product 2-A Scrum - FY26.4~26.6 (pageId=3929819931)`, `Channel Description Methodology` (`pageId=4134140714`, `v13`), `Slack thread C08G6L1FFUJ / 1781744601.153999`, `PIA re-check Slack C060CRYGM0V / 1782274344.478749`, `PIA re-check completed Slack C060CRYGM0V / 1782279510.111309`, `Platform approach Slack C08G6L1FFUJ / 1782279692.279919`, `Category display order Slack C08G6L1FFUJ / 1775721596.760729`
-- Source Updated At: `2026-07-10 Slack 기준 Category display order 논의 반영, AI Category 신규 값 미생성 및 Trending Now 기존 Category 매핑 원칙 확인`
-- 스킬 실행 일자: `260710`
+- Primary Source: [LINE MINI PF - Data Platform - Metadata Enrichment](https://wiki.workers-hub.com/pages/viewpage.action?pageId=3854116559) (`pageId=3854116559`, `v41`)
+- Source Updated At: `2026-07-16 Slack 기준 개발 2026-07-15 시작, 2026-08-26 LIFF server release 목표 반영`
+- 스킬 실행 일자: `260716`
 
 ## 스킬 실행 시 업데이트 1줄 요약
 
-- `v40 최종 위키 기준 DEV REVIEW 상태 유지`
-- `260703 Updated 기준 Migration Targets 명확화 항목 반영`
-- `260702 Updated 기준 신규 데이터 필드 추가, AI/User 운영 워크플로우 정의, 롤백 정책 명시, Category migration verification completed 항목 유지`
-- `이번 Data Migration scope는 Description / Category 중심이며, Text Badge는 마이그레이션 대상에서 제외`
-- `Description은 pageId=4134140714 v13 방법론 기준으로 21자 이내 description2 생성`
-- `Category는 사전 정의된 methodology에 따라 분류하되, 판단 불가 데이터는 임의 분류하지 않고 null 유지`
-- `AI Category는 신규 Category 값을 만들지 않고 Trending Now 기존 Category 값으로 매핑`
-- `Category 내 MINI App 표시 순서는 미정이며, 현재 LIFF Admin은 사람이 순서를 지정하는 사양`
-- `표시 순서는 PM 내부에서 MAU/DAU 기반 정렬, Universal Search Phase 2 정렬 로직 재사용, 내부 처리 순서 유지 중 검토 예정`
-- `릴리즈는 전체 일괄 반영보다 단계적 롤아웃 방향이며, 단계 기준은 Server / Data 담당 제안 필요`
-- `변경된 데이터 활용 위치는 취급 정보 변경이 없어 LYPIA 재실행 불필요로 법무 재검토 완료`
-- `플랫폼 방식은 프로덕션 환경 실행 전제이며, 사전 검증과 동일한 AI 모델 확인 후 Gen AI review 진행 필요`
-- `롤백은 별도 UI / 자동 복구보다 batch_id / 백업 / 로그 기반 수동 복구 방향으로 PM 내부 검토 예정`
+- 현재 상태는 `DEV REVIEW`이며 개발은 `2026-07-15` 시작, 배포는 `2026-08-26` 목표로 관리
+- 이번 업데이트는 개발 일정 Slack 근거와 기존 Metadata 생성 / 추천 로직 분리 논의를 함께 반영
+- 남은 판단 포인트는 단계적 rollout 기준, 실제 AI model, 신규 MINI App 정기 보완 방식, batch_id 기반 복구 기준
 
 ## 한눈에 보기
 
 | 항목 | 내용 |
 | --- | --- |
-| 기획서 상태 | `DEV REVIEW` |
-| 상태 현황 | `DEV REVIEW`, `DD Reopened`, `260703 Updated 반영`, `Migration Targets 명확화`, `260702 Updated 반영`, `신규 데이터 필드 추가`, `AI/User 운영 워크플로우 정의`, `Category migration verification completed`, `Category display order 논의 중`, `Text Badge scope 제외`, `LYPIA 재실행 불필요 확인`, `프로덕션 실행 전제` |
-| 타겟 버전 | `26.15.0 (TBD)` |
-| 타겟 일정 메모 | `Feasibility Check in Progress` |
-| 관련 티켓 | `LINEPLAN-82441`, `CONSULTINGDD-248`, `PRIVACY-3666`, `GENAICONTACT-2306` |
-| 관련 승인/체크 | `DD: Reopened (CONSULTINGDD-248)`, `LY PIA: Done / 재실행 불필요`, `AI: Closed / PoC Approved / 실서비스 방식 확정 후 추가 review`, `Release Checklist: TBD` |
-| 핵심 변화 축 | `Description / Category 마이그레이션`, `공통 데이터 필드`, `추가 배치 업데이트`, `기존 값 보호`, `Category 표시 순서`, `롤백 / 이력 관리`, `단계적 롤아웃` |
+| 현재 상태 | `DEV REVIEW` |
+| 타겟 | `26.15.0 (TBD)` |
+| 개발 일정 | `2026-07-15 시작`, `2026-08-26 배포 목표` |
+| 이번 범위 | `Description / Category migration`, `기존 Active MINI App backfill`, `추천 pool 확대` |
+| 제외 / 분리 | `Text Badge migration 제외`, `Trending Now 추천 로직 / 자동 정렬 별도 프로젝트 분리` |
+| 리뷰 상태 | `DD Closed`, `LY PIA Done`, `GenAI PoC Approved / 실서비스 후속 review 필요` |
+| 최신 결정 | `AI Category는 기존 Trending Now Category 값으로 매핑하고, 노출 방식은 LIFF Admin 수동 정렬 유지` |
+| 남은 확인 | `rollout 기준`, `실제 AI model`, `정기 보완 batch`, `복구/이력 관리 기준` |
 
 ## 문서 목적
 
@@ -76,102 +57,61 @@ last_updated: 2026-07-15
 - JP / TW / TH에서 공통으로 쓸 수 있는 `Description / Category` 데이터 필드 구성 범위
 - Developer Console 정식 메타데이터 관리 기능 출시 전까지의 추가 배치 업데이트 운영 범위
 - Text Badge migration은 `260624 Updated` 기준 이번 scope에서 제외
-- 추천 알고리즘 고도화 자체와 `Phase 2` 신규 메타데이터 확장은 직접 구현 밖 후속 범위
+- 이번 프로젝트의 추천 관련 직접 범위는 `추천 대상 pool 확대`까지로 제한
+- Trending Now 추천 로직, 자동 정렬, 순위 결정 방식은 별도 프로젝트로 분리
+- `Phase 2` 신규 메타데이터 확장은 직접 구현 밖 후속 범위
 - `Target Version`은 `26.15.0 (TBD)`로 업데이트됐고, 단계별 반영 기준과 일부 `DEV CHECK / TBD` 값은 미확정 상태
 
 ## 상태 현황
 
-- 위키 문서 자체 상태 `DEV REVIEW`
-- 로컬 추적 기준 현재 프로젝트 상태 `DEV REVIEW`, 타겟 버전 `26.15.0 (TBD)`
-- `2026-07-03` 기준 최종 위키 버전은 `v40`
-- `260624 Updated` History 기준 `Data Migration approach`, `platform outcomes`, `release rollout strategy` 초안이 반영된 상태
-- `260702 Updated` History 기준 신규 데이터 필드 추가, `AI/User` 운영 워크플로우 정의, 롤백 정책 명시, Category migration verification completed 반영 상태
-- `260703 Updated` History 기준 Migration Targets 명확화 항목 반영 상태
-- `260624 Updated` History 기준 Text Badge item은 이번 마이그레이션 scope에서 제외된 상태
-- direct Jira 기준 `CONSULTINGDD-248`은 `Reopened`, `PRIVACY-3666`은 `Done`, `GENAICONTACT-2306`은 `Closed` 상태
-- `GENAICONTACT-2306` 기준 내부 PoC 범위의 진행 승인은 완료됐고, 실제 서비스 반영 시에는 기존 티켓의 `sub-task` 형태로 추가 AI 상담이 필요한 상태
-- 변경된 데이터 활용 위치는 취급 정보 변경이 없어 LYPIA 재실행 불필요로 법무 재검토 완료
-- AI 사용 모델과 MINI PF 연동 방식이 구체화되면 Gen AI review를 추가 진행해야 하는 상태
-- roadmap / scrum supplement에는 이전 표현이 남아 있을 수 있으나, review 상태는 direct Jira 최신 결과를 우선 반영한 상태
-- `2026-04-07` PIA / Legal 사전 상담 thread 시작 후 `CONSULTINGDD-248` 생성, `2026-05-07` 기준 `PRIVACY-3666` 생성 및 PIA 정리 위키 재공유 완료
-- `2026-05-08` 기준 `GENAICONTACT-2306` 생성 후 `2026-05-15` 기준 PoC 승인과 후속 상담 조건 정리까지 완료된 상태
-- `2026-05-29` 유저 자문단 리서치 선공유와 `Research Result - Metadata Survey` (`pageId=4194710994`) 기준 `Description`, 혜택형 문구, `리뷰 / 별점` 같은 신뢰 신호가 사용 의사에 영향을 준다는 근거를 확보한 상태
-- `Phase 2` 메타데이터 항목 우선순위는 해당 리서치 결과를 바탕으로 `CBD / DS` 협의가 필요한 상태
-- `2026-06-01` wrap-up 기준 Category / Text Badge 진행 현황 확인 요청을 진행했고, OA category mapping의 실현 가능성은 아직 불확실한 상태
-- `2026-06-24` 기준 Channel Description 방법론은 별도 위키(`pageId=4134140714`, `v13`)로 확정된 상태
-  - 데이터 소스는 `chgw.channel`의 `channel_id`, `name`, `description`
-  - 생성 방식은 추출 테이블을 Gemini Gem에 업로드한 뒤 row 단위로 `description2`를 생성하는 배치 방식
-  - 출력 기준은 `description` 옆에 `description2` 컬럼을 추가하고, 각 설명을 21자 이내로 요약하는 방식
-  - 품질 확인 기준은 `description2` 생성 여부와 과도하게 일반적인 설명문 대량 생성 여부 확인
-- `2026-06-17` 기준 Developer Console 업데이트 일정과 검토 현황을 담당자에게 문의한 상태
-  - 마이그레이션 이후에도 Developer Console 업데이트가 적용되지 않으면 신규/수정 서비스에서 누락 메타데이터가 계속 생길 수 있음
-  - 중복 보완 작업을 줄이려면 메타데이터 마이그레이션 전에 Developer Console 업데이트 반영 가능 여부와 일정을 확인해야 함
-- `2026-06-17` 기준 Category 데이터 마이그레이션 흐름을 별도 정리한 상태
-  - 목적은 `LIFF Admin`에 등록할 MINI App Category 정보 생성
-  - 추천 MINI App 영역의 노출 카테고리 기준은 `Restaurants`, `Games`, `Promotions`, `Entertainment`, `Shopping`, `Lifestyle`, `HealthCare`
-  - 1차로 `oa_industry_category_name`과 `LIFF Admin Category`를 매칭하고, 1:1 매칭이 어려운 경우 `LIFF Description`을 참고해 최종 Category 확정
-  - OA Category 정보만으로도 재분류가 가능할지 상세 추출 기반으로 테스트 진행 예정
-- `2026-06-18` 기준 Category review file `mini_metadata_processed.xlsx` 공유 후 `Other` category 불일치 확인, `mini_metadata_output_revised.xlsx` 재공유 완료
-- `2026-06-18` 기준 Developer Console 경로가 아직 구체화되지 않아, 신규 MINI App 메타데이터 공백 방지를 위한 정기 추가 방식 검토 필요 상태
-- OA `bot_mid` 기반 Category 매칭은 MINI 정보와 연결성이 낮아 대안 또는 불가 리스크 정리가 필요한 상태
-- `2026-06-22` 기준 Category 분류는 AI 자동 분류 방식에서 OA Category 값 기반 mapping rule 방식으로 전환
-  - 배경: AI가 적절하게 분류하기 어려운 케이스와 검토 대상 과다
-  - 기준: MINI App이 보유한 OA Category 값(C열)을 기준으로 MINI Category(B열)를 매핑
-  - 예외: OA Category가 없는 경우 `Other`로 임시 분류하고, 향후 DDP 업데이트 또는 category 정보 수정 시 반영해 관리하는 안 제안
-  - 현재 상태: `oa_category_rule.xlsx` 기반 검증을 거쳐 `260702 Updated` 기준 category migration verification completed 반영 완료
-  - 최신 리뷰 코멘트: 숙박 시설은 `Entertainment`보다 `Lifestyle` 적합, `Promotions`는 `oa_industry_category_name`만으로 구분 어려움
-  - 소정 follow-up: MINI Category 7개 외 추가 category 사용 여부와 Promotions 세부 분류 가이드 후속 정리 필요
-- `2026-06-24` 기준 플랫폼 요구사항은 공통 필드 구성, Description / Category migration, 추가 배치 업데이트, 대상 추출, backfill, 기존 값 보호, 롤백, 이력 관리, 요청 권한/절차로 정리된 상태
-- `2026-06-30` 주간회의 결과를 반영해 `260702 Updated` 항목이 문서에 반영된 상태
-- `2026-07-03` 기준 latest history `260703 Updated`의 Migration Targets 명확화 항목이 문서에 반영된 상태
-- `2026-07-10` Slack 기준 AI Category는 신규 Category 값을 만들지 않고, 기존 Trending Now Category 값으로 매핑한다는 인식 확인 완료
-- `2026-07-10` Slack 기준 Category 내 MINI App 표시 순서는 미정이며, 현재 LIFF Admin은 사람이 순서를 지정하는 사양임을 확인한 상태
-- Category 표시 순서는 PM 내부 논의 후 `2026-07-13(월)`까지 답변 예정이며, MAU/DAU 기반 정렬 또는 Universal Search Phase 2 정렬 로직 재사용이 후보안으로 올라온 상태
-- `2026-06-24` 기준 플랫폼 차원의 AI 연동 리스크는 구체적인 문제라기보다 리스크 논의이며, 현재는 프로덕션 환경에서 실행하는 전제로 진행 가능하다는 답변 수신
-- `2026-06-24` 기준 사전 검증과 동일한 정확도를 기대하려면 동일한 AI 모델 사용이 필요하므로, 실제 사용 모델 확인 요청 중
+- 위키 문서 상태와 로컬 추적 상태 모두 `DEV REVIEW`
+- 최종 확인 기준은 `2026-07-15`, primary wiki는 `v41`
+- `2026-07-14` Slack 기준 개발은 `2026-07-15` 시작, `2026-08-26` LIFF server release 목표로 진행
+- `260702 Updated` 기준 신규 데이터 필드, AI/User 운영 워크플로우, 롤백 정책, Category migration verification completed 반영 완료
+- `260703 Updated` 기준 Migration Targets 명확화 반영 완료
+- Data Migration scope는 `Description / Category` 중심이며, `Text Badge`는 이번 migration scope에서 제외
+- Category는 신규 Category 값을 만들지 않고 기존 Trending Now Category 값으로 매핑
+- Category 생성으로 추천 pool은 확대하지만, 노출 방식은 기존 `LIFF Admin` 수동 정렬 유지
+- Trending Now 추천 로직과 자동 정렬은 별도 프로젝트로 분리
+- DD / LY PIA / GenAI review는 direct Jira 기준 종료 상태
+- 실제 서비스 반영 전에는 AI model과 MINI PF 연동 방식 확정 후 GenAI 후속 review 필요
 
-## 2026-07-10 Category 표시 순서 논의
+## 2026-07-10~2026-07-13 Category / 추천 로직 의사결정
 
 | 구분 | 내용 |
 | --- | --- |
 | 확인된 원칙 | AI Category는 신규 Category 값을 만들지 않고, 현재 Trending Now에 표시되는 기존 Category 값으로 매핑 |
 | 기대 효과 | 기존 Trending Now Category 값이 데이터로 생성되면 해당 Category에 표시 가능한 MINI App 수 증가 |
 | 새로 확인된 제약 | 현재 LIFF Admin은 사람이 MINI App 표시 순서를 지정하는 사양 |
-| 논의 포인트 | Category 내 표시 가능한 MINI App 수가 늘어날 때 어떤 순서로 보여줄지 미정 |
-| 후보안 | `MAU / DAU` 기반 사용량 높은 서비스 우선 정렬, MINI x Universal Search Phase 2 정렬 로직 재사용, 별도 제어 없이 내부 처리 순서 유지 |
-| 판단 기준 | First view 아래 리스트 조회 빈도, 구현/운영 비용, 자주 쓰이거나 품질이 높은 앱을 상단에 보여줄 필요성 |
-| 다음 액션 | PM 내부 논의 후 `2026-07-13(월)`까지 Onoue-san에게 답변 |
+| 1차 논의 포인트 | Category 내 표시 가능한 MINI App 수가 늘어날 때 어떤 순서로 보여줄지 검토 필요 |
+| 검토된 후보안 | `MAU / DAU` 기반 사용량 높은 서비스 우선 정렬, MINI x Universal Search Phase 2 정렬 로직 재사용, 별도 제어 없이 내부 처리 순서 유지 |
+| 추가 제약 | Universal Search 로직 재사용 시 AI 생성 데이터를 Search DB에 넣어야 하며, Universal Search 검색 품질에 영향을 줄 수 있어 별도 방식 검토와 비용 산정 필요 |
+| 최종 정리 | Category 생성은 이번 범위에서 진행하되, Trending Now 추천 로직과 자동 정렬은 별도 프로젝트로 분리 |
+| 현재 노출 방식 | AI로 Category 데이터를 생성해 pool은 확대하지만, 노출 방식은 기존과 동일하게 LIFF Admin 수동 정렬 및 노출 방식 유지 |
+| 후속 방향 | 추천 로직은 메타데이터 마이그레이션 완료 후 별도 프로젝트로 추진하고, 사전 준비만 병행 |
 
 ## Jira 협업 현황 요약
 
 | Ticket | 역할 | 상태 | 담당 | 현재 확인 포인트 | 현재 액션 |
 | --- | --- | --- | --- | --- | --- |
-| `CONSULTINGDD-248` | DD 리뷰 | `Reopened (To Do)` | `Kang Hyelim` | `Migration Targets 명확화 이후 DD 추가 확인 진행`, `기존 Self-PIA 승인 이력 유지` | `변경된 타겟 범위 기준 DD 확인 후 close 조건 재정리` |
+| `CONSULTINGDD-248` | DD 리뷰 | `Closed` | `Kang Hyelim` | `Migration Targets 명확화 이후 direct Jira 기준 close 확인`, `기존 Self-PIA 승인 이력 유지` | `추가 scope 변경 시 재확인` |
 | `PRIVACY-3666` | LY PIA 리뷰 | `Done` | `Seko Shuhei` | `취급 정보 변경 없음`, `LYPIA 재실행 불필요` 재확인 완료 | `Slack 내용을 티켓 히스토리로 남김` |
 | `GENAICONTACT-2306` | GenAI 활용 적정성 리뷰 | `Closed` | `Lee Addison （이정아）` | `PoC 진행 승인`, `실서비스 반영 시 sub-task 기반 신규 상담 필요`, `Gemini for Workspace와 API 기반 활용 경로 구분` 정리 완료 | `사용 AI 모델과 MINI PF 연동 방식 구체화 후 review 진행` |
 
-- `Metadata Enrichment`의 Jira 협업은 `LY PIA + GenAI Contact`은 종료 상태이고, `DD`는 direct Jira 기준 `Reopened` 상태
+- `Metadata Enrichment`의 Jira 협업은 `DD + LY PIA + GenAI Contact` 모두 direct Jira 기준 종료 상태
 - Jira comment 상세 타임라인과 해석 기준은 [jira-tracking.md](/Users/user/aiwork/md/2026/Metadata%20Enrichment/jira-tracking.md) 우선 참고 원칙
 - 티켓 상태 또는 comment 변화 발생 시 `jira-tracking.md`와 `spec_status.md` 동시 갱신 원칙
 
 ## PIA / Legal Slack 이력
 
-- root thread: `[사전 상담 문의] MINI PF에서의 메타 데이터 마이그레이션`
-- root date: `2026-04-07 15:31 KST`
-- 초기 문의 포인트:
-  - `Channel Description`과 `LIFF Admin (CMS)` 운영 데이터를 활용한 메타데이터 migration
-  - `Self-PIA / Expert PIA` 중 어느 흐름인지 사전 확인
-  - feasibility 단계부터 PIA를 진행해도 되는지 확인
-- 초기 PIA 답변 포인트:
-  - `mini App 메타데이터(3rd Party)`가 `제3자 AI(OpenAI / Google)`로 전달되는 구조인지가 핵심 검토 포인트
-  - 데이터가 `통비/Secret`에 해당하지 않으면 `self PIA` 가능성은 있으나 당시 확정은 어려움
-- 후속 진행:
-  - `DD CONSULTINGDD-248` 생성
-  - 최신 데이터 활용 방식과 정리 위키 재공유
-  - `LY PIA PRIVACY-3666` 생성
-  - 변경된 데이터 활용 위치에 따른 PIA 재검토 필요 여부 Slack 재문의
-  - 취급 정보 변경이 없어 LYPIA 재실행 불필요하다는 법무 재검토 완료
-- 상세 타임라인: [pia-legal-slack.md](/Users/user/aiwork/md/2026/Metadata%20Enrichment/pia-legal-slack.md)
+| 구분 | 내용 |
+| --- | --- |
+| Root thread | `[사전 상담 문의] MINI PF에서의 메타 데이터 마이그레이션`, `2026-04-07 15:31 KST` |
+| 초기 문의 | `Channel Description`과 `LIFF Admin (CMS)` 운영 데이터를 활용한 metadata migration이 `Self-PIA / Expert PIA` 중 어느 흐름인지 확인 |
+| 초기 답변 | `mini App 메타데이터(3rd Party)`가 `제3자 AI(OpenAI / Google)`로 전달되는 구조인지가 핵심 검토 포인트 |
+| 후속 Jira | `CONSULTINGDD-248`, `PRIVACY-3666`, `GENAICONTACT-2306` 생성 후 direct Jira 기준 review 종료 |
+| 최신 결론 | 변경된 데이터 활용 위치는 취급 정보 변경이 없어 LYPIA 재실행 불필요 |
+| 상세 근거 | [pia-legal-slack.md](/Users/user/aiwork/md/2026/Metadata%20Enrichment/pia-legal-slack.md), `Communication Channels`, `Jira 협업 현황 요약` |
 
 ## 배경
 
@@ -269,9 +209,10 @@ last_updated: 2026-07-15
   - LIFF Admin에서 실제 관리 중인 Category 목록은 별도 확인 후 Excel로 수신 필요
 - `2026-07-10` Slack 기준 AI Category는 신규 Category 값을 만들지 않고, 현재 Trending Now에 표시되는 기존 Category 값으로 매핑하는 방식으로 확인
 - Category 값이 생성되면 해당 Category에 표시 가능한 MINI App 수가 늘어나는 구조로 이해
-- Category 내 MINI App 표시 순서는 아직 미정
+- Category 내 MINI App 표시 순서는 이번 프로젝트에서 새로 정의하지 않음
   - 현재 LIFF Admin은 사람이 표시 순서를 지정하는 사양
-  - 후보안은 `MAU / DAU` 기반 정렬, Universal Search Phase 2 정렬 로직 재사용, 별도 제어 없이 내부 처리 순서 유지
+  - AI Category 생성으로 pool은 확대하되, 노출 방식은 기존 LIFF Admin 수동 정렬 및 노출 방식 유지
+  - Trending Now 추천 로직과 자동 정렬은 별도 프로젝트로 분리
 - `Text Badge`는 데이터 정합성 검토 결과와 최신 scope 기준 이번 마이그레이션 대상에서 제외
 
 #### Channel Description 생성 방법론 확정 기준
@@ -280,7 +221,7 @@ last_updated: 2026-07-15
 - 목적: 기존 `Channel Description`을 추천 영역에서 바로 읽을 수 있는 21자 이내 짧은 설명으로 변환
 - 입력 데이터: `chgw.channel`에서 추출한 `channel_id`, `name`, `description` 테이블
 - 파일 형식: `csv`도 가능하나, 검증 과정에서는 `tsv`가 중간 중단이 적어 더 안정적이었던 상태
-- 실행 도구: 생성 전용 Gemini Gem (`https://gemini.google.com/gem/85ad668b7723`)
+- 실행 도구: [생성 전용 Gemini Gem](https://gemini.google.com/gem/85ad668b7723)
 - 실행 방식: 테이블 파일 업로드 후 `description`을 row 단위로 요약 생성
 - 출력 방식: `description` 옆에 `description2` 컬럼 추가 후 테이블 파일로 출력
 - 길이 기준: 각 `description2`는 21자 이내
@@ -312,7 +253,8 @@ last_updated: 2026-07-15
 - 전체 일괄 반영보다 단계적 롤아웃을 우선 검토
 - 초기 대상은 DAU 또는 추천 영역 영향도가 높은 MINI App부터 선별하는 방향
 - 단계 기준은 PM이 고정하지 않고 Server / Data 담당자에게 제안 요청 필요
-- 단계별 반영 후 추천 로직 영향과 시스템 부하 가능성 확인 필요
+- 단계별 반영 후 데이터 품질과 시스템 부하 가능성 확인 필요
+- 추천 로직 영향은 이번 프로젝트에서 직접 해결하지 않고 별도 추천 로직 프로젝트의 검토 항목으로 분리
 - 다음 단계 확대 전 batch 이력과 반영 결과 확인 필요
 
 ### 2. Developer Console 수집 체계와 신규 서비스 정책
@@ -340,7 +282,7 @@ last_updated: 2026-07-15
 | --- | --- | --- |
 | Self-Serve | 운영팀 개입 비중 큼 | CP 직접 입력·수정 구조 확대 |
 | 수집 항목 | Category / Description / Text Badge 중심 | 유저 리서치 결과에 따라 신규 메타데이터 항목 추가 |
-| 추천 활용 | Trending Now 중심 | 추천 / 탐색 / 검색 결과 노출 품질에 공통 활용 |
+| 추천 활용 | Trending Now의 표시 대상 pool 확대 중심 | 추천 로직과 자동 정렬은 별도 프로젝트에서 검토 |
 
 #### 운영 메모
 
@@ -352,62 +294,28 @@ last_updated: 2026-07-15
 - `CBD Developer Console`, `MINI PF Server`, `CMS`, `LIFF Admin`, `AOA / OA` data source 영향 범위
 - AI 기반 Description 생성, Category 분류, `CBD` 수동 검수 프로세스 의존성
 - 추가 배치 업데이트, 백업 테이블, batch_id 기반 이력 관리와 복구 방식 의존성
-- 추천 로직 반영 시점과 단계적 롤아웃 기준에 대한 Server / Data 담당자 검토 의존성
+- 추천 pool 확대에 따른 기존 LIFF Admin 수동 정렬 운영 방식 확인 필요성
+- Trending Now 추천 로직과 자동 정렬은 별도 프로젝트로 분리되므로, 본 프로젝트에서는 직접 구현 의존성에서 제외
 - `CONSULTINGDD-248`, `PRIVACY-3666`, `GENAICONTACT-2306`, `Data Source for PIA Review` 후속 합의 의존성
 - Gen AI review 진행을 위한 AI 모델, MINI PF 연동 방식, 데이터 전송 범위 확인 의존성
 
 ## 현재 확인 포인트
 
-- 타겟 버전 `26.15.0 (TBD)`, `Feasibility Check in Progress` 상태의 후속 검토 진행 중
-- `LY PIA / GenAI Contact`은 종료됐고, `DD`는 `Reopened` 상태로 추가 확인이 필요한 상태
-- `GENAICONTACT-2306` 기준 내부 PoC는 진행 가능하고, 실제 서비스 반영 시에는 기존 티켓 `sub-task`로 AI governance 후속 상담 필요
-- `2026-05-29` 유저 리서치 선공유 결과 기준 `리뷰 / 별점` 같은 신뢰 신호를 추가 메타데이터 후보로 검토하기 시작한 상태
-- 리서치 결과를 근거로 `CBD / DS` 우선순위 협의가 필요한 상태
-- `Description` 방향의 긍정적 반응과 `No Issue` 확인 완료
-- `Text Badge`는 `260624 Updated` 기준 이번 Data Migration scope에서 제외
-- Category 매칭은 OA `bot_mid` 기반 연결성이 낮아, 최신 기준으로는 AI 추론보다 `OA Category -> MINI Category` rule mapping 중심으로 관리 필요
-- Category 데이터 마이그레이션은 `LIFF Admin Category` 생성 용도임을 별도 표시 필요
-  - 확인 thread 1: https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1781591529652589?thread_ts=1777510893.737409&cid=C08G6L1FFUJ
-  - 확인 thread 2: https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1781595989950519?thread_ts=1777510893.737409&cid=C08G6L1FFUJ
-  - 확인할 내용: LIFF Admin에서 실제 관리 중인 Category 목록, OA Category 기반 재분류 결과, 생성 데이터 리뷰 일정
-- `Other` category 불일치 이슈는 revised file 재검토와 category migration verification 반영으로 1차 정리 완료
-- OA Category 기반 mapping rule 검증은 `260702 Updated` 기준 반영 완료
-  - 확인 thread: https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1781827204240799?thread_ts=1781744601.153999&cid=C08G6L1FFUJ
-  - 후속 정리 항목: 운영 단계의 7개 Category 외 확장 여부와 Promotions 세부 분류 가이드 명시 필요
-- Category 표시 순서 정책은 `2026-07-10` Slack 기준 미정
-  - 확인 thread: https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1775721596760729
-  - 확인된 내용: AI Category 신규 값 미생성, 기존 Trending Now Category 값 매핑, LIFF Admin 수동 정렬 사양
-  - 후속 정리 항목: MAU/DAU 기반 정렬, Universal Search Phase 2 정렬 로직 재사용, 내부 처리 순서 유지 중 PM 내부 판단 필요
-- Channel Description 방법론은 `pageId=4134140714 v13` 기준 확정 완료
-  - 확정 범위: `chgw.channel` 추출 파일 기반 21자 이내 `description2` 생성 방식
-  - 남은 확인: 실제 운영 적용 범위, 생성 결과 파일 검수 주체, 검수 큐 연결 방식
-- 단계적 롤아웃 기준은 Server / Data 담당자 제안 필요
-  - 확인할 내용: DAU 기준, 추천 영역 영향도 기준, 데이터 처리량 기준, 서버 부하 가능성 기준
-  - 확인할 이유: 추천 로직에 활용될 수 있는 값이 대량 반영되는 작업이므로 전체 일괄 반영 리스크 검토 필요
-- 변경된 데이터 활용 위치에 따른 PIA 재검토는 완료
-  - 확인 thread: https://group-workers-hub.slack.com/archives/C060CRYGM0V/p1782274344478749?thread_ts=1775543476.397369&cid=C060CRYGM0V
-  - 결과 thread: https://group-workers-hub.slack.com/archives/C060CRYGM0V/p1782279510111309?thread_ts=1775543476.397369&cid=C060CRYGM0V
-  - 확인 결과: AI 추론을 시스템 mapping으로 바꾸는 변경이며 취급 정보에는 변동이 없어 LYPIA 재실행 불필요
-- 플랫폼 실행 방식은 프로덕션 환경에서 진행하는 전제로 정리
-  - 확인 thread: https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1782277480639799?thread_ts=1775721596.760729&cid=C08G6L1FFUJ
-  - 후속 답변 thread: https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1782279692279919?thread_ts=1775721596.760729&cid=C08G6L1FFUJ
-  - 현재 결론: 플랫폼 연동 또는 AI review 관련 이슈는 구체적인 문제라기보다 리스크 논의이며, 리스크가 현실화되면 수용하는 전제로 프로덕션 환경 실행 가능
-  - 남은 확인: 사전 검증과 동일한 정확도 확보를 위해 실제 사용 AI 모델 확인 필요
-- 롤백 / 재처리 방식은 PM 내부 논의 후 확정 예정
-  - 현재 방향: LIAM-hub 또는 MINI PF에 별도 롤백 UI / 자동 복구 기능을 만들기보다, 운영 담당자가 기존 값과 변경 값을 조회하고 수동 수정할 수 있는 수준의 데이터 제공
-  - 필요한 정보: batch_id, 업데이트 전 값, 업데이트 후 값, 대상 데이터 식별 정보, 실행 시점
-- 본격적인 프로젝트 추진 방식과 일정은 `2026-06-30` 주간회의 결과를 반영해 정리 진행 상태
-  - 연락 thread: https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1782273218289989?thread_ts=1775721596.760729&cid=C08G6L1FFUJ
-  - 후속 정리 내용: 단계적 롤아웃 기준, 실행 일정, Server / Data / CBD 협업 방식
-- 추가 배치 업데이트 운영 방식 확인 필요
-  - 확인할 내용: 추가 업데이트 가능 횟수, 요청 주체, 실행 승인 절차, batch_id / 백업 테이블 관리 방식
-- Developer Console 업데이트 일정과 검토 현황 확인 필요
-  - 확인 thread: https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1781669193695739?thread_ts=1781669058.508069&cid=C08G6L1FFUJ
-  - 확인 이유: 마이그레이션 이후에도 생성/수정 경로가 업데이트되지 않으면 누락 메타데이터가 다시 쌓일 수 있음
-  - 확인할 내용: 일정, 검토 상태, 마이그레이션 전 선반영 가능 여부
-- Developer Console 반영이 늦어질 경우, 개발 담당자와 정기 메타데이터 추가 방식 검토 필요
-- `Release Checklist`, `Error Code`, `CMS 동기화 시점`, `Patch 방식`, `Audit Log` 등의 위키 `TBD` 또는 `DEV CHECK` 잔존 상태
-- Scope 표 존재, region / LIFF type / channel type support 값 공란으로 인한 정식 지원 범위 문서 미완성 상태
+핵심은 `리뷰 종료`, `Category 범위 정리`, `rollout / 운영 방식 미확정`으로 나뉨
+
+| 영역 | 현재 확인된 내용 | 남은 확인 / 액션 | 근거 |
+| --- | --- | --- | --- |
+| Target / 일정 | `26.15.0 (TBD)`, 개발 `2026-07-15` 시작, `2026-08-26` 배포 목표 | release checklist 작성, target version 확정 | `한눈에 보기`, `Source of Truth / Sync Basis`, `의사결정 히스토리` |
+| Review gate | `DD / LY PIA / GenAI Contact` direct Jira 기준 종료 | scope 변경 시 DD / PIA / GenAI 재확인 | `Jira 협업 현황 요약` |
+| GenAI 후속 | 내부 PoC 진행 가능, 실서비스 반영 시 `GENAICONTACT-2306` sub-task 기반 후속 상담 필요 | 실제 AI model, MINI PF 연동 방식, 데이터 전송 범위 정리 | `Jira 협업 현황 요약`, [플랫폼 실행 방식 thread](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1782279692279919?thread_ts=1775721596.760729&cid=C08G6L1FFUJ) |
+| Description | [Channel Description Methodology](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4134140714) `v13` 기준 21자 이내 `description2` 생성 방식 확정 | 실제 운영 적용 범위, 생성 결과 검수 주체, 검수 큐 연결 방식 확인 | `사양 > Channel Description 생성 방법론 확정 기준` |
+| Category | 신규 Category 값을 만들지 않고 기존 Trending Now Category 값으로 매핑 | 실제 LIFF Admin Category 목록, 7개 Category 외 확장 여부, Promotions 세부 분류 가이드 정리 | [Description / Category thread](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1777510893737409), [Category data review thread](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1781744601153999) |
+| Text Badge | `260624 Updated` 기준 이번 Data Migration scope에서 제외 | Developer Console 장기 수집 항목 포함 여부 별도 검토 | `적용 범위 / 비대상`, `사양` |
+| 추천 노출 방식 | Category 생성으로 추천 pool은 늘리되, 노출 방식은 기존 LIFF Admin 수동 정렬 유지 | 추천 로직, 자동 정렬, MAU/DAU 기반 정렬은 별도 프로젝트 후보로 정리 | [Trending Now 추천 앱 운영 방식 thread](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1783904938775139), `의사결정 히스토리` |
+| 단계적 rollout | 전체 일괄 반영보다 단계적 rollout 우선 검토 | DAU, 추천 영역 영향도, 데이터 처리량, 서버 부하 기준을 Server / Data 담당자에게 제안 요청 | `사양 > 단계적 롤아웃 방향` |
+| Developer Console | Console 수집 체계가 아직 구체화되지 않아 신규 MINI App metadata 공백 가능성 존재 | Console update 일정, 마이그레이션 전 선반영 가능 여부, 지연 시 정기 보완 방식 확인 | [Developer Console schedule thread](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1782963960411519) |
+| 추가 batch / 복구 | 초기 migration 이후 추가 batch와 batch_id 기반 수동 복구 방향 | 추가 batch 가능 횟수, 요청 주체, 승인 절차, backup / log 필드 범위 확정 | `사양 > 플랫폼 요구사항` |
+| Support matrix / UI detail | region / LIFF type / channel type support matrix와 UI 세부값 일부 공란 | `Release Checklist`, `Error Code`, `CMS 동기화 시점`, `Patch 방식`, `Audit Log`, XLT 문구 보강 | `지원 범위 / 롤아웃 조건` |
 
 ## 지원 범위 / 롤아웃 조건
 
@@ -418,44 +326,50 @@ last_updated: 2026-07-15
 
 ## 현재 기준으로 알아둬야 할 미확정 사항
 
-- `Target Version` `26.15.0 (TBD)`
-- `Release Checklist` `TBD`
-- `NEW` 자동 해제 기간 `N일` `TBD`
-- `CMS 동기화 시점`, `Patch 방식`, `Audit Log`, `Category 반영 캐시 정책` 등 여러 구현 세부의 `DEV CHECK` 상태
-- 단계적 롤아웃 기준 미확정
-  - DAU 기준으로 나눌지, 추천 영역 영향도 기준으로 나눌지 Server / Data 담당자 제안 필요
-  - 1차 반영 규모와 다음 단계 확대 조건 확인 필요
-- 추가 배치 업데이트 운영 방식 미확정
-  - 초기 마이그레이션 이후 1~2회 수준의 추가 batch 가능 여부 확인 필요
-  - 요청 기반 실행 절차와 PM / PO / CBD sync-up 기준 확인 필요
-- 롤백 / 재처리 운영 범위 미확정
-  - MINI PF 또는 LIAM-hub의 별도 롤백 UI / 자동 복구 기능은 1차 범위에서 제외하는 방향
-  - 운영 담당자가 기존 값과 변경 값을 조회하고 수동 수정할 수 있는 정보 제공 수준으로 충분한지 PM 내부 논의 필요
-  - 업데이트 이력에 포함할 필드 범위 확인 필요
-- Gen AI review 후속 범위 미확정
-  - 실제 사용할 AI 모델과 MINI PF 연동 방식 확인 필요
-  - 개발 측 framework 공유 후 Gen AI review 진행 필요
-- 본격 추진 방식과 일정 일부 미확정
-  - `2026-06-30` 주간회의 결과 반영 후 단계적 롤아웃 실행 시점과 협업 일정 세부 확정 필요
-- LIFF Admin 추천 Category 실제 목록 미확정
-  - 현재 Slack에서 확인된 화면 기준 후보는 `Restaurants`, `Games`, `Promotions`, `Entertainment`, `Shopping`, `Lifestyle`, `HealthCare`
-  - 운영/관리용 Category 값과 화면 노출 Category 값의 차이 확인 필요
-  - 생성된 recategorization 데이터 수신 후 리뷰 필요
-  - `Other` category 제외 후 재분류된 revised file 기준 검토 필요
-- Category 내 MINI App 표시 순서 정책 미확정
-  - 현재 LIFF Admin은 사람이 표시 순서를 지정하는 사양
-  - PM 내부 논의 후 `2026-07-13(월)`까지 답변 예정
-  - 후보안은 `MAU / DAU` 기반 정렬, Universal Search Phase 2 정렬 로직 재사용, 내부 처리 순서 유지
-- OA Category 기반 MINI Category mapping rule 운영 가이드 일부 미확정
-  - 현재 사용 가능한 MINI Category가 7개로 고정인지, 추가 category를 둘 수 있는지 확인 필요
-  - `Promotions` 세부 분류 기준과 Lifestyle 이동 기준 명시 필요
-  - OA Category가 없는 `Other` 임시 분류 항목의 DDP / category 정보 업데이트 관리 방식 확인 필요
-- Developer Console 업데이트 일정과 검토 현황 미확정
-  - 메타데이터 마이그레이션 전 반영 가능 여부 확인 필요
-  - 반영 지연 시 누락 메타데이터 보완 작업 재발 가능성 존재
-  - 단기 대안으로 정기 메타데이터 추가 방식 검토 필요
-- XLT 문구, Placeholder, Tip, Error Code 등 Developer Console UI 문구/세부값 미확정 상태
-- region / service type / channel type support matrix 값 공란
+| 우선순위 | 미확정 항목 | 왜 중요한지 | 필요한 결정 / 확인 |
+| --- | --- | --- | --- |
+| P0 | Target version / release checklist | release 판단 기준 | `2026-08-26` 배포 목표 기준 checklist 작성, `26.15.0 (TBD)` 확정 |
+| P0 | 단계적 rollout 기준 | 대량 반영 리스크와 서버 부하 판단 | DAU, 추천 영향도, 처리량, 다음 단계 확대 조건 |
+| P0 | 실제 AI model / MINI PF 연동 방식 | GenAI 실서비스 후속 review 필요 조건 | 개발 framework 공유, GenAI sub-task 진행 여부 |
+| P0 | 추가 batch 운영 방식 | 신규 MINI App metadata 공백 방지 | 추가 batch 가능 횟수, 요청 주체, 승인 절차 |
+| P1 | Rollback / 재처리 범위 | 잘못 반영된 metadata 복구 필요 | batch_id, backup table, log 필드, 수동 복구 기준 |
+| P1 | Developer Console 일정 | 장기 수집 체계와 중복 보완 작업 영향 | 10월 이후 계획, 마이그레이션 전 선반영 가능 여부 |
+| P1 | Category 운영 가이드 | 오분류와 운영 Category 불일치 방지 | 7개 Category 고정 여부, Promotions / Lifestyle 세부 기준 |
+| P1 | LIFF Admin Category 실제 목록 | migration 결과가 운영 목록과 맞는지 확인 필요 | 운영/노출 Category 차이, revised file 리뷰 |
+| P2 | `NEW` 자동 해제 기간 | 신규 서비스 노출 정책 완성 필요 | `N일` 값 확정 |
+| P2 | UI / API 세부값 | QA와 개발 구현 기준 완성 필요 | XLT, Placeholder, Tip, Error Code, CMS 동기화 시점, Patch 방식, Audit Log |
+| P2 | Support matrix | 적용 범위 문서 완성 필요 | region / service type / channel type 값 채움 |
+
+## 의사결정 히스토리
+
+### 2026-07-02~2026-07-03 Marked 사양 업데이트 근거
+
+| 일자 | Slack 근거 | 의사결정 / 사양 반영 | 히스토리 메모 |
+| --- | --- | --- | --- |
+| `2026-07-02` | `C08G6L1FFUJ / 1782963551.575789`, `C08G6L1FFUJ / 1783086780.615319` | `AI 생성 데이터`와 `User 입력 데이터`를 구분해 관리하고, 롤백 기능은 별도 제공하지 않으며, 데이터 수정은 LIFF Admin 운영 방식으로 처리 | 위키 History의 `260702 Updated`에 반영된 신규 데이터 필드, AI/User 운영 워크플로우, 롤백 정책의 직접 근거. `1783086780.615319`는 KST 기준 2026-07-03 follow-up이나 260702 업데이트 배경으로 함께 보관 |
+| `2026-07-02` | `C08G6L1FFUJ / 1782963551.575789` | Category 마이그레이션 최종안과 데이터 생성 테스트 완료 내용을 기획 위키에 반영 | 위키 History의 `Category migration verification completed` 근거 |
+| `2026-07-03` | `C08G6L1FFUJ / 1783038600.281419`, `C08G6L1FFUJ / 1783086780.615319` | 메타데이터 생성은 비정기적으로 여러 번 실행할 수 있어야 하며, 단계적 롤아웃, TW/TH 확장, Developer Console 일정 불일치 대응을 고려 | 위키 History의 `260703 Updated / Clearly Define Migration Targets` 근거 |
+| `2026-07-03` | `C08G6L1FFUJ / 1783038600.281419`, `C08G6L1FFUJ / 1783086780.615319` | 현재 생성 대상은 `Category`와 `Description`이며, 두 값이 모두 없는 MINI App을 1차 대상으로 보되 향후 각 데이터가 없는 경우 해당 데이터를 생성할 수 있는 전제 필요 | Migration Targets 명확화와 추가 batch / backfill 전제의 근거 |
+| `2026-07-07` | `C08G6L1FFUJ / 1783409177.664789` | `User Desc > AI Desc` 우선순위 적용, User Desc가 없고 AI Desc가 있으면 AI Desc를 Description 값으로 사용, CP가 직접 수정한 경우 User Desc로 저장 | AI/User Description 운영 워크플로우 상세화 근거 |
+| `2026-07-07` | `C08G6L1FFUJ / 1783409177.664789` | AI Category는 현재 Trending Now에서 쓰는 추천 Category 값으로 매핑하고, 기존 Category와 같은 성격의 데이터로 활용해 추천 pool을 확대 | AI Category 운영 정책과 추천 pool 확대 목적의 근거 |
+| `2026-07-07` | `C08G6L1FFUJ / 1783409177.664789` | AI Category를 별도 Category로 추가하거나 기존 Category 리스트 끝에 새 항목으로 만들 필요는 없고, 기존 Category 운영 사양을 따르는 방향 | 신규 Category 값 미생성과 기존 Category 매핑 원칙의 근거 |
+
+### 2026-07-09~2026-07-13 추천 로직 분리 결정
+
+| 일자 | Slack 근거 | 의사결정 / 사양 반영 | 히스토리 메모 |
+| --- | --- | --- | --- |
+| `2026-07-09` | `C08G6L1FFUJ / 1783597592.996209` | AI로 보완된 Category가 추천 영역 리스트에 표시되는지, 별도 제어가 필요한지 확인 필요 | Category pool 확대가 실제 노출 리스트와 표시 순서 논의로 이어진 출발점 |
+| `2026-07-10` | `C08G6L1FFUJ / 1783671990.003499`, `C08G6L1FFUJ / 1783672539.374909` | 현재 LIFF Admin은 사람이 표시 순서를 지정하는 사양이며, PM은 표시 순서 로직이 별도로 있을 것으로 오해한 상태였음 | 기존 운영 사양 확인과 PM 내부 판단 필요성이 드러난 지점 |
+| `2026-07-10` | `C08G6L1FFUJ / 1783673558.041229` | Universal Search 정렬 로직 재사용은 Search DB 반영과 검색 품질 영향 가능성이 있어 별도 방식 검토와 비용 산정 필요 | 추천 로직을 현재 프로젝트에 넣기 어려운 기술/운영 제약 근거 |
+| `2026-07-13` | `C08G6L1FFUJ / 1783905532.780079` | 본 프로젝트는 메타데이터 확보를 통해 추천 대상 MINI App pool을 확대하는 데 집중하고, Trending Now 추천 로직은 별도 프로젝트로 분리 | 추천 로직 한계를 감안하고 현재 프로젝트는 pool 확대까지만 진행한다는 최종 방향 |
+| `2026-07-13` | `C08G6L1FFUJ / 1783915728.561359` | Category 생성은 이번 범위에서 진행하되, 노출 방식은 기존과 동일하게 LIFF Admin 수동 정렬 및 노출 방식을 유지 | Category 데이터 생성과 추천 로직 개발을 분리한 최종 사양 |
+| `2026-07-13` | `C08G6L1FFUJ / 1783915910.355989` | Onoue-san이 위 분리 방향을 확인 | 추천 로직 분리 결정의 협업 확인 근거 |
+| `2026-07-14` | `C08G6L1FFUJ / 1784019450.359519` | 개발은 `2026-07-15`부터 시작하고, `2026-08-26` LIFF server release 일정에 맞춰 배포 목표를 잡음 | 개발 기간과 배포 목표를 로컬 추적 일정에 반영한 직접 근거 |
+
+- 이번 프로젝트의 추천 관련 목적은 `메타데이터 확보 → 기존 Trending Now Category에 매핑 가능한 MINI App 수 증가 → 추천 pool 확대`까지로 정리
+- `어떤 앱을 어떤 순서로 자동 추천/정렬할지`는 본 프로젝트의 직접 범위가 아니라 별도 추천 로직 프로젝트의 검토 범위
+- 단기 노출 방식은 기존 LIFF Admin 수동 정렬 및 노출 방식을 유지
+- Universal Search Phase 2 로직 재사용은 후보로 언급됐지만, Search DB 반영과 검색 품질 영향 가능성 때문에 본 프로젝트의 즉시 적용 범위에서는 제외
 
 ## 사양변경사항
 
@@ -472,104 +386,73 @@ last_updated: 2026-07-15
 | `2026-07-02` | `Update the specifications based on the outcomes of the June 30 meeting`, `Add new data fields and define the operational workflow (AI/User) and rollback policy`, `Category migration verification completed` | `260702 Updated` |
 | `2026-07-03` | `Clearly Define Migration Targets` | `260703 Updated` |
 
-### 현재 추적 메모
+### 보조 추적 기준
 
-- 현재 확인 페이지 버전 `v40`, latest marked history는 `2026-07-03` 기준 `260703 Updated` 상태
-- 문서 표기 `DEV REVIEW`, 운영 추적 상태 `DEV REVIEW`, review gate는 `DD Reopened` 포함 상태
-- `CONSULTINGDD-248`은 `2026-07-03` 기준 `Reopened`, `PRIVACY-3666 Done`, `GENAICONTACT-2306 Closed` 확인 상태
-- direct Jira 결과 기준 내부 PoC는 진행 승인 상태이며, 실제 서비스 반영 시 `GENAICONTACT-2306`의 `sub-task` 기반 추가 상담 필요 상태
-- `2026-05-07` 위키 History 기준 `Data Source for PIA Review` 업데이트 반영 후 PIA 확인 지속 진행 상태
-- `2026-05-29` `Research Result - Metadata Survey` 선공유 수신 기준 `리뷰 / 별점` 같은 신뢰 신호를 `Phase 2` 후보 메타데이터로 검토 시작한 상태
-- `2026-06-01` wrap-up 기준 Category / Text Badge 진행 현황 확인 요청과 OA category mapping feasibility 불확실성이 추가 확인된 상태
-- `2026-06-15` 기준 Description prompt 위키 작성 완료 상태
-- `2026-06-17` 기준 Developer Console 업데이트 일정과 검토 현황 확인 요청 Slack thread 추가
-- `2026-06-17` 기준 Category 데이터 마이그레이션 흐름을 Description 생성 흐름과 분리해 추적
-  - LIFF Admin 추천 Category 생성을 목표로 OA Category와 LIFF Description 기반 분류 방향 정리
-  - OA Category만으로 재분류 가능한지 상세 추출 기반 테스트 예정
-  - 생성된 Category 데이터 공유 후 리뷰 예정
-- `2026-06-18` 기준 Category review file 공유 후 `Other` category 불일치 확인, revised file 재공유 완료
-- `2026-06-18` 기준 Developer Console 미준비 시 정기 메타데이터 추가 방식 검토 필요성 추가
-- `2026-06-22` 기준 Category 분류는 AI 자동 분류가 아니라 OA Category 값 기반 MINI Category mapping rule로 전환
-- `2026-06-22` Slack thread `C08G6L1FFUJ / 1781744601.153999`에서 `oa_category_rule.xlsx` 리뷰 요청 완료
-- `2026-06-22` Hamamoto-san 리뷰 기준, 숙박 시설은 `Lifestyle` 적합, `Promotions`는 `oa_industry_category_name`만으로 분류 어려움
-- `2026-07-02` final wiki 기준 Category migration verification completed 반영 완료
-- `2026-07-03` final wiki 기준 Migration Targets 명확화 항목 반영 완료
-- `2026-07-10` Slack thread `C08G6L1FFUJ / 1775721596.760729` 기준 AI Category는 신규 Category 값을 만들지 않고 Trending Now 기존 Category 값으로 매핑한다는 인식 확인 완료
-- `2026-07-10` Slack 기준 Category 내 표시 가능한 MINI App 수가 늘어날 때의 표시 순서 정책이 신규 논의 항목으로 추가
-- `2026-07-10` Slack 기준 현재 LIFF Admin은 사람이 표시 순서를 지정하는 사양이며, PM 내부에서 MAU/DAU 기반 정렬 또는 Universal Search Phase 2 정렬 로직 재사용 여부를 검토 후 답변 예정
-- `2026-06-24` 기준 Channel Description 방법론 pageId=4134140714 v13 확인 완료
-- `2026-06-24` 기준 Description 생성 방식은 `chgw.channel`의 `channel_id`, `name`, `description` 추출 테이블을 Gemini Gem에 업로드해 21자 이내 `description2`를 생성하는 방식으로 정리
-- `2026-06-24` 기준 프롬프트는 많은 규칙을 넣기보다 짧고 단순하게 유지하는 방향으로 확정
-- `2026-06-24` 기준 품질 검수는 `description2` 생성 여부와 일반적인 설명문 대량 생성 여부를 확인하는 방식으로 정리
-- `2026-06-24` 기준 Text Badge는 Data Migration scope에서 제외
-- `2026-06-24` 기준 Description / Category 공통 필드 구성과 추가 배치 업데이트 지원이 플랫폼 요구사항으로 정리
-- `2026-06-24` 기준 잘못 반영된 batch 복구를 위한 백업 테이블 또는 batch_id 기준 복구 방식 필요성이 추가
-- `2026-06-24` 기준 전체 일괄 반영보다 단계적 롤아웃을 우선 검토하고, 단계 기준은 Server / Data 담당자 제안이 필요한 상태
-- `2026-06-24` 기준 변경된 데이터 활용 위치에 따른 PIA 재검토 필요 여부 Slack 재문의
-- `2026-06-30` 주간회의 결과를 반영해 `260702 Updated`로 사양 업데이트 완료
-- `2026-06-24` 기준 변경된 데이터 활용 위치는 취급 정보 변경이 없어 LYPIA 재실행 불필요로 법무 재검토 완료
-- `2026-06-24` 기준 플랫폼 실행 방식은 프로덕션 환경 실행 전제로 정리
-- `2026-06-24` 기준 사전 검증과 동일한 AI 모델 사용 필요성이 제기되어 실제 사용 모델 확인 요청 중
-- `2026-06-24` 기준 롤백은 별도 UI / 자동 복구보다 batch_id / 백업 / 로그 기반 수동 복구 방향으로 PM 내부 검토 예정
+- 현재 확인 페이지 버전은 `v41`, latest marked history는 `2026-07-03 / 260703 Updated` 기준
+- 리뷰 gate는 `2026-07-15` direct Jira 기준 `CONSULTINGDD-248 Closed`, `PRIVACY-3666 Done`, `GENAICONTACT-2306 Closed` 상태
+- Slack 기반 결정 근거는 `Communication Channels`와 `의사결정 히스토리` 우선 확인
+- 링크 기준 문서는 `Related Documents`, Slack 기준 thread는 `Communication Channels` 우선 확인
 
-## 이번주 수행 업무 / 다음주 해야 할 일
+## 다음 액션
 
-- 기준 주간: `2026-07-06 ~ 2026-07-10`
-- 업데이트 시각: `2026-07-10 17:48 KST`
+| 우선순위 | Action | 확인 대상 | 근거 |
+| --- | --- | --- | --- |
+| P0 | Target version과 release checklist 확정 | PM / Server / Data | `현재 기준으로 알아둬야 할 미확정 사항` |
+| P0 | 실제 AI model과 MINI PF 연동 방식 정리 | Server / Data / GenAI review 담당 | `Jira 협업 현황 요약`, `현재 확인 포인트` |
+| P0 | 단계적 rollout 기준 제안 수신 | Server / Data | `사양 > 단계적 롤아웃 방향` |
+| P1 | 추가 batch 운영 기준 확정 | PM / PO / CBD / Server | `사양 > 플랫폼 요구사항` |
+| P1 | batch_id / backup / log 기반 복구 기준 확정 | Server / 운영 담당 | `현재 확인 포인트` |
+| P1 | Category 운영 가이드 보강 | PM / CBD / Data | `현재 기준으로 알아둬야 할 미확정 사항` |
+| P1 | 추천 로직 별도 프로젝트 사전 검토 항목 정리 | PM / Search 또는 추천 담당 | `2026-07-10~2026-07-13 Category / 추천 로직 의사결정` |
 
-### 이번주 수행 업무
+## Source of Truth / Sync Basis
 
-- `2026-07-10`: AI Category가 신규 Category 값을 만들지 않고 Trending Now 기존 Category 값으로 매핑된다는 인식 확인
-- `2026-07-10`: Category 값 생성으로 해당 Category에 표시 가능한 MINI App 수가 늘어나는 구조 확인
-- `2026-07-10`: 현재 LIFF Admin은 사람이 표시 순서를 지정하는 사양임을 확인
-- `2026-07-10`: Category 내 MINI App 표시 순서 정책을 PM 내부 논의 항목으로 등록
-- `2026-07-10`: 후보안으로 MAU/DAU 기반 정렬, Universal Search Phase 2 정렬 로직 재사용, 내부 처리 순서 유지 정리
+| Source | Current Basis | When It Wins | Last Checked |
+| --- | --- | --- | --- |
+| Primary Wiki | [pageId=3854116559 / v41](https://wiki.workers-hub.com/pages/viewpage.action?pageId=3854116559) | `최신 사양 본문, History Marked, scope 기준` | `2026-07-15` |
+| Direct Jira | [LINEPLAN-82441](https://jira.workers-hub.com/browse/LINEPLAN-82441), [CONSULTINGDD-248](https://jira.workers-hub.com/browse/CONSULTINGDD-248), [PRIVACY-3666](https://jira.workers-hub.com/browse/PRIVACY-3666), [GENAICONTACT-2306](https://jira.workers-hub.com/browse/GENAICONTACT-2306) | `리뷰 상태, 담당, 티켓 종료 여부 기준` | `2026-07-15` |
+| Slack / Meeting | `Communication Channels`에 정리된 주요 thread | `위키에 아직 반영되지 않은 최신 결정과 협업 맥락 기준` | `2026-07-15` |
+| Roadmap / Scrum | [Roadmap](https://wiki.workers-hub.com/pages/viewpage.action?pageId=3699295481), `pageId=3929819931`, [ongoing.md](/Users/user/aiwork/md/me/ongoing.md) | `active project 상태와 주간 진행 상황 보조 기준` | `2026-07-15` |
+| Figma / Design | `확인 필요` | `화면 UI 기준이 별도 확정된 경우 화면 상세 기준` | `확인 필요` |
+| Local Notes | `jira-tracking.md`, `pia-legal-slack.md`, `recommendation-logic-concept.md` | `Jira / Slack 상세 히스토리와 해석 보조 기준` | `2026-07-15` |
 
-### 다음주 해야 할 일
+## Related Documents
 
-- Category 내 MINI App 표시 순서 정책 PM 내부 논의 후 Onoue-san에게 답변 필요
-- MAU/DAU 기반 정렬을 적용할 경우 필요한 데이터 소스와 갱신 주기 확인 필요
-- Universal Search Phase 2 정렬 로직 재사용 가능 여부를 Suchino-san 또는 담당 개발자와 확인 필요
-- First view 아래 리스트 조회 빈도 확인 가능 여부 검토 필요
-- Server / Data / CBD 협업 방식과 R&R 정리 필요
-- 실제 사용 AI 모델과 MINI PF 연동 방식 확인 필요
-- batch_id / 백업 / 로그 기반 롤백과 재처리 운영 기준 확정 필요
-- 운영 단계 Category 세부 분류 가이드와 Promotions 분류 기준 명시 필요
+| Type | Document | Role | Latest Basis |
+| --- | --- | --- | --- |
+| Project Wiki | [Metadata Enrichment Wiki](https://wiki.workers-hub.com/pages/viewpage.action?pageId=3854116559) | `기획/사양 기준` | `v41 / 260702, 260703 Marked 반영` |
+| Roadmap | [1. On-going Projects & Roadmap](https://wiki.workers-hub.com/pages/viewpage.action?pageId=3699295481) | `PIC active project 상태 보조 기준` | `v152 / Metadata DEV REVIEW, target TBD` |
+| Figma / Design | `확인 필요` | `디자인/화면 기준 존재 여부 확인` | `확인 필요` |
+| Jira | [LINEPLAN-82441](https://jira.workers-hub.com/browse/LINEPLAN-82441) | `Plan ticket / 프로젝트 추적` | `In Progress / 2026-04-13 updated` |
+| Jira | [CONSULTINGDD-248](https://jira.workers-hub.com/browse/CONSULTINGDD-248) | `DD 리뷰` | `Closed / 2026-07-07 updated` |
+| Jira | [PRIVACY-3666](https://jira.workers-hub.com/browse/PRIVACY-3666) | `LY PIA 리뷰` | `Done / 2026-06-24 updated` |
+| Jira | [GENAICONTACT-2306](https://jira.workers-hub.com/browse/GENAICONTACT-2306) | `GenAI 활용 리뷰` | `Closed / 2026-05-18 updated` |
+| Related Wiki | [메타 데이터 관리 자동화 Reference Research](https://wiki.workers-hub.com/pages/viewpage.action?pageId=3965273073) | `Developer Console / 경쟁사 리서치 근거` | `위키 링크 기준` |
+| Related Wiki | [PIA Request Summary](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4099362335) | `PIA 데이터 소스 설명 기준` | `Jira comment에서 최신 기준으로 참조` |
+| Related Wiki | [Channel Description Methodology](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4134140714) | `Description 생성 방법론` | `v13 / 21자 description2 생성 방식` |
+| Related Wiki | [Research Result - Metadata Survey](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4194710994) | `유저 리서치 근거` | `v102 / metadata 클릭 의향 근거` |
+| Local Note | [jira-tracking.md](/Users/user/aiwork/md/2026/Metadata%20Enrichment/jira-tracking.md) | `Jira 협업 히스토리` | `direct Jira 재확인 필요` |
+| Local Note | [pia-legal-slack.md](/Users/user/aiwork/md/2026/Metadata%20Enrichment/pia-legal-slack.md) | `PIA / Legal Slack 히스토리` | `Slack thread 보조 기준` |
 
-### 주간 근거 파일
+## Communication Channels
 
-- Primary wiki `pageId=3854116559` (`v40`)
-- Scrum wiki `pageId=3929819931`
-- Jira `CONSULTINGDD-248`, `PRIVACY-3666`, `GENAICONTACT-2306`
-- Slack thread `C08G6L1FFUJ / 1775721596.760729`
-
-## 참고 링크
-
-- 📄 Primary Wiki: https://wiki.workers-hub.com/pages/viewpage.action?pageId=3854116559
-- 📄 Related Wiki: https://wiki.workers-hub.com/pages/viewpage.action?pageId=3965273073#tab-Developer+Console+%EB%A6%AC%EC%84%9C%EC%B9%98
-- 📄 PIA Request Summary: https://wiki.workers-hub.com/pages/viewpage.action?pageId=4099362335
-- 📄 Description Prompt: https://wiki.workers-hub.com/pages/viewpage.action?pageId=4134140714
-- 📄 Developer Console Update Follow-up Slack: https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1781669193695739?thread_ts=1781669058.508069&cid=C08G6L1FFUJ
-- 📄 Category Migration Slack 1: https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1781591529652589?thread_ts=1777510893.737409&cid=C08G6L1FFUJ
-- 📄 Category Migration Slack 2: https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1781595989950519?thread_ts=1777510893.737409&cid=C08G6L1FFUJ
-- 📄 Category Rule Review Slack: https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1781827204240799?thread_ts=1781744601.153999&cid=C08G6L1FFUJ
-- 📄 Category Display Order Slack: https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1775721596760729
-- 📄 PIA Re-check Slack: https://group-workers-hub.slack.com/archives/C060CRYGM0V/p1782274344478749?thread_ts=1775543476.397369&cid=C060CRYGM0V
-- 📄 PIA Re-check Result Slack: https://group-workers-hub.slack.com/archives/C060CRYGM0V/p1782279510111309?thread_ts=1775543476.397369&cid=C060CRYGM0V
-- 📄 Project Schedule Weekly Meeting Slack: https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1782273218289989?thread_ts=1775721596.760729&cid=C08G6L1FFUJ
-- 📄 Platform Approach Slack: https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1782277480639799?thread_ts=1775721596.760729&cid=C08G6L1FFUJ
-- 📄 Platform Follow-up Slack: https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1782279692279919?thread_ts=1775721596.760729&cid=C08G6L1FFUJ
-- 📄 Local PIA / Legal Slack History: [pia-legal-slack.md](/Users/user/aiwork/md/2026/Metadata%20Enrichment/pia-legal-slack.md)
-- 📄 Local Jira Tracking: [jira-tracking.md](/Users/user/aiwork/md/2026/Metadata%20Enrichment/jira-tracking.md)
-- 📄 Status Supplement: [ongoing.md](/Users/user/aiwork/md/me/ongoing.md)
-- 🎫 Plan Ticket: https://jira.workers-hub.com/browse/LINEPLAN-82441
-- 🎫 DD Ticket: https://jira.workers-hub.com/browse/CONSULTINGDD-248
-- 🎫 LY PIA Ticket: https://jira.workers-hub.com/browse/PRIVACY-3666
-- 🎫 GenAI Contact Ticket: https://jira.workers-hub.com/browse/GENAICONTACT-2306
+| Thread | Topic | 핵심 요약 | 현재 결론 / 반영 위치 |
+| --- | --- | --- | --- |
+| [C08G6L1FFUJ / 1777428290](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1777428290572859) | `PIA / GenAI review 정보 요청` | `PIA 검토에 필요한 데이터 취득 방식, 원천 시스템, 저장 위치, 연계 방식, AI 처리 방식 정리 요청` | `PIA와 GenAI review 분리 진행 / PIA 이력, Jira 요약, 의사결정 히스토리 반영` |
+| [C08G6L1FFUJ / 1777428894](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1777428893954749) | `Text Badge with AOA Category` | `AOA Category와 메시지 이력을 Text Badge 매칭에 쓸 수 있는지 확인` | `AOA 메시지만으로 안정적 매핑 어려움 / 확인 포인트와 히스토리 반영` |
+| [C08G6L1FFUJ / 1777510894](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1777510893737409) | `Description / Category 생성 방식` | `Channel Description 기반 Description 생성과 OA Category 기반 재분류 논의` | `Description은 21자 이내 생성, Category는 7개 추천 Category에 rule-based 매핑 / 사양 반영` |
+| [C08G6L1FFUJ / 1780275191](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1780275191236329) | `Metadata project status inquiry` | `리서치 이후 Category / Text Badge 진행 상태와 Description 연결 현황 확인` | `Description 임시 생성 준비, OA bot_mid 연결성 낮음 / 상태와 확인 포인트 반영` |
+| [C08G6L1FFUJ / 1781669059](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1781669058508069) | `Developer Console metadata collection` | `신규 MINI App 메타데이터 공백 방지를 위한 Console 일정과 정기 보완 필요성 확인` | `Console 수집 체계 구체화 전까지 정기 추가 프로세스 검토 필요 / 확인 포인트 반영` |
+| [C08G6L1FFUJ / 1781744601](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1781744601153999) | `Category data review` | `AI 생성 Category 리뷰, Other 제외, 운영 Category 재분류 기준 정리` | `Other 제외 후 운영 Category로 재분류 / 사양과 히스토리 반영` |
+| [C08G6L1FFUJ / 1782963960](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1782963960411519) | `Developer Console schedule alignment` | `Console update 일정, 1MM 공수, 8~9월 가능성, 정책 검토 부담 확인` | `10월 착수 가능성, 단기 LY-side 관리와 정기 보완 검토 / 확인 포인트 반영` |
+| [C08G6L1FFUJ / 1783042018](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1783042017777439) | `AI-generated data usage / CP notification` | `AI 생성 데이터 활용, CP 사전 안내, Developer Site News, 계약 리스크 논의` | `사전 안내와 UX/UI guideline 전제 검토, 사업 판단 필요 / 히스토리 반영` |
+| [C08G6L1FFUJ / 1783904939](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1783904938775139) | `Trending Now 추천 앱 운영 방식` | `LIFF Admin 추천 MINI App 표시 순서와 자동화 가능성 확인` | `현재는 수동 선정, 자동화는 별도 정렬 로직 필요 / 추천 로직 분리 결정 반영` |
+| [C060CRYGM0V / 1782279510](https://group-workers-hub.slack.com/archives/C060CRYGM0V/p1782279510111309?thread_ts=1775543476.397369&cid=C060CRYGM0V) | `LY PIA 재실행 필요 여부` | `변경된 데이터 활용 위치가 기존 취급 정보 범위 안인지 재확인` | `취급 정보 변경이 없어 LYPIA 재실행 불필요 / Jira 요약과 히스토리 반영` |
+| [C08G6L1FFUJ / 1782279692](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1782279692279919?thread_ts=1775721596.760729&cid=C08G6L1FFUJ) | `플랫폼 실행 방식 / AI 모델` | `AI 연동을 프로덕션 환경에서 실행 가능한지와 동일 AI 모델 사용 여부 확인` | `프로덕션 실행 전제 가능, 실제 AI 모델 확인 필요 / 확인 포인트와 미확정 사항 반영` |
 
 ## 메모
 
-- 이후 `사양 질문` 우선 참고 섹션 `사양`, `현재 확인 포인트`, `미확정 사항`
-- 이후 `현재 상태 질문` 우선 참고 섹션 `스킬 실행 시 업데이트 1줄 요약`, `상태 현황`, `사양변경사항`
-- 원문 미기재 값 비추정 원칙, 정량 KPI 세부 수치 위키 기재 범위 한정 정리
-- 원문과 보강 추적 정보 충돌 시 `Primary Wiki`, `jira-tracking.md`, `pia-legal-slack.md`, `Status Supplement` 순 재확인 기준
+- 사양 질문은 `사양`, `현재 확인 포인트`, `현재 기준으로 알아둬야 할 미확정 사항` 우선 참고
+- 상태 질문은 `스킬 실행 시 업데이트 1줄 요약`, `한눈에 보기`, `상태 현황`, `다음 액션` 우선 참고
+- 근거 링크는 `Related Documents`, `Communication Channels`, `Source of Truth / Sync Basis` 우선 참고
+- 원문 미기재 값은 추정하지 않고 `TBD` 또는 `확인 필요` 유지
