@@ -1,4 +1,4 @@
-<!-- auto-translated: 2026-07-14 -->
+<!-- auto-translated: 2026-07-16 -->
 ---
 title: "Close Button UI Improvement on Consent Screen"
 owner: Jean.sjkim

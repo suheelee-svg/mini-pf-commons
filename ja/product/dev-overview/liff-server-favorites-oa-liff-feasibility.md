@@ -1,4 +1,4 @@
-<!-- auto-translated: 2026-07-14 -->
+<!-- auto-translated: 2026-07-16 -->
 ---
 owner: kyungmin-chune
 last_updated: 2026-07-15

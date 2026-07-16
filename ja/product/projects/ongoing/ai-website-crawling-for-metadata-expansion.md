@@ -1,21 +1,12 @@
-<!-- auto-translated: 2026-07-15 -->
+<!-- auto-translated: 2026-07-16 -->
 ---
-name: "AI Website Crawling for Metadata Expansion"
-status: "CANDIDATE"
-target: "TBD"
-startDate: "2026-06-25"
-endDate: ""
-pic: "김소정"
-domain: "PLATFORM"
-expectedImpact: "メタデータの完全性を補完し、推薦・広告に活用可能な category/tag データを確保"
-wikiUrl: ""
-milestones:
-  devStart: ""
-  devEnd: ""
-  qaStart: ""
-  qaEnd: ""
+title: AI Website Crawling for Metadata Expansion
 owner: Jean.sjkim
-last_updated: 2026-07-15
+last_updated: 2026-07-16
+status: CANDIDATE
+domain: PLATFORM
+target: TBD
+startDate: 2026-06-24
 ---
 
 # AI Website Crawling for Metadata Expansion Spec & Status
@@ -23,16 +14,11 @@ last_updated: 2026-07-15
 - Local alias: `AI Website Crawling for Metadata Expansion`
 - Year: `2026`
 - PIC: `김소정`
-- Document Category: `新規案件 / 企画草案 / 状態追跡`
+- Document Category: `新規案件 / 企画初案 / 状態追跡`
 - Target Reader: `企画 / データプラットフォーム / CBD / DPP / DevCenter`
-- Primary Source: `Slack thread C08G6L1FFUJ / 1782271785.042749`
+- Primary Source: [AI website crawling Slack thread](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1782271785042749)
 - Related Project: [Metadata Enrichment](/Users/user/aiwork/md/2026/Metadata%20Enrichment/spec_status.md)
-- Source Updated At: `2026-06-25 Slack thread 基準 AI crawling 要件 draft 反映`
-
-## 作成時点1行サマリー
-
-- 既存の Metadata Enrichment は LINE が保有する既存データを活用して不足している Description / Category を補完するプロジェクトであり、本案件は公開 MINI App URL を基点に Web サイト情報を収集して category / tag を追加確保する別途検討案件である。
-- 現在は Metadata Enrichment プロジェクトを優先進行する前提であり、AI Website Crawling はメタデータの完全性と活用範囲を広げるための追加手段として登録する。
+- Source Updated At: `2026-07-15 Slack thread の最新 reply まで再確認`
 
 ## 一目でわかる
 
@@ -40,137 +26,148 @@ last_updated: 2026-07-15
 | --- | --- |
 | 状態 | `CANDIDATE` |
 | ターゲットバージョン | `TBD` |
-| 現在のフェーズ | 新規案件登録 / 要件検討前 |
+| 現在のステージ | AI crawling 要件初案を受領済み、Metadata Enrichment migration を優先進行、後続検討候補 |
 | 関連プロジェクト | `Metadata Enrichment` |
-| 主な背景 | 既存データ基準のメタデータ生成のみでは description がないか情報が不足している CP を完全にカバーするのが困難 |
-| 主な目的 | 公開されている MINI App URL と外部 Web 情報を活用して category / tag 候補を追加生成 |
-| 期待効果 | MINI Tab 推薦、広告学習、事業活用に使えるメタデータの拡張 |
-| 主な依存性 | CBD / DevCenter / DPP / MINI PF R&R 整理、crawler 要件、保管場所、個人情報・ガバナンス検討 |
+| 背景 | 既存の LINE 保有データだけでは description がないか情報が不足している CP を完全にカバーしにくい可能性がある |
+| 目的 | 公開 MINI App URL と外部 Web 情報を活用して category / tag 候補を追加生成 |
+| 期待効果 | MINI Tab 推薦、広告学習、CBD 事業活用に使えるメタデータの拡張 |
+| 主要依存性 | CBD / DevCenter / DPP / MINI PF R&R、crawling 可能範囲、保存場所、governance 検討 |
 
-## Source Anchor
+## 現在の要約
 
-| 項目 | 内容 |
-| --- | --- |
-| Reference Source | `Slack thread C08G6L1FFUJ / 1782271785.042749` |
-| Draft Topic | `AI Website Crawling 基準 MINI App metadata 拡張検討` |
-| Related Project | `Metadata Enrichment` |
-| Audience | `SPM / CBD / DPP / DevCenter / MINI PF` |
-| Draft Goal | 新規案件登録のための背景、目的、期待効果、初期検討範囲の整理 |
-| Known Constraints | 現在の優先順位は Metadata Enrichment migration であり、AI crawling は別途追加検討案件 |
+- 現在 SPM の `Metadata Enrichment` は website crawling ではなく、LINE がすでに保有するデータを使って description / category を補完するプロジェクトだ。
+- `AI Website Crawling` はこのプロジェクトを代替する案ではなく、公開 MINI App URL を活用して category / tag を追加確保するための後続検討候補として管理する。
+- Slack thread の最新の結論は `要件初案は把握した。現在は Metadata Enrichment migration を優先進行し、その後 SPM 内部の優先度とあわせて検討する` だ。
 
-## 1. 1行問題定義
+## 1. 問題定義
 
-- 既存の LINE 保有データのみでは description が不足している CP と外部 Web 情報基準の category / tag を十分に補完するのが困難であり、推薦と広告活用に必要なメタデータ完全性確保に限界がある。
+既存の LINE 保有データだけでは description が不足している CP と外部 Web 情報ベースの category / tag を十分に補完しにくい。これにより、推薦と広告活用に必要なメタデータの完全性確保に限界が生じる可能性がある。
 
 ## 2. 背景
 
 | 項目 | 内容 |
 | --- | --- |
-| サービス状況 | Metadata Enrichment プロジェクトは既存サービスから不足しているメタデータを AI で補完・生成する方式で進行中 |
-| 現在のアプローチ | Web サイト crawling ではなく LINE が保有する既存データと定義された prompt / rule を活用する migration 方式 |
-| 追加提案の背景 | 既存 metadata 基準の category 推定は一定の効果があるが、description がない CP も存在し完全な coverage には限界の懸念 |
-| 組織コンテキスト | CBD は OA を含む Connect One / データプラットフォーム構想を検討中であり、MINI 内活用だけでなく OA および他 solution 活用まで考慮中 |
-| 今なぜ重要か | MINI PF、CBD、DevCenter、DPP が個別に動くとデータポリシーと開発が分離される可能性があり R&R 整理が必要 |
+| 現在のアプローチ | Metadata Enrichment は既存サービスデータと定義済みの prompt / rule を活用する migration 方式 |
+| 追加提案の背景 | description がないか情報が不足している CP は既存 metadata だけでは category の推定が難しい場合がある |
+| 組織の文脈 | CBD は OA とは別の solution まで考慮した Connect One / データプラットフォーム構想を検討中 |
+| なぜ今整理するか | MINI PF、CBD、DevCenter、DPP が別々に開発するとデータポリシーと実行責任が分離する可能性がある |
 
 ## 3. 目的
 
 | 目的 | 説明 |
 | --- | --- |
-| メタデータ完全性の補完 | 既存データで補完しにくい CP に対して公開 Web 情報を活用して category / tag 候補を追加確保 |
-| 推薦活用データの拡大 | MINI Tab 推薦と探索品質を高められる category / keyword データをより広く確保 |
-| 広告 / 事業活用可能性の確保 | 広告学習や CBD 事業活用に連携しやすい形で metadata 保管構造を検討 |
-| R&R 整理 | 必須収集体制、crawling、保管場所、事業活用主体を分けて実行責任を明確化 |
+| メタデータ完全性の補完 | 既存データで補完しにくい CP について公開 Web 情報を活用して category / tag 候補を追加確保 |
+| 推薦活用データの拡大 | MINI Tab 推薦と探索品質を高めるための category / keyword データを確保 |
+| 広告 / 事業活用の可能性確認 | 広告学習や CBD 事業活用につなぎやすい metadata の保存構造を検討 |
+| R&R の整理 | 必須 metadata の収集・crawling・保管場所・事業活用の主体を分けて実行責任を明確化 |
 
-## 4. 観察事実 / 根拠データ
+## 4. 観察事実
 
-| 区分 | 観察事実 | 根拠データ / 出典 |
+| 区分 | 観察事実 | 出典 |
 | --- | --- | --- |
-| 既存プロジェクト範囲 | 現在 SPM の Metadata Enrichment は website crawling ではなく既存 LINE 保有データ基準の metadata 生成・補完方式 | SoJeong reply in Slack thread |
-| coverage の懸念 | description がない CP が一定数存在し既存 metadata 基準の category 推定のみでは完全な coverage が困難な可能性 | Okamoto follow-up in Slack thread |
-| crawling 構想 | 公開された MINI App URL リストを基準に crawler を実行して website source を Raw data として収集 | Takahashi draft in Slack thread |
-| 抽出方式 | Raw data に AI または machine learning を適用して category と tag のような keyword 情報を抽出 | Takahashi draft in Slack thread |
-| 保管 / 活用方向 | category / tag を MINI App に付与して MINI Tab 推薦または広告学習に使いやすい場所に保管 | Takahashi draft in Slack thread |
-| 限界 | 会員制サービスは進入点で名前程度しか収集できない可能性があり、AI 検索基準の補完可能性を検討する必要あり | Takahashi draft in Slack thread |
+| 既存プロジェクトの範囲 | 現在の SPM プロジェクトは website crawling ではなく、既存 LINE 保有データをベースにした metadata 生成 / 補完方式 | Slack thread 内の김소정 reply |
+| coverage の懸念 | description がない CP があり、既存 metadata ベースの category 推定だけでは coverage に限界が生じる可能性がある | Slack thread 内の Okamoto 提案 |
+| crawling 構想 | 公開 MINI App URL リストをベースに crawler を実行して website source を raw data として収集 | Slack thread 内の Takahashi draft |
+| 抽出方式 | raw data に AI または machine learning を適用して category と tag などの keyword 情報を抽出 | Slack thread 内の Takahashi draft |
+| 保存 / 活用方向 | category / tag を MINI App に付与し、MINI Tab 推薦または広告学習に使いやすい場所に保存 | Slack thread 内の Takahashi draft |
+| 限界 | 会員制サービスは入口で名前程度しか収集できない場合があり、AI 検索ベースの補完可能性の検討が必要 | Slack thread 内の Takahashi draft |
 
-## 5. ユーザー / ビジネス影響範囲
+## 5. 提案ソリューション
 
-| 項目 | 内容 |
-| --- | --- |
-| 対象ユーザー / 面 | MINI Tab 推薦 / 探索面を使うユーザー、今後の広告または事業活用対象面 |
-| トラフィック / 影響規模 | `TBD` - Metadata Enrichment 対象 Active MINI App および description 未掲載 CP 規模の確認が必要 |
-| KPI / ビジネス影響 | 推薦候補群の拡大、category / tag 基準の推薦品質改善、広告学習用 metadata 確保の可能性 |
-| 運用 / 依存性影響 | CBD / DevCenter / DPP / MINI PF 間の R&R 整理が必要、crawler 実行・保管・ガバナンス検討が必要 |
-
-## 6. 提案ソリューション
-
-| 区分 | 説明 | 優先順位 |
+| 区分 | 説明 | 優先度 |
 | --- | --- | --- |
-| 公開 URL 基準 raw data 収集 | 公開された MINI App URL リストを基準に crawler を実行して website source を収集 | `P0` |
-| category / tag 候補生成 | 収集した raw data に AI または machine learning を適用して category と keyword tag 候補を生成 | `P0` |
-| metadata 保管構造の検討 | 生成された category / tag を MINI Tab 推薦と広告学習に活用しやすい場所に保管 | `P0` |
-| 情報不足サイトの補完 | 会員制サービスなど収集情報が少ないサイトは AI 検索基準の自動補完の可能性を検討 | `P1` |
-| R&R 整理 | 必須 metadata 収集、crawling、storage、business usage の owner を CBD / DevCenter / DPP / MINI PF 基準で整理 | `P0` |
+| 公開 URL ベースの raw data 収集 | 公開されている MINI App URL リストを基準に crawler を実行して website source を収集 | `P0` |
+| category / tag 候補の生成 | 収集した raw data に AI または machine learning を適用して category と keyword tag の候補を生成 | `P0` |
+| metadata 保存構造の検討 | 生成した category / tag を MINI Tab 推薦と広告学習に使いやすい場所に保存 | `P0` |
+| 情報不足 site の補完 | 会員制サービスなど収集情報が少ない site は AI 検索ベースの補完可能性を検討 | `P1` |
+| R&R の整理 | 必須 metadata の収集・crawling・storage・business usage の owner を CBD / DevCenter / DPP / MINI PF 基準で整理 | `P0` |
 
-## 7. R&R 草案
+## 6. R&R 初案
 
 | 領域 | 現在の議論基準 |
 | --- | --- |
-| 必須 metadata 収集体制 / 収集構造 | `CBD & DevCenter` 中心の検討 |
-| 新規サービス初期露出の自動化 | `CBD & DevCenter` 中心の検討、現在 SPM Metadata Enrichment scope 外 |
-| AI Website Crawling | `MINI PF または DPP` 候補、DPP governance 観点からの検討が必要 |
-| metadata 保管場所 | 短期的に `MINI PF` 維持の可能性、長期的に CBD BM 連携の可能性を review する必要あり |
-| metadata 連携 / 事業活用 | `CBD` 中心の検討 |
+| 必須 metadata 収集体制 / 収集構造 | `CBD & DevCenter` 中心で検討 |
+| 新規サービスの初期露出の自動化 | `CBD & DevCenter` 中心で検討、現在の SPM Metadata Enrichment の scope 外 |
+| AI Website Crawling | `MINI PF または DPP` が候補、DPP governance の観点から検討が必要 |
+| metadata の保管場所 | 短期的には `MINI PF` を維持できる可能性があり、長期的には CBD BM 連携の可能性を review する必要がある |
+| metadata 連携 / 事業活用 | `CBD` 中心で検討 |
 
-## 8. KPI / 期待効果
+## 7. KPI / 期待効果
 
-| 区分 | 指標 | 定義 | 成功方向 | 備考 |
-| --- | --- | --- | --- | --- |
-| Primary KPI | Crawling 基準 category / tag 生成率 | 公開 URL 基準で category / tag 候補を生成できる MINI App の割合 | 生成可能率の増加 | 対象 URL リスト確定後に算出 |
-| Primary KPI | metadata coverage 改善率 | 既存 migration 方式で補完されなかったアプリのうち crawling で追加補完可能な割合 | 未掲載アプリの減少 | description がない CP 規模の確認が必要 |
-| Supporting KPI | 推薦活用可能 metadata 数 | MINI Tab 推薦または広告学習に接続可能な category / tag 件数 | 活用可能なデータの増加 | 保管場所とデータ schema の確定が必要 |
-| Guardrail | 誤分類 / 不正確 tag 率 | AI 抽出 category / tag のうち手動検査で修正が必要な割合 | 低いほど良い | 検査 sample 基準が必要 |
-| Guardrail | governance / privacy issue 数 | crawling と外部検索基準の情報補完過程で発生するポリシー・法務確認項目数 | blocking issue なし | DPP / privacy 確認が必要 |
+| 区分 | 指標 | 定義 | 成功の方向性 |
+| --- | --- | --- | --- |
+| Primary | Crawling ベースの category / tag 生成率 | 公開 URL ベースで category / tag 候補を生成できる MINI App の比率 | 生成可能率が増加 |
+| Primary | metadata coverage 改善率 | 既存 migration 方式で補完されていないアプリのうち crawling で追加補完できる比率 | 漏れアプリが減少 |
+| Supporting | 推薦活用可能な metadata 数 | MINI Tab 推薦または広告学習に接続可能な category / tag の件数 | 活用可能なデータが増加 |
+| Guardrail | 誤分類 / 不正確な tag の比率 | AI 抽出 category / tag のうち手動検収で修正が必要な比率 | 低いほど良い |
+| Guardrail | governance / privacy 問題の件数 | crawling と外部検索ベースの情報補完プロセスで発生するポリシー確認項目の数 | blocking issue なし |
 
-### 期待効果
-
-- Description がないか既存データのみでは分類が困難な CP の metadata 補完可能性の拡大
-- MINI Tab 推薦と探索で使える category / tag データの確保
-- 広告学習または CBD 事業活用に連携できる構造化 metadata 基盤の整備
-- CBD / DevCenter / DPP / MINI PF 間のデータ収集と活用の役割を整理して重複開発とポリシー分散を防止
-- 既存 Metadata Enrichment migration 後の Phase 2 metadata 拡張候補として活用可能
-
-## 9. 範囲
+## 8. 範囲
 
 | In Scope | Out of Scope |
 | --- | --- |
-| 公開 MINI App URL 基準 crawling 可能性の検討 | 現在の Metadata Enrichment migration 方式の代替 |
-| AI / ML 基準の category および tag 候補抽出の検討 | 即時 production 反映の確定 |
-| metadata 保管場所と活用先の草案整理 | 広告推薦モデルの実際の学習実装 |
-| CBD / DevCenter / DPP / MINI PF R&R 整理 | 全体 Connect One データプラットフォーム設計の確定 |
-| 情報不足サイトへの AI 検索補完可能性の検討 | 非公開 / ログイン後情報の強制収集 |
+| 公開 MINI App URL ベースの crawling 可能性の検討 | 現在の Metadata Enrichment migration 方式の代替 |
+| AI / ML ベースの category および tag 候補抽出の検討 | 即時 production 反映の確定 |
+| metadata の保存場所と活用先の初案整理 | 広告推薦モデルの実際の学習実装 |
+| CBD / DevCenter / DPP / MINI PF R&R の整理 | Connect One データプラットフォーム全体設計の確定 |
+| 情報不足 site に対する AI 検索補完可能性の検討 | 非公開 / ログイン後情報の強制収集 |
 
-## 10. Open Points
+## 9. Open Points
 
 | 項目 | 現在の状態 | 確認主体 / 次のアクション |
 | --- | --- | --- |
-| AI crawling 要件 | Takahashi-san draft 受信、詳細要件は未定 | Friday weekly または後続 sync で詳細化 |
-| 対象 URL リスト | 公開された MINI App URL 基準で言及、実際の source list は未定 | MINI PF / CBD / DevCenter の確認が必要 |
-| 収集可能範囲 | 会員制サービスは情報収集の制限の可能性あり | DPP / privacy / technical feasibility の確認が必要 |
-| 保管場所 | MINI PF 維持または今後 CBD BM 連携の可能性あり | CBD / Nakamura-san の review が必要 |
+| AI crawling 要件 | Takahashi-san の draft 受領済み、詳細要件は未定 | Friday weekly または後続 sync で詳細化 |
+| 対象 URL リスト | 公開されている MINI App URL 基準で言及済み、実際の source list は未定 | MINI PF / CBD / DevCenter の確認が必要 |
+| 収集可能範囲 | 会員制サービスは情報収集に制限がある可能性がある | DPP / privacy / technical feasibility の確認が必要 |
+| 保存場所 | MINI PF の維持または今後 CBD BM 連携の可能性あり | CBD / Nakamura-san の review が必要 |
 | metadata schema | category / tag 候補は言及されたが schema は未定 | MINI PF / CBD / data platform との協議が必要 |
-| 優先順位 | 現在は Metadata Enrichment migration が優先 | SPM 内部プロジェクトの優先順位と合わせて検討 |
+| 優先順位 | 現在は Metadata Enrichment migration を優先 | SPM 内部のプロジェクト優先順位とあわせて検討 |
 
-## 11. Next Action
+## 意思決定履歴
 
-1. Friday weekly または別途 sync で AI crawling 要件の詳細確認
-2. 既存 Metadata Enrichment migration との関係の整理
-3. CBD / DevCenter / DPP / MINI PF 基準の R&R 草案作成
-4. 公開 MINI App URL リストと crawling 可能範囲の確認
-5. category / tag 保管場所と活用先候補の整理
-6. governance / privacy / GenAI review の必要性確認
+| 日付 | 内容 | 反映箇所 |
+| --- | --- | --- |
+| `2026-06-24` | Okamoto-san が AI website crawling を metadata 拡張手段として提案し、R&R 整理の必要性を共有 | 背景 / R&R 初案 |
+| `2026-06-24` | 김소정の reply で現在の Metadata Enrichment は crawling ではなく既存 LINE データベースの migration であることを明確化 | 現在の要約 / 範囲 |
+| `2026-06-25` | Takahashi-san が公開 URL crawling、AI category/tag 抽出、保存構造の初案を共有 | 提案ソリューション / 観察事実 |
+| `2026-06-25` | 김소정の reply で現在は Metadata Enrichment migration を優先、crawling は内部の優先度検討後に判断すると整理 | 一目でわかる / 次のアクション |
+| `2026-07-15` | Slack thread の最新 reply まで再確認し、`CANDIDATE` 状態を維持 | Source Updated At / Communication Channels |
 
-## Related References
+## 次のアクション
 
-- Slack thread: `https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1782271785042749`
-- Metadata Enrichment: [spec_status.md](/Users/user/aiwork/md/2026/Metadata%20Enrichment/spec_status.md)
-- Metadata Enrichment wiki: `https://wiki.workers-hub.com/display/CommunicationCompany/LINE+MINI+PF+-+Data+Platform+-+Metadata+Enrichment`
+| 優先度 | アクション | 目的 |
+| --- | --- | --- |
+| `P0` | Metadata Enrichment migration の適用議論を優先進行 | 現在の優先順位を維持 |
+| `P0` | AI crawling 要件を 1 枚の scope に再整理 | 候補案件の範囲と対象外を明確化 |
+| `P0` | CBD / DevCenter / DPP / MINI PF R&R の初案作成 | 実行責任の重複を防止 |
+| `P1` | 公開 MINI App URL リストと収集可能範囲の確認 | crawling の feasibility 判断 |
+| `P1` | category / tag の保存場所と活用先の候補整理 | 推薦 / 広告 / 事業活用への接続基準を策定 |
+| `P1` | governance / privacy / GenAI review の要否確認 | ポリシーリスクの事前確認 |
+
+## Source of Truth / Sync Basis
+
+| 区分 | リンク | この文書に反映した内容 |
+| --- | --- | --- |
+| Slack source | [AI website crawling Slack thread](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1782271785042749) | 提案背景、R&R 初案、crawling 要件、最新の結論 |
+| Related local project | [Metadata Enrichment spec_status.md](/Users/user/aiwork/md/2026/Metadata%20Enrichment/spec_status.md) | 現在優先進行中の metadata migration の基準 |
+| Related wiki | [Metadata Enrichment wiki](https://wiki.workers-hub.com/display/CommunicationCompany/LINE+MINI+PF+-+Data+Platform+-+Metadata+Enrichment) | 既存 LINE 保有データベースの metadata 補完プロジェクト |
+
+## Related Documents
+
+| 文書 | 核心内容 | 反映箇所 |
+| --- | --- | --- |
+| [Metadata Enrichment spec_status.md](/Users/user/aiwork/md/2026/Metadata%20Enrichment/spec_status.md) | AI crawling と区別すべき現在進行中のプロジェクト | 現在の要約 / 範囲 |
+| [Metadata Enrichment wiki](https://wiki.workers-hub.com/display/CommunicationCompany/LINE+MINI+PF+-+Data+Platform+-+Metadata+Enrichment) | migration 方式、prompt/rule、既存データベースの補完フロー | 背景 / Open Points |
+| [CBD Connect One related wiki](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4155676221) | CBD データプラットフォーム構想と事業活用の文脈 | 背景 / R&R 初案 |
+
+## Communication Channels
+
+| チャンネル / リンク | 核心内容 | 結論 / 未定 | 反映箇所 |
+| --- | --- | --- | --- |
+| [AI website crawling Slack thread](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1782271785042749) | AI crawling を metadata 拡張手段とするか、CBD / DevCenter / DPP / MINI PF の R&R をどう分けるかの議論 | 要件初案は受領済み。現在は Metadata Enrichment migration を優先、crawling は後続検討 | 一目でわかる / R&R / 次のアクション |
+
+## メモ
+
+- この文書は `Metadata Enrichment` の範囲変更文書ではなく、後続候補案件を分離して管理するための文書だ。
+- crawling は技術的に可能であっても、公開 URL、会員制サービス、外部検索補完、保存場所によって governance の確認が必要だ。
+- Slack リンクを追加する際はリンクだけ残さず、`どのような議論だったか`、`結論または未定事項`、`文書のどのセクションに反映したか` をあわせて記載する。
