@@ -4,9 +4,23 @@
 
 ## 기본 원칙
 
-- **자기 폴더는 자유롭게**: 각 팀은 담당 폴더 내에서 main 직접 push 가능
-- **Cross-cutting 변경은 PR**: 여러 팀에 영향을 주는 문서나 타 팀 폴더 수정 시 PR 생성 후 해당 담당자 리뷰 요청
 - **확정된 내용만**: 초안·미확정 문서는 Confluence에서 작성하고, 승인 완료 후 이 레포에 올림
+- **단일 언어로 작성**: 한/일 병기 금지. 반대 언어는 MINI PF Repo Manager가 자동 번역
+- **YAML 프론트매터 필수**: `title`, `owner`, `last_updated`
+
+---
+
+## 브랜치 전략 (언제 push, 언제 PR)
+
+| 상황 | 방법 |
+|------|------|
+| **자기 팀 담당 폴더** 내 파일 추가·수정 | `main` 직접 push ✅ |
+| **다른 팀 폴더** 파일 수정·삭제 | PR 생성 → 해당 팀 담당자 리뷰 요청 |
+| **다른 팀과 공동 작업** (연관 기능 등) | PR 생성 → 관련 팀원 모두 리뷰어로 추가 |
+| **README.md, CONTRIBUTING.md** 등 최상위 파일 변경 | PR 생성 → @kyungmin-chune 리뷰 요청 |
+| **새 폴더(섹션) 신설** | PR 생성 → @kyungmin-chune 리뷰 요청 |
+
+> **자기 팀 폴더 기준**: 아래 "폴더별 담당" 표를 참고하세요.
 
 ---
 
@@ -72,15 +86,6 @@ last_updated: YYYY-MM-DD
 | `engineering/` | 개발팀 | MINI PF Repo Manager 주 1회 자동 추적 |
 | `data/` | Data PM | 자율 참여 |
 | `qa/` | QA팀 | 자율 참여 |
-
----
-
-## PR이 필요한 경우
-
-- 다른 팀 폴더 내용 수정 또는 삭제
-- `status: approved` 문서의 내용 변경
-- 최상위 README.md, CONTRIBUTING.md 변경
-- 새 폴더(섹션) 추가
 
 ---
 
