@@ -1,10 +1,19 @@
 ---
-title: Universal Search (Phase 2)
-owner: Jean.sjkim
+name: "Universal Search (Phase 2)"
+status: "DESIGN"
+target: "TBD"
+startDate: "2026-04-28"
+endDate: ""
+pic: "김소정"
+domain: "PLATFORM"
+expectedImpact: "SLM 의존 축소와 MINI API 기반 검색·추천 운영 일원화, 정렬·메타데이터 개선을 통한 MINI 탐색 효율·유입 강화"
+wikiUrl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=4062650936"
 last_updated: 2026-07-16
-status: DESIGN
-domain: PLATFORM
-startDate: 2026-04-28
+milestones:
+  devStart: ""
+  devEnd: ""
+  qaStart: ""
+  qaEnd: ""
 ---
 
 # Universal Search (Phase 2) Spec & Status
