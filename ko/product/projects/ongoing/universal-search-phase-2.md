@@ -4,7 +4,6 @@ owner: Jean.sjkim
 last_updated: 2026-07-16
 status: DESIGN
 domain: PLATFORM
-target: 26.19.0 (TBD)
 startDate: 2026-04-28
 ---
 
@@ -21,7 +20,7 @@ startDate: 2026-04-28
 
 ## 스킬 실행 시 업데이트 1줄 요약
 
-- `v46 기준 Phase 2는 MINI와 Universal Search를 분리하지 않고 공통 구조에서 진행하되, 7/15 변경으로 Entry Page 추천 MINI 표시와 신규 UTS는 Spec Out, target version은 26.19.0 후보이나 아직 TBD 상태`
+- `v46 기준 Phase 2는 MINI와 Universal Search를 분리하지 않고 공통 구조에서 진행하되, 7/15 변경으로 Entry Page 추천 MINI 표시와 신규 UTS는 Spec Out`
 
 ## 한눈에 보기
 
@@ -29,8 +28,7 @@ startDate: 2026-04-28
 | --- | --- |
 | 기획서 상태 | `DESIGN` |
 | 프로젝트 상태 | `DESIGN`, 디자인 가이드 준비 중 |
-| 타겟 버전 | `26.19.0 (TBD)` |
-| 타겟 일정 메모 | `2026-07-31 디자인 초안 공유 목표`, `2026년 8월 둘째 주 디자인 가이드 전달 목표`, 개발 target version은 `26.19.0` 후보로 협의 |
+| 일정 메모 | `2026-07-31 디자인 초안 공유 목표`, `2026년 8월 둘째 주 디자인 가이드 전달 목표` |
 | 관련 티켓 | `LINEPLAN-82463`, `MINIPF-103`, `CONSULTINGDD-339` |
 | 핵심 변화 축 | `MINI API 전환`, `검색 결과 정렬 변경`, `메타데이터 표시`, `추천 MINI 검색 결과 API 변경`, `UTM은 MINI PF API 제공`, `Entry Page 추천 MINI / 신규 UTS Spec Out` |
 | 현재 기억할 포인트 | `6/8에는 MINI와 Universal Search 분리 방향 검토`, `6/16 개발 회의 후 현재 구조를 유지하며 양쪽 검색에 같이 반영하는 방향으로 전환`, `7/15 Red 업데이트에서 MVP scope 축소` |
@@ -45,7 +43,7 @@ startDate: 2026-04-28
 - Phase 2에서 실제로 남아 있는 사양과 제외된 사양이 무엇인지
 - MINI와 Universal Search를 분리하려던 방향이 왜 공통 반영 방향으로 바뀌었는지
 - 7/15 사양 변경의 배경과 후속 액션이 무엇인지
-- `26.19.0` target 확정 전에 API와 디자인에서 무엇이 준비되어야 하는지
+- API와 디자인에서 무엇이 준비되어야 하는지
 
 ## 적용 범위 / 비대상
 
@@ -68,8 +66,7 @@ startDate: 2026-04-28
 - Primary wiki는 `v46` 기준으로 `Red0715 Updated` 이력이 추가된 상태
 - Wiki Status는 `DESIGN`으로 관리
 - `ongoing.md`의 active project status는 아직 `DEV`지만, project-specific primary wiki와 최신 요청 기준 이 문서에서는 `DESIGN`으로 관리
-- target version은 `26.19.0 (TBD)` 상태
-- 2026-07-14 회의에서 `17.x` 또는 `18.0` 가능성을 문의했으나, Universal Search 측은 API 인터페이스와 디자인 가이드가 나온 뒤 일정 검토가 가능하다고 답변
+- 2026-07-14 회의에서 Universal Search 측은 API 인터페이스와 디자인 가이드가 나온 뒤 일정 검토가 가능하다고 답변
 - API 문서는 2026-07-13 Slack 기준 구현 메모 위키가 공유된 상태이나, 정돈된 최종 API 문서로 보기는 어려운 상태
 - 디자인은 2026-07-31 초안 공유, 특별 이슈가 없을 경우 2026년 8월 둘째 주 디자인 가이드 전달 목표
 
@@ -98,9 +95,9 @@ startDate: 2026-04-28
 
 ### 3. 일정 확정 전 선행 조건 부족
 
-- Universal Search 측 target version은 API 인터페이스와 디자인 가이드 확인 후 검토 가능한 상태
+- Universal Search 측 일정은 API 인터페이스와 디자인 가이드 확인 후 검토 가능한 상태
 - API 공유 스레드 기준 구현 메모는 있으나 최종 스키마와 프로토콜 정리가 추가로 필요한 상태
-- 디자인 가이드가 아직 나오지 않아 client 개발 공수와 target version 협의가 어려운 상태
+- 디자인 가이드가 아직 나오지 않아 client 개발 공수 협의가 어려운 상태
 
 ## 목표
 
@@ -161,7 +158,7 @@ startDate: 2026-04-28
 | 기본 인식 | 현재 구조에서는 하위 버전까지 일관 변경하는 데 큰 문제는 없어 보이는 상태 |
 | 확정 조건 | 실제 API 스키마와 개발 과정에서 client 영향 확인 필요 |
 | 이슈 발생 시 | client update version별로 기존 API와 MINI API를 분기 관리 |
-| 현재 결론 | target version과 하위 버전 일원화 여부 모두 `TBD` |
+| 현재 결론 | 하위 버전 일원화 여부는 `TBD` |
 
 ### 2. 검색 결과 정렬 변경
 
@@ -244,7 +241,6 @@ startDate: 2026-04-28
 
 | 영역 | 현재 확인된 내용 | 남은 확인 / 액션 | 근거 |
 | --- | --- | --- | --- |
-| target version | `26.19.0 (TBD)` | API 인터페이스와 디자인 가이드 확인 후 Universal Search와 최종 확정 | [2026-07-14 회의록](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4390089637) |
 | API 문서 | 구현 메모 위키 공유 완료 | 최종 API schema / protocol 정리 필요 | [API 공유 Slack](https://group-workers-hub.slack.com/archives/C08P98ADE8Y/p1783989741850399) |
 | 디자인 일정 | 2026-07-31 디자인 초안, 2026년 8월 둘째 주 guide 목표 | 디자인 guide 공유 후 client 공수 산정 필요 | [디자인 일정 Slack](https://group-workers-hub.slack.com/archives/C08DKSGGEES/p1784022782970799?thread_ts=1777423744.546399&cid=C08DKSGGEES) |
 | 하위 버전 대응 | 일괄 변경 가능성이 있으나 미확정 | API 개발 중 issue 확인 후 version 분기 여부 결정 | [2026-07-14 회의록](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4390089637) |
@@ -258,7 +254,6 @@ startDate: 2026-04-28
 | 항목 | 현재 기준 |
 | --- | --- |
 | Region | JP 중심, `Others`는 현재 위키 기준 SLM 유지 |
-| App Version | `26.19.0` 후보, 하위 버전 대응은 `TBD` |
 | Search Service | Universal Search와 MINI Tab 검색에 같은 방향으로 반영 |
 | Search Collection | MINI 결과와 추천 MINI 결과 중심 |
 | Supported Service Type | MINI App, Family Service 유지 |
@@ -270,9 +265,8 @@ startDate: 2026-04-28
 
 | 우선순위 | 미확정 항목 | 왜 중요한지 | 필요한 결정 / 확인 |
 | --- | --- | --- | --- |
-| P0 | target version | Universal Search는 target 확정 후 변경 기준이 높은 편이라 선확정 리스크 존재 | `26.19.0` 후보 기준으로 API / 디자인 준비 후 최종 확정 |
 | P0 | API schema / protocol | client와 server 공수 산정의 선행 조건 | MINI PF Server / Universal Search Server 인터페이스 확정 |
-| P0 | 디자인 guide | client 개발 검토와 target version 협의의 선행 조건 | 2026-07-31 초안, 2026년 8월 둘째 주 guide 일정 추적 |
+| P0 | 디자인 guide | client 개발 검토의 선행 조건 | 2026-07-31 초안, 2026년 8월 둘째 주 guide 일정 추적 |
 | P1 | 하위 버전 일원화 | 기존 API와 신규 API 분기 관리 여부에 영향 | 개발 중 이슈 확인 후 확정 |
 | P1 | 정렬 계산식 상세 | 검색 결과 순서와 데이터 freshness에 영향 | constant value / 배치 source / 갱신 주기 확정 |
 | P1 | 말줄임 / XLT | iOS / Android 표시 품질과 QA 항목에 영향 | 디자인 guide와 client 기준 확정 |
@@ -289,7 +283,7 @@ startDate: 2026-04-28
 | 2026-07-14 | [2026-07-14 MINI PF Detailed Discussion meeting](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4390089637) | Entry Page 추천 MINI 표시를 MVP에서 제외하고 1~4번 솔루션 중심 진행 | Universal Search와 MINI PF 양쪽의 책임 경계와 유지보수 우려 반영 |
 | 2026-07-15 | Primary wiki `Red0715 Updated` | Solution #5 Spec Out, Solution #7 신규 UTS도 함께 Spec Out | 7/14 회의 결과를 wiki History와 본문에 반영 |
 | 2026-07-13 | [Slack: API 문서 공유 thread](https://group-workers-hub.slack.com/archives/C08P98ADE8Y/p1783989741850399) | MINI API 관련 구현 메모 위키 공유 | 정돈된 API 문서가 아니라 구현 검토 메모이므로 schema 확정 필요 |
-| 2026-07-14 | [Slack: 디자인 일정 확인 thread](https://group-workers-hub.slack.com/archives/C08DKSGGEES/p1784022782970799?thread_ts=1777423744.546399&cid=C08DKSGGEES) | 2026-07-31 디자인 초안 공유, 2026년 8월 둘째 주 guide 전달 목표 확인 | target version은 디자인 guide 일정 기반으로 임시 협의 예정 |
+| 2026-07-14 | [Slack: 디자인 일정 확인 thread](https://group-workers-hub.slack.com/archives/C08DKSGGEES/p1784022782970799?thread_ts=1777423744.546399&cid=C08DKSGGEES) | 2026-07-31 디자인 초안 공유, 2026년 8월 둘째 주 guide 전달 목표 확인 | 디자인 guide 일정 기반으로 개발 일정 협의 예정 |
 
 ## 사양변경사항
 
@@ -320,7 +314,6 @@ startDate: 2026-04-28
 | --- | --- | --- | --- |
 | P0 | MINI API schema / protocol 정리본 확보 | MINI PF Server / Universal Search Server | API 공유 Slack |
 | P0 | 2026-07-31 디자인 초안 수신 후 client 개발 검토 요청 | UI / Universal Search Client | 디자인 일정 Slack |
-| P0 | target version 후보 재협의 | Universal Search PM / DEV / QA | 7/14 회의록 |
 | P1 | 하위 버전 일괄 적용 가능 여부 확인 | Universal Search Client / Server | 7/14 회의록 |
 | P1 | GreenDot, 말줄임, XLT 상세 확정 | UI / Client | Primary wiki |
 | P1 | Release Checklist 작성 | PM / QA | Primary wiki |
@@ -361,11 +354,11 @@ startDate: 2026-04-28
 | [Slack: 초기 분리 방향 보조 논의](https://group-workers-hub.slack.com/archives/C08P98ADE8Y/p1781248760653239?thread_ts=1779770757.653439&cid=C08P98ADE8Y) | MINI와 Universal Search 분리 검토 | 데이터 활용 제약과 Universal Search 구조 분리 가능성을 정리한 thread | 6/16 회의 이후 공통 구조 유지 방향으로 업데이트, `의사결정 히스토리` |
 | [Slack: Search Phase 2 Proposal thread](https://group-workers-hub.slack.com/archives/C08P98ADE8Y/p1782107244742379?thread_ts=1782107057.023599&cid=C08P98ADE8Y) | 6/16 회의 후 방향 재공유 | 현재 MINI x Universal Search 관계를 유지하고 양쪽 검색 경험을 함께 개선하는 방향 공유 | 하이라이팅 / Category Sub-tab 제외, 메타데이터 / 추천 결과 API / 정렬 개선 유지 |
 | [Slack: API 문서 공유 thread](https://group-workers-hub.slack.com/archives/C08P98ADE8Y/p1783989741850399) | MINI API 자료 공유 | 구현 메모 위키와 SLM -> MINI API migration 위키 공유 | 최종 API schema 정리 필요, `현재 확인 포인트` |
-| [Slack: 디자인 일정 확인 thread](https://group-workers-hub.slack.com/archives/C08DKSGGEES/p1784022782970799?thread_ts=1777423744.546399&cid=C08DKSGGEES) | 디자인 guide 일정 | 2026-07-31 디자인 초안 공유, 2026년 8월 둘째 주 guide 전달 가능성 확인 | target version 협의 선행 조건, `상태 현황`, `다음 액션` |
+| [Slack: 디자인 일정 확인 thread](https://group-workers-hub.slack.com/archives/C08DKSGGEES/p1784022782970799?thread_ts=1777423744.546399&cid=C08DKSGGEES) | 디자인 guide 일정 | 2026-07-31 디자인 초안 공유, 2026년 8월 둘째 주 guide 전달 가능성 확인 | 개발 일정 협의 선행 조건, `상태 현황`, `다음 액션` |
 
 ## 메모
 
 - 이 문서는 Search 위키 원문을 그대로 복사하는 문서가 아니라, 다음에 상태와 사양 변경 이유를 빠르게 다시 보기 위한 로컬 기준 문서
 - 2026-06-08의 API / UI 분리안은 과거 의사결정 이력으로 보관하고, 현재 실행 기준은 2026-06-16 회의와 2026-07-15 wiki update 기준
 - Entry Page 추천 MINI와 신규 UTS는 과거 `TBD`가 아니라 현재 `Spec Out` 기준
-- 원문에 없는 target version, API schema, 디자인 상세값은 추정하지 않고 `TBD` 또는 `확인 필요`로 유지
+- 원문에 없는 API schema, 디자인 상세값은 추정하지 않고 `TBD` 또는 `확인 필요`로 유지
