@@ -14,13 +14,13 @@ startDate: 2026-04-28
 - PIC: `김소정`
 - Document Category: `기획 사양 / 상태 추적 / 히스토리 기준 문서`
 - Target Reader: `기획 / 개발 / QA / 검색 운영 / MINI PF Server / Universal Search`
-- Primary Source: [MINI PF - Universal Search (Phase2)_MINI Search Enhancement](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4062650936) (`pageId=4062650936`, `v46`)
-- Source Updated At: `2026-07-16 KST 확인 기준: primary wiki v46 / 7월 회의·Slack 근거 반영`
+- Primary Source: [MINI PF - Universal Search (Phase2)_MINI Search Enhancement](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4062650936) (`pageId=4062650936`, `v47`)
+- Source Updated At: `2026-07-16 KST 확인 기준: primary wiki v47 / Specification 원문 번호 구조 반영`
 - 스킬 실행 일자: `260716`
 
 ## 스킬 실행 시 업데이트 1줄 요약
 
-- `v46 기준 Phase 2는 MINI와 Universal Search를 분리하지 않고 공통 구조에서 진행하되, 7/15 변경으로 Entry Page 추천 MINI 표시와 신규 UTS는 Spec Out`
+- `v47 기준 Phase 2는 MINI와 Universal Search를 분리하지 않고 공통 구조에서 진행하되, Specification의 Scope와 Detail을 Path / Spec No 기준으로 재반영`
 
 ## 한눈에 보기
 
@@ -63,7 +63,7 @@ startDate: 2026-04-28
 
 ## 상태 현황
 
-- Primary wiki는 `v46` 기준으로 `Red0715 Updated` 이력이 추가된 상태
+- Primary wiki는 `v47` 기준으로 `Red0715 Updated` 이력과 `OA-LIFF inclusion` 명확화 이력이 추가된 상태
 - Wiki Status는 `DESIGN`으로 관리
 - `ongoing.md`의 active project status는 아직 `DEV`지만, project-specific primary wiki와 최신 요청 기준 이 문서에서는 `DESIGN`으로 관리
 - 2026-07-14 회의에서 Universal Search 측은 API 인터페이스와 디자인 가이드가 나온 뒤 일정 검토가 가능하다고 답변
@@ -129,100 +129,286 @@ startDate: 2026-04-28
 
 ## 사양
 
-### 1. MINI API 기반 검색 구조 전환
+이 섹션은 primary wiki `Specification`의 `Scope`와 `Detail`을 Stage 2 상세 요구사항 관점으로 재정리한 기준이다. 원문에 번호가 있는 항목은 `Spec No`를 보존한다.
 
-| 항목 | As-Is | To-Be |
+### Specification Scope
+
+| Scope 축 | 원문 기준 | 현재 반영 / 확인 상태 |
 | --- | --- | --- |
-| 검색 결과 소스 | `SLM` | `MINI API` |
-| backend 구조 | SLM 데이터 기반 검색 결과 제공 | LIFF / MINI PF Server가 Universal Search 요청을 받아 OpenSearch 기반 검색 결과 반환 |
-| 검색 대상 | MINI App과 일부 Family Service | MINI App과 Family Service 유지 |
-| 데이터 동기화 | SLM 기준 관리 | SLM data를 LIFF server DB로 daily batch 동기화하고 MINI data와 함께 사용 |
-| SLM 구현 | Universal Search용 search engine 유지 | SLM은 Universal Search용 search engine 유지 부담 축소 |
+| Supported Region | `JP`, `TW/TH/Others` | `JP`는 MINI API 전환 대상, `Others`는 원문 기준 SLM 유지 |
+| Supported Device | `Android SP`, `Android Secondary login`, `iOS SP`, `iPad Primary login`, `iPad Secondary login`, `DT` | 원문 Scope에 항목은 있으나 support 값은 비어 있음. QA / Client 검토 필요 |
+| Supported Mode | `Dark mode`, `Landscape mode / Large Screen`, `Liquid Glass`, `Theme`, `Accessibility` | 원문 Scope에 항목은 있으나 support 값은 비어 있음. 디자인 가이드와 QA 기준 필요 |
+| Supported MINI LIFF Service Type | `MINI App (3rd party) - Verified`, `MINI App (3rd party) - Unverified`, `Legacy MINI App`, `Family Service (1&2nd party)`, `Other 3rd Party LIFF`, `OA-LIFF` | `MINI App`, `Family Service`, `OA-LIFF` 포함 여부 확인 필요. v47에서 OA-LIFF inclusion 명확화 이력 존재 |
+| Supported LIFF / non-LIFF | `LIFF`, `non-LIFF (IAB)` | 원문 Scope에 항목은 있으나 support 값은 비어 있음. 이동 URL / 실행 방식 확인 필요 |
+| Supported Search Service | `MINI Tab Search Entry Page`, `MINI Tab Search Result Page`, `Universal Search Entry Page`, `Universal Search Result Page` | 현재 MVP는 Result Page 중심. Entry Page 추천 MINI는 Spec Out |
+| Supported Search Collection | `All`, `MINI`, `Others` | 원문 Scope에 항목은 있으나 support 값은 비어 있음. MINI 결과 / 추천 MINI 결과 중심으로 확인 필요 |
 
-#### MINI API에서 필요한 데이터
+### Spec Index
 
-- `Status`: SLM의 `searchable` 기준으로 검색 결과 노출 여부 판단
-- `MINI App Name`: Channel Name 기반 다국어 표시
-- `MINI App Icon`: Channel Icon 사용, 값이 없으면 default 이미지 사용
-- `MINI App URL`: MINI App 선택 시 이동할 URL
-- `Search Country`: LINE 계정 국가 기준
-- `Search Keyword`: SLM search keyword 값 마이그레이션
-- `Description`: LIFF Admin 등록값 활용, Metadata Migration project와 연결
-- `Category`: LIFF Admin 등록값 활용, Metadata Migration project와 연결
-- `Text Badge`: LIFF Admin 등록값 활용, Metadata Migration project와 연결
+| Path | Page / Surface | Spec No | 항목 | 상태 |
+| --- | --- | --- | --- | --- |
+| Path 1 | MINI API / Search backend | `1-001` | MINI 검색 결과 제공 방식 변경 | In scope |
+| Path 1 | MINI API / Search backend | `1-002` | MINI API DATA | In scope |
+| Path 1 | Country / App version | `1-003` | Country & App Version | TBD / 개발 중 확인 |
+| Path 2 | Result Page | `2-001` | 검색 결과 정렬 변경 | In scope |
+| Path 3 | Result Page metadata | `3-001` | Category 표시 | In scope |
+| Path 3 | Result Page metadata | `3-002` | Description 표시 | In scope |
+| Path 3 | Result Page metadata | `3-003` | Text Badge 표시 | In scope |
+| Path 4 | Result Page recommended MINI | `4-001` | 추천 MINI 선택 시 검색 결과 호출 API 변경 | In scope |
+| Path 5 | Entry Page recommended MINI | `5-001` | 추천 MINI App 표시 | Spec Out |
+| Path 5 | Entry Page recommended MINI | `5-002` | 추천 MINI 선택 시 이동 | Spec Out |
+| Path 6 | UTM Parameter | `6-001` | Universal Search 유입 UTM | In scope |
+| Path 6 | UTM Parameter | `6-002` | MINI Tab Search 유입 UTM | In scope |
+| Path 7 | UTS | `7-001` | 추천 MINI App Click Event | Spec Out |
+| Path 7 | UTS | `7-002` | 추천 MINI App Impression Event | Spec Out |
 
-#### 하위 버전 대응
+### Path 1. MINI API 전환
 
-| 항목 | 현재 기준 |
+#### Spec 1-001. MINI 검색 결과 제공 방식 변경
+
+| 구분 | 내용 |
 | --- | --- |
-| 기본 인식 | 현재 구조에서는 하위 버전까지 일관 변경하는 데 큰 문제는 없어 보이는 상태 |
-| 확정 조건 | 실제 API 스키마와 개발 과정에서 client 영향 확인 필요 |
-| 이슈 발생 시 | client update version별로 기존 API와 MINI API를 분기 관리 |
-| 현재 결론 | 하위 버전 일원화 여부는 `TBD` |
+| 관련 페이지 / Surface | Universal Search / MINI Tab 검색 결과 제공 구조 |
+| 유저 액션 / 트리거 | 유저가 Universal Search 또는 MINI Tab Search에서 MINI 관련 검색어 입력 |
+| 기본 동작 | MINI 검색 결과 데이터를 기존 `SLM`이 아니라 `MINI API`에서 획득 |
+| As-Is | `SLM`에서 MINI / Family Service 검색 결과 제공 |
+| To-Be | `MINI API`에서 MINI / Family Service 검색 결과 제공 |
+| 정책 | Family Service는 MINI API에 포함. 기존 SLM에서 지원하던 JP Family Service 검색 list는 API 전환 시 유지 여부 확인 필요 |
+| 예외 / 에러 | 원문에 별도 명시 없음. API 실패 시 기존 Universal Search fallback 적용 범위 확인 필요 |
+| 비고 / History | `Blue0622 Updated`: API와 UI를 분리하지 않고 Universal Search와 공통 적용하는 방향으로 재정리 |
 
-### 2. 검색 결과 정렬 변경
+##### 개발 확인 요청 사항
 
-| 항목 | As-Is | To-Be |
+- 기존 SLM에서 지원하던 JP Family Service list를 MINI API에서 동일하게 반환해야 하는지 확인
+- API 실패 시 SLM fallback을 적용하는지, 또는 Universal Search 기존 에러 사양을 따르는지 확인
+
+#### Spec 1-002. MINI API DATA
+
+| 구분 | 내용 |
+| --- | --- |
+| 관련 페이지 / Surface | MINI API response / Universal Search Client 표시 데이터 |
+| 유저 액션 / 트리거 | 검색 결과 또는 추천 MINI 결과를 표시하기 위해 MINI API response 수신 |
+| 기본 동작 | MINI API는 검색 결과 표시와 이동, 메타데이터 표시, 검색 대상 판정에 필요한 데이터를 제공 |
+| 정책 | 아래 데이터는 원문상 “사양 측면에서 필요한 데이터 위주로 임의 명시한 내용”이며, 최종 API WIKI 정리본 확인 필요 |
+| 예외 / 에러 | Metadata Migration이 완료되지 않은 MINI App은 `Description`, `Category`, `Text Badge` 값이 없을 수 있음 |
+| 비고 / History | `Red0715 Updated`: 현재 MINI PF에서 개발 중인 MINI PF API 사양 정리본 추가 예정 |
+
+| Data | 원문 기준 요구사항 |
+| --- | --- |
+| `Status` | SLM의 `searchable` 필드를 기준으로 검색 결과 표시 여부 판단. `(PUBLISHED)` |
+| `MINI App Name` | Channel Name 정보로 표시. LINE 설정 언어에 따라 다국어 표시. 예: EN / JP 이름 분기 |
+| `MINI App Icon` | Channel icon 정보로 표시. 값이 없는 경우 기본 default 값 적용 |
+| `MINI App URL` | 특정 MINI App 선택 시 이동할 URL |
+| `Search Country` | LINE 계정 국가 기준. 일본 계정 유저는 `search country = JP`인 검색 결과만 조회 가능. SLM `category > country` 정보로 마이그레이션 |
+| `Search Keyword` | 유저 입력 검색어와 설정 검색어가 일치할 경우 검색 결과로 반환. SLM `Search keyword` 값으로 마이그레이션 |
+| `Description` | MINI App 한 줄 소개. LIFF Admin 등록값 활용. Metadata Migration project와 연결 |
+| `Category` | MINI App 카테고리. LIFF Admin 등록값 활용. Metadata Migration project와 연결 |
+| `Text Badge` | MINI App을 설명하는 태그. LIFF Admin 등록값 활용. Metadata Migration project와 연결 |
+
+##### 개발 확인 요청 사항
+
+- `Status` 판정은 channel status가 아니라 SLM `searchable` 기준이라는 원문 Back-End Dev Comment를 API 사양에 명시할지 확인
+- `Search Keyword` 마이그레이션 대상과 다국어/표기 흔들림 처리 범위 확인
+- `Description`, `Category`, `Text Badge`의 null / empty response 표현 방식 확인
+
+#### Spec 1-003. Country & App Version
+
+| 구분 | 내용 |
+| --- | --- |
+| 관련 페이지 / Surface | API routing / rollout condition |
+| 유저 액션 / 트리거 | 유저가 검색을 실행할 때 계정 국가와 client version 조건에 따라 검색 결과 API 결정 |
+| 기본 동작 | 원문 기준 `JP`와 version 조건에 따라 `MINI API` 또는 `SLM`을 사용 |
+| 정책 | `JP`는 target version 이상에서 MINI API, target version 미만은 SLM. `Others`는 all version에서 SLM |
+| 예외 / 에러 | 실제 API 개발 과정에서 이슈가 있으면 client update version별로 기존 API와 MINI API를 분기 관리 |
+| 비고 / History | 원문 target version은 Project Information에서 `TBD`. Spec 표에는 `JP >= 15.16.0 (TBD)`로 남아 있으나, 최신 target은 별도 확정 필요 |
+
+| Country | App version | API |
 | --- | --- | --- |
-| 정렬 기준 | 최신순, SLM serviceID 증가 순 | 사용 유저 수가 많은 MINI App 순 |
-| 계산 방식 | 확인 필요 | `(similarity score) + {(DAU) + (MAU / 30)} / (constant value)` |
-| 데이터 갱신 | 확인 필요 | 1일 1회 업데이트 초안 |
-| 표시 기준 | Universal Search 서버 결과 순서 표시 | MINI API에서 반환한 순서대로 표시 |
+| `JP` | `>= target version` | `MINI API` |
+| `JP` | `< target version` | `SLM` |
+| `Others` | All version | `SLM` |
 
-### 3. Result Page 메타데이터 표시
+##### 개발 확인 요청 사항
 
-| 항목 | Server | Client 표시 |
-| --- | --- | --- |
-| `Category` | 보유 데이터 전달 | API 값이 있으면 표시, 없으면 미표시 |
-| `Description` | 보유 데이터 전달 | API 값이 있으면 1줄 표시, 없으면 미표시 |
-| `Text Badge` | MINI App당 0~2개 전달 | API 제공 순서대로 0~2개 표시 |
+- Project Information의 `Target Version = TBD`와 Spec 표의 과거 version 표기 간 최신 기준 정리 필요
+- 하위 버전까지 일관 변경 가능한지 API 개발 중 issue 확인 후 확정 필요
 
-#### 표시 규칙
+### Path 2. Result Page: 검색 결과 정렬
 
-- Category는 XLT가 아니라 API에 포함된 값을 사용
-- Description 말줄임 기준은 `TBD`
-- Description은 최대 1줄 표시
-- Text Badge 순서는 API 제공 순서 준수
-- Metadata Migration이 완료되지 않은 MINI App은 일부 값이 없을 수 있음
-- 값이 없는 항목은 빈 영역을 만들지 않고 미표시
+#### Spec 2-001. 사용 유저가 많은 순으로 검색 결과 정렬 변경
 
-### 4. 추천 MINI 검색 결과 변경: Result Page
+| 구분 | 내용 |
+| --- | --- |
+| 관련 페이지 / Surface | Universal Search Result Page / MINI Tab Search Result Page |
+| 유저 액션 / 트리거 | 유저가 검색어 입력 후 MINI 검색 결과 목록 확인 |
+| 기본 동작 | 검색 결과를 최신순이 아니라 사용 유저가 많은 MINI App 순으로 정렬 |
+| As-Is | 최신순. SLM `serviceID` 증가 기준. Old -> New serviceID increased |
+| To-Be | DAU + MAU가 높은 MINI App 순. 사용 유저 수가 많은 순 |
+| 정책 | 1일 1회 데이터 업데이트. 정렬 공식 초안은 `(similarity score) + {(DAU) + (MAU / 30)} / (constant value)` |
+| 예외 / 에러 | `constant value`, 배치 source, 갱신 실패 시 fallback은 원문에 미확정 |
+| 비고 / History | 하위 검색 결과 CTR이 낮고, 검색 결과 ordering 자체가 CTR에 영향을 준다는 분석 근거 기반 |
 
-| 항목 | As-Is | To-Be |
-| --- | --- | --- |
-| 추천 결과 소스 | SLM에 특정 검색어 `おすすめミニアプリ`를 설정해 결과 제공 | MINI API에서 MINI Tab Daily Top Trends의 Ranking 정보 제공 |
-| 표시 개수 | SLM 결과 기준 | Ranking category 기준 총 50개 표시 |
-| client 작업 | 검색어 기반 기존 결과 표시 | 큰 신규 UI 작업 없이 API 결과 표시 중심으로 정리 |
-| 호출 성공 시 | 기존 SLM 결과 표시 | 추천 MINI 검색 결과 데이터 표시 |
-| 호출 실패 시 | Universal Search 기존 사양 | Universal Search 기존 사양 준수 |
-| GreenDot | 없음 또는 기존 기준 | 업데이트 완료 시 최초 1회 ON, 추천 MINI 영역 선택 시 OFF |
+##### 개발 확인 요청 사항
 
-### 5. UTM Parameter
+- `similarity score`, `DAU`, `MAU`, `constant value`의 계산 주체와 source table 확인
+- 1일 1회 업데이트 실패 시 기존 ranking 유지인지, SLM order fallback인지 확인
+- 동점 처리, 신규 MINI App의 DAU/MAU 부족 시 정렬 정책 확인
 
-| 파라미터 | 값 | 용도 | 제공 주체 |
-| --- | --- | --- | --- |
-| `liff.utm_source` | `line` | LINE 유입 source 식별 | MINI PF API |
-| `liff.utm_medium` | `universal_search` | Universal Search에서 MINI App / LIFF로 진입한 유입 경로 측정 | MINI PF API |
-| `liff.utm_medium` | `mini_tab_search` | MINI Tab 검색에서 MINI App / LIFF로 진입한 유입 경로 측정 | MINI PF API |
-| `liff.utm_team` | `mini` | MINI team 유입 식별 | MINI PF API |
+### Path 3. Result Page: 메타 데이터 정보 표시
 
-### 6. Spec Out: Entry Page 추천 MINI App 표시
+신규 정보 표시 외 Paging, Error, 검색 결과 호출 등은 기존 Universal Search 사양을 준수한다.
 
-| 항목 | 이전 검토안 | 최신 기준 |
-| --- | --- | --- |
-| 기능 | MINI Tab Search Entry Page에 추천 MINI App 최대 10개 표시 | 이번 MVP scope에서 제외 |
-| 제외 배경 | Universal Search 화면에서 MINI API 기반 추천 UI를 직접 관리해야 하는 구조 | Universal Search와 MINI PF 양쪽 모두 운영·책임 경계 우려 존재 |
-| Universal Search 우려 | MINI PF API를 Universal Search에서 직접 저장·관리하는 구조 부담 | Search module 책임 범위를 넘길 가능성 |
-| MINI PF 우려 | LIFF 기반이 아닌 타 프로덕트 코드에 의존하는 개발 구조 | MINI PF 유지보수 책임이 불명확해질 가능성 |
-| 후속 처리 | Phase 3 또는 별도 구조 검토 후보 | MVP에서는 1~4번 솔루션 중심 진행 |
+#### Spec 3-001. Category
 
-### 7. Spec Out: 신규 UTS
+| 구분 | 내용 |
+| --- | --- |
+| 관련 페이지 / Surface | Result Page 검색 결과 item |
+| 유저 액션 / 트리거 | 유저가 검색 결과 목록에서 MINI App item 확인 |
+| 기본 동작 | MINI API를 통해 획득한 `Category` 정보를 표시 |
+| 정책 | XLT가 아닌 API에 내재된 정보를 사용 |
+| 예외 / 에러 | MINI App별 Category 정보가 없는 경우 정보 미표시 |
+| XLT / Message | XLT 미사용 |
+| 비고 / History | Metadata Migration project와 연결 |
 
-| 항목 | 이전 검토안 | 최신 기준 |
-| --- | --- | --- |
-| 추천 MINI App Click Event | Entry Page 추천 MINI 노출 클릭 측정 | Entry Page 기능 제외로 신규 UTS 불필요 |
-| 추천 MINI App Impression Event | Entry Page 추천 MINI 노출 규모 측정 | Entry Page 기능 제외로 신규 UTS 불필요 |
-| 제외 배경 | #5 Entry Page 추천 MINI 표시 제외 | #5 제외에 따라 #7도 함께 제외 |
+#### Spec 3-002. Description
+
+| 구분 | 내용 |
+| --- | --- |
+| 관련 페이지 / Surface | Result Page 검색 결과 item |
+| 유저 액션 / 트리거 | 유저가 검색 결과 목록에서 MINI App item 확인 |
+| 기본 동작 | API에서 제공되는 Description 정보를 표시 |
+| 정책 | 최대 1줄 표시. 2줄 처리는 허용하지 않음 |
+| 예외 / 에러 | MINI App별 Description 정보가 없는 경우 정보 미표시 |
+| XLT / Message | XLT 미사용. API 제공값 표시 |
+| 비고 / History | 말줄임 기준은 `N자 (TBD)` 초과 시 말줄임 처리 |
+
+##### 개발 확인 요청 사항
+
+- iOS / Android의 1줄 기준, 말줄임 기준 글자 수 또는 width 기준 확정 필요
+- Description이 빈 문자열 / null일 때 미표시 처리 방식 확인
+
+#### Spec 3-003. Text Badge
+
+| 구분 | 내용 |
+| --- | --- |
+| 관련 페이지 / Surface | Result Page 검색 결과 item |
+| 유저 액션 / 트리거 | 유저가 검색 결과 목록에서 MINI App item 확인 |
+| 기본 동작 | API에 제공되는 Text Badge 정보를 표시 |
+| 정책 | API 내 MINI App당 최소 0개에서 최대 2개까지 보유 가능. 보유한 정보 수에 따라 0~2개 표시 |
+| 예외 / 에러 | 데이터가 없는 경우 미표시 |
+| XLT / Message | XLT 미사용. API 제공값 표시 |
+| 비고 / History | 데이터 제공 순서는 Text Badge 등록순이며, MINI Tab 표시 순서를 준수 |
+
+##### 개발 확인 요청 사항
+
+- API 제공 순서와 등록순이 항상 동일한지 확인
+- 2개 초과 데이터가 내려오는 경우 client가 잘라야 하는지, server가 최대 2개만 보장하는지 확인
+
+### Path 4. 추천 MINI APP 검색 결과 변경: Result Page
+
+#### Spec 4-001. 추천 MINI 선택 시 검색 결과 호출 API 변경
+
+| 구분 | 내용 |
+| --- | --- |
+| 관련 페이지 / Surface | Result Page / 추천 MINI APP 검색 결과 |
+| 유저 액션 / 트리거 | 유저가 추천 MINI 영역을 선택 |
+| 기본 동작 | 추천 MINI 선택 시 SLM이 아니라 MINI API를 호출해 추천 MINI 검색 결과를 표시 |
+| As-Is | SLM에서 특정 검색어 `おすすめミニアプリ`로 설정한 경우 표시 |
+| To-Be | MINI API에서 MINI Tab Admin 정보 기반 추천 결과 제공. `MINI Tab Daily Top Trends`의 Ranking 정보 only |
+| 정책 | 추천 MINI App 정보는 총 50개 표시. 검색 결과 메타데이터 표시 사양은 Path 3과 동일하게 적용 |
+| 예외 / 에러 | 호출 실패 시 Universal Search 기존 사양 준수 |
+| 비고 / History | GreenDot 개발로 Client check 유지. Wallet Tab MINI Category Configuration Manual 참조 |
+
+##### GreenDot 상태표
+
+| 조건 | 결과 |
+| --- | --- |
+| 본 업데이트 완료 시 | GreenDot 최초 1회 ON |
+| 추천 MINI 영역 선택 시 | GreenDot OFF |
+| 추천 MINI 영역을 아직 선택하지 않은 경우 | GreenDot 계속 유지 |
+| 그 외 조건 | OFF 조건 없음 |
+
+##### 개발 확인 요청 사항
+
+- 추천 MINI 50개 기준이 ranking category 기준인지, API response limit 기준인지 확인
+- 추천 MINI 결과의 paging 여부와 50개 초과/미만 처리 확인
+- GreenDot ON/OFF 상태 저장 위치와 reinstall / login 상태 변화 시 유지 정책 확인
+
+### Path 5. 추천 MINI APP 정보 표시: Entry Page - MINI Tab으로부터의 검색 Only
+
+`Red0715 Updated` 기준, Kick-Off MTG에서 Universal Search와 MINI PF 각각의 우려사항 확인 후 Spec Out으로 결정됐다.
+
+#### Spec 5-001. 추천 MINI App 표시
+
+| 구분 | 내용 |
+| --- | --- |
+| 관련 페이지 / Surface | MINI Tab Search Entry Page |
+| 상태 | Spec Out |
+| 이전 검토안 | MINI Tab의 Daily Top Trends에서의 Ranking 정보 제공. 1순위~10순위 한정 |
+| Client 표시안 | MINI API를 통해 획득한 추천 MINI App 정보 최대 10개 표시 |
+| 표시 요소 | Title, MINI App Icon, MINI App Name |
+| 정책 | Icon이 없는 경우 기본 default 이미지 표시. App Name은 API 내재 정보 표시, 다국어 지원 포함. 최대 2줄 표시, 3줄 처리 불가 |
+| XLT / Message | Title XLT: iOS `TBD`, Android `TBD` |
+| 제외 배경 | Universal Search는 MINI PF API를 직접 저장/관리하는 구조에 운영 및 책임 범위 우려. MINI PF는 LIFF 기반이 아닌 타 프로덕트 코드 의존 구조에 유지보수 책임 우려 |
+
+#### Spec 5-002. 추천 MINI 선택 시
+
+| 구분 | 내용 |
+| --- | --- |
+| 관련 페이지 / Surface | MINI Tab Search Entry Page -> MINI App Browser |
+| 상태 | Spec Out |
+| 유저 액션 / 트리거 | 유저가 Entry Page 추천 MINI App 선택 |
+| 기본 동작 | 해당 MINI App으로 이동 |
+| 정책 | 해당 MINI App의 Browser에서 `닫기` 선택 시 기존 Entry Page로 이동 |
+| 비고 / History | #5 전체가 MVP scope에서 제외 |
+
+### Path 6. UTM Parameter
+
+`Yellow0611 Updated` 기준, MINI PF Server와 협의한 결과 MINI API에서 UTM Parameter를 제공한다.
+
+#### Spec 6-001. Universal Search 유입 UTM
+
+| 구분 | 내용 |
+| --- | --- |
+| 관련 페이지 / Surface | Universal Search -> MINI App / LIFF 이동 |
+| 유저 액션 / 트리거 | 유저가 Universal Search 검색 결과에서 MINI App / LIFF로 진입 |
+| 기본 동작 | MINI API가 Universal Search 유입 식별용 UTM Parameter 제공 |
+| 정책 | `liff.utm_source=line`, `liff.utm_medium=universal_search`, `liff.utm_team=mini` |
+| 목적 | Universal Search 기반 유입 규모 및 현황 확인 |
+| 비고 / History | LIFF UTM Parameters 기준과 정합성 확인 필요 |
+
+#### Spec 6-002. MINI Tab Search 유입 UTM
+
+| 구분 | 내용 |
+| --- | --- |
+| 관련 페이지 / Surface | MINI Tab Search -> MINI App / LIFF 이동 |
+| 유저 액션 / 트리거 | 유저가 MINI Tab 검색 결과에서 MINI App / LIFF로 진입 |
+| 기본 동작 | MINI API가 MINI Tab Search 유입 식별용 UTM Parameter 제공 |
+| 정책 | `liff.utm_source=line`, `liff.utm_medium=mini_tab_search`, `liff.utm_team=mini` |
+| 목적 | MINI Tab 검색을 통한 유입 규모 및 현황 확인 |
+| 비고 / History | LIFF UTM Parameters 기준과 정합성 확인 필요 |
+
+### Path 7. UTS
+
+`Red0715 Updated` 기준, #5 Entry Page 추천 MINI App 정보 표시가 제외되었으므로 추가 UTS 로그도 필요하지 않다.
+
+#### Spec 7-001. 추천 MINI App Click Event
+
+| 구분 | 내용 |
+| --- | --- |
+| 상태 | Spec Out |
+| 이전 목적 | 추천 MINI App에 대한 유저 관심도 및 클릭 유도 효과 확인, 실제 서비스 유입 현황 확인, 노출 대비 클릭 전환율 확인 |
+| Source | `TBD` |
+| 제외 배경 | #5 솔루션 제외에 따라 신규 Click UTS 불필요 |
+
+#### Spec 7-002. 추천 MINI App Impression Event
+
+| 구분 | 내용 |
+| --- | --- |
+| 상태 | Spec Out |
+| 이전 목적 | 추천 MINI App 노출 규모 및 사용자 도달 현황 확인, 탐색 대비 실제 서비스 진입 비율 확인 |
+| Source | `TBD` |
+| 제외 배경 | #5 솔루션 제외에 따라 신규 Impression UTS 불필요 |
 
 ## 영향 범위 / 의존성
 
@@ -251,13 +437,60 @@ startDate: 2026-04-28
 
 ## 지원 범위 / 롤아웃 조건
 
+이번 Phase 2의 지원 범위는 `JP`, `MINI 검색 결과`, `MINI API로 반환되는 MINI App / Family Service`를 중심으로 본다.
+Entry Page에 신규 추천 MINI UI를 추가하는 안은 제외됐지만, 기존 추천 MINI 진입 후 Result Page를 구성하는 API 변경은 유지한다.
+
+### Supported Region
+
+| Region | Support | 현재 기준 | 확인 필요 |
+| --- | --- | --- | --- |
+| JP | Supported | target version 이상에서 MINI API 기반 검색 결과 전환 대상 | target version 최종 확정 |
+| TW / TH / Others | Not supported in MVP | 기존 SLM 기반 검색 결과 유지 | 후속 rollout 여부 |
+
+### Supported App Version
+
+| App Version | API | 현재 기준 | 확인 필요 |
+| --- | --- | --- | --- |
+| JP `>= target version` | MINI API | target version 이상에서 MINI API 적용 후보 | API 개발 중 client 영향 확인 후 확정 |
+| JP `< target version` | SLM 또는 분기 후보 | 현재 구조상 일괄 변경 가능성이 있으나 확정 전 | 이슈 발생 시 version별 API 분기 여부 |
+| Others / all version | SLM | MVP에서는 기존 검색 구조 유지 | 글로벌 확장 여부 |
+
+### Supported Search Service
+
+| Search Service | Support | 반영 범위 | 비고 |
+| --- | --- | --- | --- |
+| Universal Search Entry Page | Partial | 기존 Entry 구조 유지, 추천 MINI 선택 후 Result Page 호출 source 변경 | 신규 추천 MINI App UI 추가는 비대상 |
+| Universal Search Result Page | Supported | MINI API 결과, 정렬, Category / Description / Text Badge 표시 적용 | MINI 결과 영역 기준 |
+| MINI Tab Search Entry Page | Partial | 기존 Entry 구조 유지 | 추천 MINI App 최대 10개 신규 노출은 Spec Out |
+| MINI Tab Search Result Page | Supported | Universal Search Result Page와 같은 MINI 결과 구조 적용 | MINI Tab 검색 결과 기준 |
+
+### Supported Search Collection
+
+| Search Collection | Support | 반영 범위 | 비고 |
+| --- | --- | --- | --- |
+| All | Partial | All 결과 안의 MINI 결과에 MINI API 결과와 메타데이터 표시 적용 | MINI 외 결과는 기존 Universal Search 사양 유지 |
+| MINI | Supported | MINI 검색 결과에 MINI API, 정렬, 메타데이터 표시 적용 | 핵심 적용 collection |
+| Recommended MINI result | Supported | MINI Tab Daily Top Trends ranking 기반 추천 MINI 50개 결과 표시 | 기존 SLM keyword 기반 추천 결과 대체 |
+| Others | Not changed | 기존 Universal Search 결과 유지 | 이번 MVP 변경 대상 아님 |
+
+### Supported MINI LIFF Service Type
+
+| Service Type | Support | 현재 기준 | 확인 필요 |
+| --- | --- | --- | --- |
+| MINI App (3rd party) - Verified | Supported | MINI API 검색 결과 대상 | API schema 최종 확인 |
+| MINI App (3rd party) - Unverified | Supported | MINI API 검색 결과 대상 | SLM `searchable` migration 기준 확인 |
+| Legacy MINI App | Supported | 기존 SLM 검색 대상 유지 및 migration 대상 | Legacy 데이터 매핑 확인 |
+| Family Service (1st / 2nd party) | Supported | 기존 Universal Search Service tab에 포함된 family service를 유지하기 위해 SLM data를 LIFF server DB로 daily batch 동기화 | family service list와 표시 정책 확인 |
+| OA-LIFF | Conditional / 확인 필요 | Family Service 또는 SLM searchable migration 범위에 포함되는 경우에만 지원 후보 | 단독 OA-LIFF를 MINI 검색 대상으로 볼지 별도 확인 필요 |
+| Other 3rd Party LIFF | Not supported | MINI App / Family Service 범위 밖의 일반 LIFF는 MVP 대상 아님 | 후속 확장 여부 |
+| non-LIFF (IAB) | Not supported | LIFF 기반 검색 결과 전환 범위 밖 | 후속 확장 여부 |
+
+### Metadata / Excluded Scope
+
 | 항목 | 현재 기준 |
 | --- | --- |
-| Region | JP 중심, `Others`는 현재 위키 기준 SLM 유지 |
-| Search Service | Universal Search와 MINI Tab 검색에 같은 방향으로 반영 |
-| Search Collection | MINI 결과와 추천 MINI 결과 중심 |
-| Supported Service Type | MINI App, Family Service 유지 |
-| Metadata 표시 | API에 값이 있는 항목만 표시 |
+| Metadata 표시 | API에 값이 있는 `Category`, `Description`, `Text Badge`만 표시 |
+| Metadata 미보유 앱 | 값이 없는 항목은 빈 영역 없이 미표시 |
 | Entry Page 추천 MINI | 이번 MVP 비대상 |
 | 신규 UTS | 이번 MVP 비대상 |
 
@@ -265,8 +498,11 @@ startDate: 2026-04-28
 
 | 우선순위 | 미확정 항목 | 왜 중요한지 | 필요한 결정 / 확인 |
 | --- | --- | --- | --- |
+| P0 | target version | Universal Search는 target 확정 후 변경 기준이 높은 편이라 선확정 리스크 존재 | API / 디자인 준비 후 최종 확정 |
 | P0 | API schema / protocol | client와 server 공수 산정의 선행 조건 | MINI PF Server / Universal Search Server 인터페이스 확정 |
-| P0 | 디자인 guide | client 개발 검토의 선행 조건 | 2026-07-31 초안, 2026년 8월 둘째 주 guide 일정 추적 |
+| P0 | 디자인 guide | client 개발 검토와 target version 협의의 선행 조건 | 2026-07-31 초안, 2026년 8월 둘째 주 guide 일정 추적 |
+| P0 | Supported Service Type | OA-LIFF / Family Service / Legacy MINI App 포함 기준이 검색 결과와 QA 범위에 직접 영향 | service type별 검색 대상 여부 최종 확인 |
+| P1 | Supported Search Service / Collection | Entry Page 비대상과 Result Page 적용 범위를 구분하지 않으면 개발 범위가 흔들릴 수 있음 | Search Service / Collection별 적용 범위 개발팀 확인 |
 | P1 | 하위 버전 일원화 | 기존 API와 신규 API 분기 관리 여부에 영향 | 개발 중 이슈 확인 후 확정 |
 | P1 | 정렬 계산식 상세 | 검색 결과 순서와 데이터 freshness에 영향 | constant value / 배치 source / 갱신 주기 확정 |
 | P1 | 말줄임 / XLT | iOS / Android 표시 품질과 QA 항목에 영향 | 디자인 guide와 client 기준 확정 |
@@ -322,18 +558,18 @@ startDate: 2026-04-28
 
 | Source | Current Basis | When It Wins | Last Checked |
 | --- | --- | --- | --- |
-| Primary Wiki | [pageId=4062650936](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4062650936), `v46` | 최신 사양 본문과 History 기준 | 2026-07-16 |
+| Primary Wiki | [pageId=4062650936](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4062650936), `v47` | 최신 사양 본문과 History 기준 | 2026-07-16 |
 | Meeting Notes | 2026-06-08, 2026-06-16, 2026-07-14 회의록 | 방향 변경 배경과 회의 결정 기준 | 2026-07-16 |
 | Slack | API 공유, 디자인 일정, Search proposal thread | 위키에 아직 반영되지 않은 schedule / owner / follow-up 기준 | 2026-07-16 |
 | Jira | [LINEPLAN-82463](https://jira.workers-hub.com/browse/LINEPLAN-82463), [MINIPF-103](https://jira.workers-hub.com/browse/MINIPF-103), [CONSULTINGDD-339](https://jira.workers-hub.com/browse/CONSULTINGDD-339) | 티켓 상태, 담당, review tracking 기준 | 2026-07-16 |
 | Roadmap / ongoing | [ongoing.md](/Users/user/aiwork/md/me/ongoing.md) | active project list와 보조 상태 기준 | 2026-07-16 |
-| 충돌 처리 원칙 | Primary wiki v46과 7/14 회의록 우선 | 과거 6/8 분리안, 기존 Entry Page 추천 MINI TBD 메모, 과거 UTS 검토 메모와 충돌할 때 | 현재 적용 중 |
+| 충돌 처리 원칙 | Primary wiki v47과 7/14 회의록 우선 | 과거 6/8 분리안, 기존 Entry Page 추천 MINI TBD 메모, 과거 UTS 검토 메모와 충돌할 때 | 현재 적용 중 |
 
 ## Related Documents
 
 | Type | Document | Role | Latest Basis |
 | --- | --- | --- | --- |
-| Project Wiki | [MINI PF - Universal Search (Phase2)_MINI Search Enhancement](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4062650936) | 기획 / 사양 기준 | `v46` |
+| Project Wiki | [MINI PF - Universal Search (Phase2)_MINI Search Enhancement](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4062650936) | 기획 / 사양 기준 | `v47` |
 | Meeting Note | [2026-07-14 MINI PF Detailed Discussion meeting](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4390089637) | 7/15 사양 변경 배경 | `v8` |
 | Meeting Note | [2026-06-16 MINI PF Detailed Discussion meeting](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4265510031) | MINI와 Universal Search 공통 반영 결정 근거 | `v14` |
 | Meeting Note | [MINI x Universal Search (Phase 2)_Sync Up Meeting Note_260608](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4275667236) | API / UI 분리 검토의 과거 방향 근거 | `v7` |
