@@ -1,4 +1,4 @@
-<!-- auto-translated: 2026-07-20 -->
+<!-- auto-translated: 2026-07-20, updated: 2026-07-20 -->
 ---
 title: "Favorite Nudge PRD"
 owner: yongmin-kim
@@ -69,13 +69,13 @@ Favorite の quality add を増やし、Favorite 追加後のオンボーディ�
 | LINE App Version | 26.14.0 | — |
 | OS / Device | iOS, Android | — |
 | MINI App | `MINI_FAVORITE = ON` のすべての MINI/LIFF アプリ | LIFF Feature flag 基準 |
-| Supported Mode | Landscape ✓ / Accessibility ✓ / Dark mode ✗ / Theme ✗ | — |
+| Supported Mode | Landscape ✓ / Accessibility ✓ / Dark mode ✓ / Theme ✗ | — |
 
 **Final Triggers**
 
 | # | Trigger | 条件 | Estimated Reach |
 |---|---------|------|----------------|
-| T1 | repeat_use | クライアントローカル history 範囲内、7 日以内に同一 MINI アプリを 2 回以上訪問後に終了 | 1,195,701 user×app (全体比 44%) |
+| T1 | repeat_use | クライアントローカル history 範囲内、7 日以内に同一 MINI アプリを 2 回以上訪問後に終了。訪問カウント基準: セッション単位; multi tab 切り替えを含む、LIFF A→B→A 切り替えは除外 | 1,195,701 user×app (全体比 44%) |
 | T2 | history_reentry | History 経路を通じて再進入後に終了 | 298,503 user×app (全体比 11%) |
 | T3 | category_task | カテゴリ別タスク完了後に終了 | Backlog |
 | T4~T6 | search_entry / share_action / add_to_home | — | **Deprioritize** (各 0.2~0.8%) |
@@ -101,7 +101,8 @@ MINI app **終了イベント**発生時に判定:
 | Favorite Nudge を Dismiss した場合 | 同一 MINI **336 時間** (14 日) 再表示禁止 (Not Now クリック基準)。Android back button も同様に処理 | `dismiss_cooldown_hours` | 336 |
 | 背景タブ / 画面離脱 | dismiss 処理なし — 表示回数未消化、次のタイミングで再表示 | — | — |
 | ユーザーあたり同一 MINI の表示制限 | 最大 2 回。2 回とも dismiss した場合は以降永久除外 | `per_app_lifetime_cap` | 2 |
-| 当日すでに Favorite Nudge が表示された場合 | 同一ユーザー同一日付で最大 1 回 | `same_day_nudge_cap` | 1 |
+| 当日すでに Favorite Nudge が表示された場合 | 同一ユーザー同一日付で最大 1 回。日付基準: 最終表示時点から 24 時間以内 (深夜 0 時基準ではない) | `per_duration_nudge_cap` | 1 |
+| Secondary device (Android Secondary) / iPad | MINI Tab 未対応デバイス — Nudge 非表示 | — | — |
 | `MINI_FAVORITE = OFF` のアプリ | LIFF feature flag 基準で Favorite 機能が無効化されたアプリ — Nudge 対象外 | — | — |
 
 **Config Key (Trigger Design)**
@@ -114,7 +115,7 @@ MINI app **終了イベント**発生時に判定:
 | `remove_cooldown_hours` | int | 720 | Remove 後の該当アプリ再表示禁止期間 |
 | `dismiss_cooldown_hours` | int | 336 | Not Now クリック基準の再表示禁止期間 |
 | `per_app_lifetime_cap` | int | 2 | アプリあたり生涯最大表示回数 |
-| `same_day_nudge_cap` | int | 1 | 当日最大表示回数 |
+| `per_duration_nudge_cap` | int | 1 | 当日最大表示回数 (rolling 24h、深夜 0 時基準ではない) |
 
 ### 2.2 UX フロー
 
@@ -153,7 +154,7 @@ MINI app **終了イベント**発生時に判定:
 | # | Case | Spec |
 |---|------|------|
 | 1 | お気に入り追加 API 失敗 (ネットワーク/サーバーエラー) | エラーポップアップ表示 + Nudge ポップアップ維持 + retry なし。[確認] タップ時: エラーポップアップを閉じ、Nudge ポップアップ維持。メッセージ: "お気に入り登録に失敗しました。もう一度お試しください。" |
-| 2 | API 呼び出し中 (Loading) | 基本ローディング表示。disabled 中は重複タップ不可 |
+| 2 | API 呼び出し中 (Loading) | 基本ローディング表示。disabled 中は重複タップ不可。5 秒以上継続時に Cancel ボタン表示 (iOS/Android 共通)。Cancel タップ時: ローディング中断、お気に入り追加ボタンに戻る (retry 可) |
 
 **LINE Touch × Favorite Nudge 優先順位**
 
@@ -201,7 +202,7 @@ Favorite Nudge 条件に同時該当する場合は **Favorite Nudge 優先** (�
 | 6 | `function.mini_favorite_nudge.remove_cooldown_hours` | int | 720 | Remove 後の再表示禁止期間 (時間) |
 | 7 | `function.mini_favorite_nudge.dismiss_cooldown_hours` | int | 336 | Not Now クリック後の再表示禁止期間 (時間) |
 | 8 | `function.mini_favorite_nudge.per_app_lifetime_cap` | int | 2 | アプリあたり生涯最大表示回数 |
-| 9 | `function.mini_favorite_nudge.same_day_nudge_cap` | int | 1 | 当日最大表示回数 |
+| 9 | `function.mini_favorite_nudge.per_duration_nudge_cap` | int | 1 | 当日最大表示回数 (rolling 24h) |
 
 **段階別状態**
 
@@ -211,7 +212,7 @@ Favorite Nudge 条件に同時該当する場合は **Favorite Nudge 優先** (�
 | `history_reentry` | false | false | **true** | true |
 
 **ESC 条件 (未定項目含む)**
-- APP_TYPE: iOS, iOSIPAD, ANDROID, ANDROIDSECONDARY
+- APP_TYPE: iOS, ANDROID (iOSIPAD, ANDROIDSECONDARY 除外 — MINI Tab 未対応)
 - APP_VERSION: >= {target_version} — 開発工数確認後に確定
 - REGION: JP
 - LIBRA_ABTEST_GROUP: {Exp1/Exp2 Libra ID} — EPC 実験作成後に発行

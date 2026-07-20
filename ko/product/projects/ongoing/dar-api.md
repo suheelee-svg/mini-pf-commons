@@ -1,14 +1,22 @@
 ---
-title: DAR API (Declared Age Rating)
+title: "DAR API (Declared Age Rating)"
 owner: yongmin-kim
 last_updated: 2026-07-20
+name: DAR API (Declared Age Rating)
 status: DESIGN
 domain: IAP
-target: 26.14.0
-startDate: 2026-05-19
-endDate: 2026-09-04
+target: "26.14.0"
+startDate: "2026-05-19"
+endDate: "2026-09-04"
+pic: 김용민
+expectedImpact: "Apple MAPP 수수료 할인(15%) 실질 적용 조건 충족"
+wikiUrl: "https://wiki.workers-hub.com/display/CommunicationCompany/LINE+MINI+PF+-+Declared+Age+Rating+API"
+milestones:
+  devStart: "2026-07-27"
+  devEnd: "2026-08-07"
+  qaStart: "2026-08-14"
+  qaEnd: "2026-08-28"
 ---
-
 
 ## 관련 문서
 
@@ -21,6 +29,7 @@ endDate: 2026-09-04
 - 💬 [pj-line-dar-api](https://group-all-workers-hub.slack.com/archives/C0B05A5PE7N)
 - 🔗 관련 프로젝트: [iap-apple-mini-partner.md](./iap-apple-mini-partner.md) — ACA 출시 후에도 DAR 없으면 MAPP 15% 할인 미적용
 
+---
 
 ## 1. 배경 및 목적
 
@@ -249,6 +258,7 @@ Apple MAPP(Mini App Partner Program) 요건 대응 — 사용자 연령대 확�
 - [ ] TestFlight 제출 계획 수립 (ACA 타이밍 고려)
 - [ ] 스펙 위키 Members 테이블 + Release Target(26.14.0) 업데이트
 
+---
 
 ## 체크리스트
 

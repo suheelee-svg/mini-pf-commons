@@ -1,20 +1,21 @@
 ---
+title: "Android IAP PENDING Status Handling"
+owner: yongmin-kim
+last_updated: 2026-07-20
 name: Android IAP PENDING Status Handling
 status: IN PROGRESS
+domain: IAP
 target: "26.13.0"
 startDate: "2026-06-29"
 endDate: "2026-08-13"
 pic: 김용민
-domain: IAP
 expectedImpact: "편의점 결제(コンビニ決済) 이용 유저에게 잘못된 결제 실패 팝업 노출 해소, CP 불필요한 오류 대응 제거"
-wikiUrl: ""
+wikiUrl: "https://jira.workers-hub.com/browse/LINEPLAN-83295"
 milestones:
   devStart: "2026-07-13"
   devEnd: "2026-07-24"
   qaStart: "2026-07-30"
   qaEnd: "2026-08-13"
-owner: yongmin-kim
-last_updated: 2026-07-15
 ---
 
 ## 목적

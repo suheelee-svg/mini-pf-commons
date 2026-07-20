@@ -1,14 +1,28 @@
 ---
-title: Favorite Nudge
+title: "Favorite Nudge"
 owner: yongmin-kim
 last_updated: 2026-07-20
+name: Favorite Nudge
 status: IN PROGRESS
 domain: UX
-target: 26.14.0
-startDate: 2026-06-12
-endDate: 2026-10-20
+target: "26.14.0"
+startDate: "2026-06-12"
+endDate: "2026-10-20"
+pic: 김용민
+expectedImpact: "일간 Favorite 순증 ~10만 건 (잠정)"
+wikiUrl: "https://wiki.workers-hub.com/display/CommunicationCompany/LINE+MINI+PF+-+Favorite+Nudge"
+milestones:
+  kickoff: "2026-06-19"
+  designStart: "2026-06-16"
+  designEnd: "2026-06-30"
+  devStart: "2026-07-27"
+  devEnd: "2026-08-07"
+  qaStart: "2026-08-14"
+  qaEnd: "2026-08-28"
+  release: "2026-08-31"
+  abtStart: "2026-09-28"
+  # 위키 Schedule 기준으로 동기화 (2026-07-02). 이전값: devStart=7/14, devEnd=8/11, qaStart=8/13, qaEnd=8/27
 ---
-
 
 ## 관련 문서
 
@@ -23,6 +37,7 @@ endDate: 2026-10-20
 - 📄 [Non-triggering cases (Open Questions)](https://wiki.workers-hub.com/display/frontier/%28Open+Questions%29+Non-triggering+cases)
 - 📄 [LINE Touch Motion 스펙](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4156460554)
 
+---
 
 ## 1. 배경 및 목적
 
@@ -53,13 +68,13 @@ Favorite의 quality add를 늘리고, Favorite 추가 이후 온보딩 경험을
 | LINE App Version | 26.14.0 | — |
 | OS / Device | iOS, Android | — |
 | MINI App | `MINI_FAVORITE = ON`인 모든 MINI/LIFF 앱 | LIFF Feature flag 기준 |
-| Supported Mode | Landscape ✓ / Accessibility ✓ / Dark mode ✗ / Theme ✗ | — |
+| Supported Mode | Landscape ✓ / Accessibility ✓ / Dark mode ✓ / Theme ✗ | — |
 
 **Final Triggers**
 
 | # | Trigger | 조건 | Estimated Reach |
 |---|---------|------|----------------|
-| T1 | repeat_use | 클라이언트 로컬 history 범위 내, 7일 이내 동일 MINI 앱 2회 이상 방문 후 종료 | 1,195,701 user×app (전체 대비 44%) |
+| T1 | repeat_use | 클라이언트 로컬 history 범위 내, 7일 이내 동일 MINI 앱 2회 이상 방문 후 종료. 방문 카운트 기준: 세션 단위; multi tab 전환 포함, LIFF A→B→A 전환 제외 | 1,195,701 user×app (전체 대비 44%) |
 | T2 | history_reentry | History 경로를 통해 재진입 후 종료 | 298,503 user×app (전체 대비 11%) |
 | T3 | category_task | 카테고리별 task 완료 후 종료 | Backlog |
 | T4~T6 | search_entry / share_action / add_to_home | — | **Deprioritize** (각 0.2~0.8%) |
@@ -85,7 +100,8 @@ MINI app **종료 이벤트** 발생 시 판정:
 | Favorite Nudge Dismiss한 경우 | 동일 MINI **336시간** (14일) 재노출 금지 (Not Now 클릭 기준). Android back button도 동일 처리 | `dismiss_cooldown_hours` | 336 |
 | 배경 탭 / 화면 이탈 | dismiss 처리 없음 — 노출 횟수 미차감, 다음 타이밍에 재노출 | — | — |
 | 사용자당 동일 MINI 노출 제한 | 최대 2회. 2회 모두 dismiss 시 이후 영구 제외 | `per_app_lifetime_cap` | 2 |
-| 당일 이미 Favorite Nudge 노출된 경우 | 동일 사용자 동일 일자 최대 1회 | `same_day_nudge_cap` | 1 |
+| 당일 이미 Favorite Nudge 노출된 경우 | 동일 사용자 동일 일자 최대 1회. 일자 기준: 마지막 노출 시점으로부터 24시간 (자정 기준 아님) | `per_duration_nudge_cap` | 1 |
+| Secondary device (Android Secondary) / iPad | MINI Tab 미지원 기기 — Nudge 비표시 | — | — |
 | `MINI_FAVORITE = OFF`인 앱 | LIFF feature flag 기준 Favorite 기능 비활성화 앱 — Nudge 대상 제외 | — | — |
 
 **Config Key (Trigger Design)**
@@ -98,7 +114,7 @@ MINI app **종료 이벤트** 발생 시 판정:
 | `remove_cooldown_hours` | int | 720 | Remove 후 해당 앱 재노출 금지 기간 |
 | `dismiss_cooldown_hours` | int | 336 | Not Now 클릭 기준 재노출 금지 기간 |
 | `per_app_lifetime_cap` | int | 2 | 앱당 평생 최대 노출 횟수 |
-| `same_day_nudge_cap` | int | 1 | 당일 최대 노출 횟수 |
+| `per_duration_nudge_cap` | int | 1 | 당일 최대 노출 횟수 (rolling 24h, 자정 기준 아님) |
 
 ### 2.2 UX 플로우
 
@@ -137,7 +153,7 @@ MINI app **종료 이벤트** 발생 시 판정:
 | # | Case | Spec |
 |---|------|------|
 | 1 | 즐겨찾기 추가 API 실패 (네트워크/서버 오류) | 에러 팝업 표시 + Nudge 팝업 유지 + retry 없음. [확인] 탭 시: 에러 팝업 닫힘, Nudge 팝업 유지. 메시지: "즐겨찾기 등록에 실패했습니다. 다시 시도해 주세요." |
-| 2 | API 호출 중 (Loading) | 기본 로딩 표시. disabled 동안 중복 탭 불가 |
+| 2 | API 호출 중 (Loading) | 기본 로딩 표시. disabled 동안 중복 탭 불가. 5초 이상 지속 시 Cancel 버튼 표시 (iOS/Android 공통). Cancel 탭 시 로딩 중단, 즐겨찾기 추가 버튼으로 복귀 (retry 가능) |
 
 **LINE Touch × Favorite Nudge 우선순위**
 
@@ -153,7 +169,7 @@ Favorite Nudge 조건 동시 해당 시 **Favorite Nudge 우선** (확정, 경�
 
 - **풀스크린 단일 타입** 확정 (2026-06-19 킥오프) — UI 타입은 ABT 검증 대상 아님
 - 문구: "MY MINI" → "Apps tab" 변경 확정 (MINI 탭 상단 UI 개선으로 MY MINI 영역 삭제에 따른 반영)
-- Dark mode: ✗ (미지원) / Landscape: ✓ (지원) / Accessibility: ✓
+- Dark mode: ✓ (지원, 2026-07-20 가이드 완료 — 주윤정님이 케이스+시멘틱 컬러 Figma 추가, 검수 불필요) / Landscape: ✓ (지원) / Accessibility: ✓
 - 디자인 담당: ~~이지연 san~~ → **주윤정님** (2026-06-09 이후 변경). Accessibility 검수 포함. 마감: 6/30
 
 **XLT 문구 (EN 기준)**
@@ -195,7 +211,7 @@ Favorite Nudge 조건 동시 해당 시 **Favorite Nudge 우선** (확정, 경�
 | `history_reentry` | false | false | **true** | true |
 
 **ESC 조건 (미정 항목 포함)**
-- APP_TYPE: iOS, iOSIPAD, ANDROID, ANDROIDSECONDARY
+- APP_TYPE: iOS, ANDROID (iOSIPAD, ANDROIDSECONDARY 제외 — MINI Tab 미지원)
 - APP_VERSION: >= {target_version} — 개발 공수 확인 후 확정
 - REGION: JP
 - LIBRA_ABTEST_GROUP: {Exp1/Exp2 Libra ID} — EPC 실험 생성 후 발급
@@ -321,6 +337,7 @@ Favorite Nudge 조건 동시 해당 시 **Favorite Nudge 우선** (확정, 경�
 - Button: "Go to Apps" → MINI Tab 이동 (Unique ID 취득 시 앱 강조 모션 연출)
 - ABT 범위 외. 향후 별도 릴리즈 검토.
 
+---
 
 ## 체크리스트
 
@@ -336,12 +353,12 @@ Favorite Nudge 조건 동시 해당 시 **Favorite Nudge 우선** (확정, 경�
 
 ### 🟡 Phase 1: Design 완료 (~ 6/30)
 
-- [ ] **디자인 가이드 완료 확인** (윤정님) — Accessibility 검수 포함. **Darkmode 가이드 별도 추가 중 — 7/22 완료 예정** (주윤정님 2026-07-16 답변)
+- [x] **디자인 가이드 완료 확인** (윤정님) — Accessibility 검수 포함. **Darkmode 가이드 완료 (2026-07-20)** — 케이스+시멘틱 컬러 Figma 추가, 검수 불필요 (주윤정님)
 - [x] **Android 뒤로가기 버튼 동작** — Dismiss 처리 확정. 스펙 위키 반영 완료 (2026-06-30)
 - [ ] **스펙 위키 업데이트** — Post-add 모션 URL scheme, unique ID 방식(`v1_<liffId>_<basicSearchId>`) 반영. Reach 재산정(swipe dismiss 포함) 반영
-- [ ] **[PIA] 사전 검토 요청** — UTS 로그(트리거 조건·클릭 행동) 신규 수집 해당. `#pia-pm` 채널 Slack 문의. **PIA 검토 포인트 개발팀(Ogawa/Morikubo/Onoue) 공유 완료 (2026-07-16) — 답변 대기 후 PIA 신청 여부 판단**
+- [ ] **[PIA] 사전 검토 요청** — UTS 로그(트리거 조건·클릭 행동) 신규 수집 해당. **PIA 검토 포인트 개발팀(Ogawa/Morikubo/Onoue) 공유 완료 (2026-07-16). 이번 주(7/20~) 내 PIA 신청 완료 목표**
 - [x] **[XLT] 팝업 문구 다국어 번역 요청** — UXWL-2689 생성, XLT Request Wiki(4453735982) 작성, pj-mini-localization 발송 완료 (2026-07-15). Key 7/24 / All 7/31. **언어 범위: 19개 언어 전체 확정** (2026-07-16, Ted님 MINI PF 정책 기준)
-- [ ] **[디바이스 대응] Dark mode 미지원 확정** — Full Screen 팝업 기준, 스펙 반영 완료
+- [x] **[디바이스 대응] Dark mode 지원 확정** — 가이드 완료 (2026-07-20, 주윤정님). 스펙 위키 반영 필요
 - [ ] **[특허/상표권] 검토 요청** — Nudge UI 패턴 대상, 지적재산부 의뢰
 
 ### 🟡 Phase 2: Dev 준비 (7/1 ~ 7/26)
@@ -354,7 +371,8 @@ Favorite Nudge 조건 동시 해당 시 **Favorite Nudge 우선** (확정, 경�
 - [ ] **즐겨찾기 지원 앱 범위 확인**
 - [ ] **릴리즈 판단 기준 결정**
 - [ ] **유진님 ABT Design 위키 검토 + PM 의견 전달**
-- [ ] **EPC ABT 신청** (Baseline 수신 후) — `#help_experimentcenter` > Request AB test 워크플로우 제출
+- [ ] **EPC ABT Setting** — `#help_experimentcenter` > Request AB test 워크플로우 제출. **이번 주(7/20~) 내 완료 목표**
+- [ ] **[QA] Beta/RC/Real QA 일정 확정** — QA 담당자와 협의. **이번 주(7/20~) 내 완료 목표**
 - [ ] **ESC BETA 생성 + ON 활성화** — Dev 착수 전 (~7/24)
 - [ ] **ESC RC 생성 + ON 활성화** — Dev 착수 전 (~7/24)
 - [ ] **개발 킥오프 스펙 최종 확정 + 공유** — 에러 케이스 전체 리스트업 포함
@@ -404,8 +422,9 @@ Favorite Nudge 조건 동시 해당 시 **Favorite Nudge 우선** (확정, 경�
 
 ## 진행 로그
 
-_마지막 확인: 2026-07-15_
+_마지막 확인: 2026-07-20_
 
+- **2026-07-20**: Dark mode 가이드 완료 — 주윤정님이 케이스+시멘틱 컬러 Figma 추가 완료 (검수 불필요). [iOS Figma](https://www.figma.com/design/AlLMcRJA9yqCgzKEOqaUTH/-MUX-1546--LINE-MINI-App--Favorite-Nudge) / [Android Figma](https://www.figma.com/design/bmeWSSIOpLZXvCswMqbOhg/-MUX-1547--LINE-MINI-App--Favorite-Nudge). Dark mode scope ✗ → ✓ 변경. 스펙 위키 반영 필요. [Slack 스레드](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1784511958137209?thread_ts=1784184477.621339)
 - **2026-07-15**: XLT 번역 요청 완료 — UXWL-2689 생성, XLT Request Wiki(4453735982, [LINE MINI app] 하위) 작성 (6개 키: 팝업 메인/서브/CTA Add/CTA Dismiss + 에러 메시지/확인 버튼), 스펙 위키 UXLT 행 업데이트(v198), pj-mini-localization 채널 발송 완료. 데드라인: Key 7/24 / All 7/31
 - **2026-07-03**: Decision Criteria 내부 논의 완료 (경민님 협업). co-Success로 Favorite App CTR 추가, Stage 2 Follow-up Monitoring으로 변경 (pass/fail 기준 없이 방향성 모니터링만), Scenarios 테이블 추가. 위키 v185 반영 완료. 유진님에게 변경 내용 공유 및 CTR 기준값 협의 요청 발송
 - **2026-07-01**: [오가와상] Q1 에러 케이스 — 에러 팝업 + 로딩 disabled 방식으로 스펙 확정. 위키 반영 완료, 윤정님 UI 작업 요청, 오가와상 개발 확인 요청 중
