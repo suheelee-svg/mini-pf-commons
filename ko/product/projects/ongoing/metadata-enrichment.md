@@ -1,13 +1,14 @@
 ---
 title: Metadata Enrichment
 owner: Jean.sjkim
-last_updated: 2026-07-16
+last_updated: 2026-07-20
 status: DEV REVIEW
 domain: PLATFORM
-target: 26.15.0 (TBD)
+target: 2026/08/M
 startDate: 2026-07-15
 endDate: 2026-08-26
 ---
+
 
 # Metadata Enrichment Spec & Status
 
@@ -16,14 +17,14 @@ endDate: 2026-08-26
 - PIC: `김소정`
 - Document Category: `기획 사양 / 상태 추적 / 히스토리 기준 문서`
 - Target Reader: `기획 / 개발 / QA / CBD 운영`
-- Primary Source: [LINE MINI PF - Data Platform - Metadata Enrichment](https://wiki.workers-hub.com/pages/viewpage.action?pageId=3854116559) (`pageId=3854116559`, `v41`)
-- Source Updated At: `2026-07-16 Slack 기준 개발 2026-07-15 시작, 2026-08-26 LIFF server release 목표 반영`
-- 스킬 실행 일자: `260716`
+- Primary Source: [LINE MINI PF - Data Platform - Metadata Enrichment](https://wiki.workers-hub.com/pages/viewpage.action?pageId=3854116559) (`pageId=3854116559`, `v46`)
+- Source Updated At: `2026-07-20 KST 확인 기준: primary wiki v46 / 260720 Updated 누락 사양 반영`
+- 스킬 실행 일자: `260720`
 
 ## 스킬 실행 시 업데이트 1줄 요약
 
-- 현재 상태는 `DEV REVIEW`이며 개발은 `2026-07-15` 시작, 배포는 `2026-08-26` 목표로 관리
-- 이번 업데이트는 개발 일정 Slack 근거와 기존 Metadata 생성 / 추천 로직 분리 논의를 함께 반영
+- 현재 상태는 `DEV REVIEW`이며 target은 `2026/08/M`, 릴리즈 배포는 `2026-08-26` 기준으로 관리
+- primary wiki v46 기준 7월 7일 논의 후 누락됐던 사양이 `260720 Updated`로 반영
 - 남은 판단 포인트는 단계적 rollout 기준, 실제 AI model, 신규 MINI App 정기 보완 방식, batch_id 기반 복구 기준
 
 ## 한눈에 보기
@@ -31,12 +32,17 @@ endDate: 2026-08-26
 | 항목 | 내용 |
 | --- | --- |
 | 현재 상태 | `DEV REVIEW` |
-| 타겟 | `26.15.0 (TBD)` |
-| 개발 일정 | `2026-07-15 시작`, `2026-08-26 배포 목표` |
+| 타겟 | `2026/08/M` |
+| 개발 일정 | `2026-07-15 시작`, `2026-08-13 종료` |
+| QA 일정 | `2026-08-14 시작`, `2026-08-25 종료` |
+| 릴리즈 배포일 | `2026-08-26` |
 | 이번 범위 | `Description / Category migration`, `기존 Active MINI App backfill`, `추천 pool 확대` |
 | 제외 / 분리 | `Text Badge migration 제외`, `Trending Now 추천 로직 / 자동 정렬 별도 프로젝트 분리` |
+| 프로젝트 티켓 | `LINEPLAN-82441`, `LIFF-1552` |
+| QA 담당 | `Confluence QA 담당자 지정 완료`, `userkey: 8ab27ef4963eaf21019863cac18b019a` |
 | 리뷰 상태 | `DD Closed`, `LY PIA Done`, `GenAI PoC Approved / 실서비스 후속 review 필요` |
 | 최신 결정 | `AI Category는 기존 Trending Now Category 값으로 매핑하고, 노출 방식은 LIFF Admin 수동 정렬 유지` |
+| 최신 위키 이력 | `260720 Updated`: `2026-07-07` 논의 후 누락됐던 사양 반영 |
 | 남은 확인 | `rollout 기준`, `실제 AI model`, `정기 보완 batch`, `복구/이력 관리 기준` |
 
 ## 문서 목적
@@ -60,13 +66,17 @@ endDate: 2026-08-26
 - 이번 프로젝트의 추천 관련 직접 범위는 `추천 대상 pool 확대`까지로 제한
 - Trending Now 추천 로직, 자동 정렬, 순위 결정 방식은 별도 프로젝트로 분리
 - `Phase 2` 신규 메타데이터 확장은 직접 구현 밖 후속 범위
-- `Target Version`은 `26.15.0 (TBD)`로 업데이트됐고, 단계별 반영 기준과 일부 `DEV CHECK / TBD` 값은 미확정 상태
+- `Target Version`은 primary wiki 기준 `2026/08/M`로 업데이트됐고, 단계별 반영 기준과 일부 `DEV CHECK / TBD` 값은 미확정 상태
 
 ## 상태 현황
 
 - 위키 문서 상태와 로컬 추적 상태 모두 `DEV REVIEW`
-- 최종 확인 기준은 `2026-07-15`, primary wiki는 `v41`
-- `2026-07-14` Slack 기준 개발은 `2026-07-15` 시작, `2026-08-26` LIFF server release 목표로 진행
+- 최종 확인 기준은 `2026-07-20`, primary wiki는 `v46`
+- `2026-07-16` WIKI v43 기준 Project Information의 PLAN JIRA TICKET에 `LIFF-1552` 추가 완료
+- `2026-07-16` WIKI v43 기준 PIC 표에 QA 담당자 추가 완료
+- `2026-07-20` WIKI v46 기준 History에 `260720 Updated` 추가, 7월 7일 논의 후 누락됐던 사양 반영 완료
+- 일정 관리 기준은 개발 `2026-07-15~2026-08-13`, QA `2026-08-14~2026-08-25`, 릴리즈 배포 `2026-08-26`
+- 개발 종료일은 QA 시작 전 `2026-08-13`로 두되, QA 기간 중 유지보수성 대응 가능성은 별도 follow-up으로 관리
 - `260702 Updated` 기준 신규 데이터 필드, AI/User 운영 워크플로우, 롤백 정책, Category migration verification completed 반영 완료
 - `260703 Updated` 기준 Migration Targets 명확화 반영 완료
 - Data Migration scope는 `Description / Category` 중심이며, `Text Badge`는 이번 migration scope에서 제외
@@ -97,6 +107,7 @@ endDate: 2026-08-26
 | `CONSULTINGDD-248` | DD 리뷰 | `Closed` | `Kang Hyelim` | `Migration Targets 명확화 이후 direct Jira 기준 close 확인`, `기존 Self-PIA 승인 이력 유지` | `추가 scope 변경 시 재확인` |
 | `PRIVACY-3666` | LY PIA 리뷰 | `Done` | `Seko Shuhei` | `취급 정보 변경 없음`, `LYPIA 재실행 불필요` 재확인 완료 | `Slack 내용을 티켓 히스토리로 남김` |
 | `GENAICONTACT-2306` | GenAI 활용 적정성 리뷰 | `Closed` | `Lee Addison （이정아）` | `PoC 진행 승인`, `실서비스 반영 시 sub-task 기반 신규 상담 필요`, `Gemini for Workspace와 API 기반 활용 경로 구분` 정리 완료 | `사용 AI 모델과 MINI PF 연동 방식 구체화 후 review 진행` |
+| `LIFF-1552` | LIFF Epic / Server 구현 추적 | `In Progress` | `김소정` | `WIKI v46 기준 Project Information에 추가`, `Jira summary: [LINE MINI PF] Metadata Enrichment` | `개발 / QA 협업 추적 기준으로 사용` |
 
 - `Metadata Enrichment`의 Jira 협업은 `DD + LY PIA + GenAI Contact` 모두 direct Jira 기준 종료 상태
 - Jira comment 상세 타임라인과 해석 기준은 [jira-tracking.md](/Users/user/aiwork/md/2026/Metadata%20Enrichment/jira-tracking.md) 우선 참고 원칙
@@ -305,7 +316,7 @@ endDate: 2026-08-26
 
 | 영역 | 현재 확인된 내용 | 남은 확인 / 액션 | 근거 |
 | --- | --- | --- | --- |
-| Target / 일정 | `26.15.0 (TBD)`, 개발 `2026-07-15` 시작, `2026-08-26` 배포 목표 | release checklist 작성, target version 확정 | `한눈에 보기`, `Source of Truth / Sync Basis`, `의사결정 히스토리` |
+| Target / 일정 | `2026/08/M`, 개발 `2026-07-15~2026-08-13`, QA `2026-08-14~2026-08-25`, 릴리즈 배포 `2026-08-26` | release checklist 작성, release checklist 확정 | `한눈에 보기`, `Source of Truth / Sync Basis`, `의사결정 히스토리` |
 | Review gate | `DD / LY PIA / GenAI Contact` direct Jira 기준 종료 | scope 변경 시 DD / PIA / GenAI 재확인 | `Jira 협업 현황 요약` |
 | GenAI 후속 | 내부 PoC 진행 가능, 실서비스 반영 시 `GENAICONTACT-2306` sub-task 기반 후속 상담 필요 | 실제 AI model, MINI PF 연동 방식, 데이터 전송 범위 정리 | `Jira 협업 현황 요약`, [플랫폼 실행 방식 thread](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1782279692279919?thread_ts=1775721596.760729&cid=C08G6L1FFUJ) |
 | Description | [Channel Description Methodology](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4134140714) `v13` 기준 21자 이내 `description2` 생성 방식 확정 | 실제 운영 적용 범위, 생성 결과 검수 주체, 검수 큐 연결 방식 확인 | `사양 > Channel Description 생성 방법론 확정 기준` |
@@ -328,7 +339,7 @@ endDate: 2026-08-26
 
 | 우선순위 | 미확정 항목 | 왜 중요한지 | 필요한 결정 / 확인 |
 | --- | --- | --- | --- |
-| P0 | Target version / release checklist | release 판단 기준 | `2026-08-26` 배포 목표 기준 checklist 작성, `26.15.0 (TBD)` 확정 |
+| P0 | Release checklist | release 판단 기준 | `2026-08-26` 릴리즈 배포 기준 checklist 작성, `2026/08/M` 기준 확정 |
 | P0 | 단계적 rollout 기준 | 대량 반영 리스크와 서버 부하 판단 | DAU, 추천 영향도, 처리량, 다음 단계 확대 조건 |
 | P0 | 실제 AI model / MINI PF 연동 방식 | GenAI 실서비스 후속 review 필요 조건 | 개발 framework 공유, GenAI sub-task 진행 여부 |
 | P0 | 추가 batch 운영 방식 | 신규 MINI App metadata 공백 방지 | 추가 batch 가능 횟수, 요청 주체, 승인 절차 |
@@ -353,6 +364,7 @@ endDate: 2026-08-26
 | `2026-07-07` | `C08G6L1FFUJ / 1783409177.664789` | `User Desc > AI Desc` 우선순위 적용, User Desc가 없고 AI Desc가 있으면 AI Desc를 Description 값으로 사용, CP가 직접 수정한 경우 User Desc로 저장 | AI/User Description 운영 워크플로우 상세화 근거 |
 | `2026-07-07` | `C08G6L1FFUJ / 1783409177.664789` | AI Category는 현재 Trending Now에서 쓰는 추천 Category 값으로 매핑하고, 기존 Category와 같은 성격의 데이터로 활용해 추천 pool을 확대 | AI Category 운영 정책과 추천 pool 확대 목적의 근거 |
 | `2026-07-07` | `C08G6L1FFUJ / 1783409177.664789` | AI Category를 별도 Category로 추가하거나 기존 Category 리스트 끝에 새 항목으로 만들 필요는 없고, 기존 Category 운영 사양을 따르는 방향 | 신규 Category 값 미생성과 기존 Category 매핑 원칙의 근거 |
+| `2026-07-20` | Primary wiki `v46 / 260720 Updated` | 7월 7일 논의 후 누락됐던 사양을 위키 본문에 추가 반영 | 누락 사양이 primary wiki에 반영된 상태이므로 이후 sync 기준은 v46 |
 
 ### 2026-07-09~2026-07-13 추천 로직 분리 결정
 
@@ -365,6 +377,7 @@ endDate: 2026-08-26
 | `2026-07-13` | `C08G6L1FFUJ / 1783915728.561359` | Category 생성은 이번 범위에서 진행하되, 노출 방식은 기존과 동일하게 LIFF Admin 수동 정렬 및 노출 방식을 유지 | Category 데이터 생성과 추천 로직 개발을 분리한 최종 사양 |
 | `2026-07-13` | `C08G6L1FFUJ / 1783915910.355989` | Onoue-san이 위 분리 방향을 확인 | 추천 로직 분리 결정의 협업 확인 근거 |
 | `2026-07-14` | `C08G6L1FFUJ / 1784019450.359519` | 개발은 `2026-07-15`부터 시작하고, `2026-08-26` LIFF server release 일정에 맞춰 배포 목표를 잡음 | 개발 기간과 배포 목표를 로컬 추적 일정에 반영한 직접 근거 |
+| `2026-07-16` | `사용자 직접 업데이트` | 개발 종료일은 `2026-08-13`, QA 기간은 `2026-08-14~2026-08-25`, 릴리즈 배포일은 `2026-08-26`로 관리 | QA 시작 전 개발 종료 기준과 릴리즈 배포일을 로컬 추적 일정에 반영 |
 
 - 이번 프로젝트의 추천 관련 목적은 `메타데이터 확보 → 기존 Trending Now Category에 매핑 가능한 MINI App 수 증가 → 추천 pool 확대`까지로 정리
 - `어떤 앱을 어떤 순서로 자동 추천/정렬할지`는 본 프로젝트의 직접 범위가 아니라 별도 추천 로직 프로젝트의 검토 범위
@@ -385,10 +398,12 @@ endDate: 2026-08-26
 | `2026-06-24` | `Update the data migration approach and platform outcomes based on the data consistency validation results`, `Draft the release rollout strategy`, `Exclude the Text Badge item from the scope` | `260624 Updated` |
 | `2026-07-02` | `Update the specifications based on the outcomes of the June 30 meeting`, `Add new data fields and define the operational workflow (AI/User) and rollback policy`, `Category migration verification completed` | `260702 Updated` |
 | `2026-07-03` | `Clearly Define Migration Targets` | `260703 Updated` |
+| `2026-07-20` | `Updated the WIKI to include the specifications discussed on July 7 that were accidentally omitted` | `260720 Updated` |
 
 ### 보조 추적 기준
 
-- 현재 확인 페이지 버전은 `v41`, latest marked history는 `2026-07-03 / 260703 Updated` 기준
+- 현재 확인 페이지 버전은 `v46`, latest marked history는 `2026-07-20 / 260720 Updated` 기준
+- `2026-07-16` WIKI v43 이후 `LIFF-1552`와 QA 담당자 추가 상태 유지
 - 리뷰 gate는 `2026-07-15` direct Jira 기준 `CONSULTINGDD-248 Closed`, `PRIVACY-3666 Done`, `GENAICONTACT-2306 Closed` 상태
 - Slack 기반 결정 근거는 `Communication Channels`와 `의사결정 히스토리` 우선 확인
 - 링크 기준 문서는 `Related Documents`, Slack 기준 thread는 `Communication Channels` 우선 확인
@@ -409,10 +424,10 @@ endDate: 2026-08-26
 
 | Source | Current Basis | When It Wins | Last Checked |
 | --- | --- | --- | --- |
-| Primary Wiki | [pageId=3854116559 / v41](https://wiki.workers-hub.com/pages/viewpage.action?pageId=3854116559) | `최신 사양 본문, History Marked, scope 기준` | `2026-07-15` |
-| Direct Jira | [LINEPLAN-82441](https://jira.workers-hub.com/browse/LINEPLAN-82441), [CONSULTINGDD-248](https://jira.workers-hub.com/browse/CONSULTINGDD-248), [PRIVACY-3666](https://jira.workers-hub.com/browse/PRIVACY-3666), [GENAICONTACT-2306](https://jira.workers-hub.com/browse/GENAICONTACT-2306) | `리뷰 상태, 담당, 티켓 종료 여부 기준` | `2026-07-15` |
+| Primary Wiki | [pageId=3854116559 / v46](https://wiki.workers-hub.com/pages/viewpage.action?pageId=3854116559) | `최신 사양 본문, History Marked, scope 기준` | `2026-07-20` |
+| Direct Jira | [LINEPLAN-82441](https://jira.workers-hub.com/browse/LINEPLAN-82441), [LIFF-1552](https://jira.workers-hub.com/browse/LIFF-1552), [CONSULTINGDD-248](https://jira.workers-hub.com/browse/CONSULTINGDD-248), [PRIVACY-3666](https://jira.workers-hub.com/browse/PRIVACY-3666), [GENAICONTACT-2306](https://jira.workers-hub.com/browse/GENAICONTACT-2306) | `리뷰 상태, 담당, 티켓 종료 여부 기준` | `2026-07-16` |
 | Slack / Meeting | `Communication Channels`에 정리된 주요 thread | `위키에 아직 반영되지 않은 최신 결정과 협업 맥락 기준` | `2026-07-15` |
-| Roadmap / Scrum | [Roadmap](https://wiki.workers-hub.com/pages/viewpage.action?pageId=3699295481), `pageId=3929819931`, [ongoing.md](/Users/user/aiwork/md/me/ongoing.md) | `active project 상태와 주간 진행 상황 보조 기준` | `2026-07-15` |
+| Roadmap / Scrum | [Roadmap](https://wiki.workers-hub.com/pages/viewpage.action?pageId=3699295481), `pageId=3929819931`, [ongoing.md](/Users/user/aiwork/md/me/ongoing.md) | `active project 상태와 주간 진행 상황 보조 기준` | `2026-07-20` |
 | Figma / Design | `확인 필요` | `화면 UI 기준이 별도 확정된 경우 화면 상세 기준` | `확인 필요` |
 | Local Notes | `jira-tracking.md`, `pia-legal-slack.md`, `recommendation-logic-concept.md` | `Jira / Slack 상세 히스토리와 해석 보조 기준` | `2026-07-15` |
 
@@ -420,10 +435,11 @@ endDate: 2026-08-26
 
 | Type | Document | Role | Latest Basis |
 | --- | --- | --- | --- |
-| Project Wiki | [Metadata Enrichment Wiki](https://wiki.workers-hub.com/pages/viewpage.action?pageId=3854116559) | `기획/사양 기준` | `v41 / 260702, 260703 Marked 반영` |
+| Project Wiki | [Metadata Enrichment Wiki](https://wiki.workers-hub.com/pages/viewpage.action?pageId=3854116559) | `기획/사양 기준` | `v46 / 260720 Updated 누락 사양 반영` |
 | Roadmap | [1. On-going Projects & Roadmap](https://wiki.workers-hub.com/pages/viewpage.action?pageId=3699295481) | `PIC active project 상태 보조 기준` | `v152 / Metadata DEV REVIEW, target TBD` |
 | Figma / Design | `확인 필요` | `디자인/화면 기준 존재 여부 확인` | `확인 필요` |
 | Jira | [LINEPLAN-82441](https://jira.workers-hub.com/browse/LINEPLAN-82441) | `Plan ticket / 프로젝트 추적` | `In Progress / 2026-04-13 updated` |
+| Jira | [LIFF-1552](https://jira.workers-hub.com/browse/LIFF-1552) | `LIFF Epic / Server 구현 추적` | `In Progress / 2026-07-16 created` |
 | Jira | [CONSULTINGDD-248](https://jira.workers-hub.com/browse/CONSULTINGDD-248) | `DD 리뷰` | `Closed / 2026-07-07 updated` |
 | Jira | [PRIVACY-3666](https://jira.workers-hub.com/browse/PRIVACY-3666) | `LY PIA 리뷰` | `Done / 2026-06-24 updated` |
 | Jira | [GENAICONTACT-2306](https://jira.workers-hub.com/browse/GENAICONTACT-2306) | `GenAI 활용 리뷰` | `Closed / 2026-05-18 updated` |
@@ -449,6 +465,28 @@ endDate: 2026-08-26
 | [C08G6L1FFUJ / 1783904939](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1783904938775139) | `Trending Now 추천 앱 운영 방식` | `LIFF Admin 추천 MINI App 표시 순서와 자동화 가능성 확인` | `현재는 수동 선정, 자동화는 별도 정렬 로직 필요 / 추천 로직 분리 결정 반영` |
 | [C060CRYGM0V / 1782279510](https://group-workers-hub.slack.com/archives/C060CRYGM0V/p1782279510111309?thread_ts=1775543476.397369&cid=C060CRYGM0V) | `LY PIA 재실행 필요 여부` | `변경된 데이터 활용 위치가 기존 취급 정보 범위 안인지 재확인` | `취급 정보 변경이 없어 LYPIA 재실행 불필요 / Jira 요약과 히스토리 반영` |
 | [C08G6L1FFUJ / 1782279692](https://group-workers-hub.slack.com/archives/C08G6L1FFUJ/p1782279692279919?thread_ts=1775721596.760729&cid=C08G6L1FFUJ) | `플랫폼 실행 방식 / AI 모델` | `AI 연동을 프로덕션 환경에서 실행 가능한지와 동일 AI 모델 사용 여부 확인` | `프로덕션 실행 전제 가능, 실제 AI 모델 확인 필요 / 확인 포인트와 미확정 사항 반영` |
+
+## 지난주 수행 업무 / 이번주 해야 할 일
+
+- 기준 주간: `2026-07-13 ~ 2026-07-17`
+- 업데이트 시각: `2026-07-20 09:04 KST`
+
+### 지난주 수행 업무
+- `2026-07-13`: Trending Now category 수동 순서 구조와 추천 로직 별도 프로젝트 분리 필요성 확인
+- `2026-07-14`: Developer Console 수집 일정 한계와 단기 LY-side 관리안 검토
+- `2026-07-15`: primary wiki, direct Jira 상태, 추천 로직 분리 기준을 로컬 문서에 반영
+- `2026-07-16`: QA 담당자와 QA 기간 확인, `LIFF-1552` 공유 및 QA 담당자 follow-up 완료
+
+### 이번주 해야 할 일
+- Scout 회의 일정 arrange 및 QA 담당자에게 updated spec 공유
+- 단기 표시 정보를 LY-side 관리로 둘지, Console 수집을 계속 추진할지 답변 정리
+- 추천 로직 프로젝트 분리 범위와 DD/PIA 필요성 정리
+
+### 주간 근거 파일
+- [daily-wrap-up-2026-07-13-1800-kst_wrap_up.md](/Users/user/aiwork/md/daily/26-07-13/daily-wrap-up-2026-07-13-1800-kst_wrap_up.md)
+- [daily-wrap-up-2026-07-14-1800-kst_wrap_up.md](/Users/user/aiwork/md/daily/26-07-14/daily-wrap-up-2026-07-14-1800-kst_wrap_up.md)
+- [daily-wrap-up-2026-07-15-1006-kst_wrap_up.md](/Users/user/aiwork/md/daily/26-07-15/daily-wrap-up-2026-07-15-1006-kst_wrap_up.md)
+- [daily-wrap-up-2026-07-16-1826-kst_wrap_up.md](/Users/user/aiwork/md/daily/26-07-16/daily-wrap-up-2026-07-16-1826-kst_wrap_up.md)
 
 ## 메모
 

@@ -1,22 +1,14 @@
 ---
-name: "Liquid Glass - IAP Settings Theme Support"
-status: "DEV"
-target: "26.12.0"
-startDate: "2026-06-16"
-endDate: "2026-07-29"
-pic: 김용민
-domain: IAP
-category: "maintenance"
-expectedImpact: "Liquid Glass 환경에서 IAP Settings 2nd depth 화면 top navigation 테마 제거로 UI 깨짐 방지"
-wikiUrl: "https://jira.workers-hub.com/browse/LINEPLAN-83197"
-milestones:
-  devStart: "2026-06-16"
-  devEnd: "2026-07-13"
-  qaStart: "2026-07-14"
-  qaEnd: "2026-07-29"
+title: Liquid Glass - IAP Settings Theme Support
 owner: yongmin-kim
-last_updated: 2026-07-15
+last_updated: 2026-07-20
+status: QA
+domain: IAP
+target: 26.12.0
+startDate: 2026-06-16
+endDate: 2026-07-29
 ---
+
 
 # Liquid Glass - IAP Settings Theme Support
 

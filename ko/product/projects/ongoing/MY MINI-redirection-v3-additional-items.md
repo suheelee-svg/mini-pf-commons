@@ -1,23 +1,13 @@
 ---
-name: MY MINI Redirection Ver.3 — Additional Items
-status: IN PROGRESS
-target: "TBD"
-startDate: "2026-06-12"
-endDate: ""
-pic: 박보경
-domain: PLATFORM
-expectedImpact: ""
-wikiUrl: "https://wiki.workers-hub.com/display/CommunicationCompany/MY+MINI+Redirection+Logic_Follow-Up+Actions"
-prdUrl: ""
-jiraUrl: ""
-milestones:
-  devStart: ""
-  devEnd: ""
-  qaStart: ""
-  qaEnd: ""
+title: MY MINI Redirection Ver.3 — Additional Items
 owner: bokyung-park
-last_updated: 2026-07-15
+last_updated: 2026-07-20
+status: IN PROGRESS
+domain: PLATFORM
+target: TBD
+startDate: 2026-06-12
 ---
+
 
 ## 관련 문서
 
@@ -28,7 +18,6 @@ last_updated: 2026-07-15
 - PM 검토 Wiki (항목 2): https://wiki.workers-hub.com/pages/viewpage.action?pageId=4385343276
 - Add to Home 리서치 결과: https://wiki.workers-hub.com/display/productux/Research+Result+-+MINI+App+Browsing
 
----
 
 ## 1. 배경 및 목적
 
@@ -70,7 +59,6 @@ Maru-san 데이터 확인 결과, 현재 Verified MINI 중 `DISABLE_MULTI_TAB=tr
 - Android: https://jira.workers-hub.com/browse/LINEAND-224380
 - **→ 26.11.0 대응 제외 (정책 변경 시 재검토)**
 
----
 
 ### 2.2 Top으로 돌아갈 수 있는 UI/UX 추가 검토
 
@@ -243,7 +231,6 @@ takuya.ogawa san 질문 2건:
 - ① 동작: back navigate(Top Page로 돌아가는 것). 표시/비표시 조건 없음 — Action Button 메뉴에 상시 노출
 - ② Overlay: Action Menu popup 내 "Return to Top Page" 버튼을 Spotlight로 직접 highlight하는 UI. `RE-ENTER THE SESSION`과 무관.
 
----
 
 ### 2.3 제외 서비스 대상 Logic 추가
 
@@ -265,7 +252,6 @@ takuya.ogawa san 질문 2건:
 - **결론: 본 현상은 스타벅스 앱 측 콘텐츠 구조 문제. Feature Flag ON / 서버 일괄 비활성화 대응 불필요.**
 - 관련 Slack: https://group-workers-hub.slack.com/archives/C061QV3ERFF/p1781679501.453729
 
----
 
 ## 체크리스트
 
@@ -282,7 +268,6 @@ takuya.ogawa san 질문 2건:
 - [ ] 항목 3 전용 LIFF feature 신설 방향 확정
 - [ ] 타겟 버전 확정
 
----
 
 ## 진행 로그
 
@@ -297,7 +282,6 @@ takuya.ogawa san 질문 2건:
   - UX팀(슬아님) 공유 예정. CBD팀 Tooltip 우선순위 협의 예정.
 - **7/3** Dev. Feasibility 요청 발송 (naoki.morikubo san, takuya.ogawa san). takuya.ogawa san 버튼 동작 + Overlay UI 질문 2건 수신 → 답변 방향 확정 (back navigate, 상시 노출, Spotlight highlight)
 
----
 
 ## 효과 분석 데이터 참고사항 (2026-07-02)
 
@@ -362,7 +346,30 @@ OASIS 분석이 click 수 기준으로 계산하고 있으나, 이 값이 세션
 
 _마지막 확인: 2026-07-10_
 
----
+### Dev. 논의 결과 (2026-07-15)
+
+관련 Slack: https://group-workers-hub.slack.com/archives/C08EQC9QZRD/p1782880054896589
+
+**단기 대응: `liff_web_log` 활용 → 26.11.0 롤아웃으로 우회 확인 가능**
+
+현재 client 로직 전체를 변경하는 것은 어렵기 때문에, 우회 방법으로 확인하는 방향을 취함.
+
+26.11.0부터 client 측에서 `recordHistory` API 호출 시 `liff.liff_web_log`에 로그가 출력되도록 구현되어 있으며, 2026-07-15 롤아웃 시작으로 **당일부터 MY MINI History 경유 캐시 복원 발생 건수 확인 가능**.
+
+이 수치를 기반으로 데이터팀(유진님)이 session 수로 카운팅할 수 있는 형태로 분석할 예정.
+
+- 확인 쿼리 예시: `select * from liff.liff_web_log where dt = '2026-07-15' and api_name = 'LiffServiceHandler.recordHistory' limit 100`
+
+**장기 대응: 로그 구조 근본 개선 → 별도 검토 필요**
+
+단기 대응은 어디까지나 우회책이며, 장기적으로는 근본적인 수정이 필요하다는 논의가 나옴.
+
+- onoue-san 제안: MINI 전체 분석 로그를 **UTS 기반으로 집약**하고, UTS로 대응 불가한 것만 서버 로그로 보완하는 방침 수립
+- `liff_event_log`에 `recordHistory` 로그 추가 구현 (`page='LiffView'`, `request.utm.term='redirect'` 포함) 시, CBD KPI 집계 로직 변경 없이 Redirection session도 포함 가능 (공수: 1 사이클, 확장성 있음)
+- 단, event_log와 UTS 간 session 수 차이, UTS의 UTM 로그 미보유 등 해결 과제가 남아 **추가 논의 예정**
+
+_마지막 확인: 2026-07-15_
+
 
 ## 관련 Slack 논의
 

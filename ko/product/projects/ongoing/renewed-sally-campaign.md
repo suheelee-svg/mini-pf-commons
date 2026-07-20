@@ -1,27 +1,19 @@
 ---
-name: Renewed Sally Campaign
-status: QA
-target: "26.13.0"
-startDate: "2026-05-12"
-endDate: "2026-08-01"
-pic: 박보경
-domain: PLATFORM
-expectedImpact: "Daily MINI Mission 연동으로 MINI Tab → MINI App 유입 증가"
-wikiUrl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=3633675032"
-milestones:
-  devStart: "2026-07-13"
-  devEnd: "2026-07-27"
-  qaStart: "2026-07-28"
-  qaEnd: "2026-08-24"
+title: Renewed Sally Campaign
 owner: bokyung-park
-last_updated: 2026-07-15
+last_updated: 2026-07-20
+status: QA
+domain: PLATFORM
+target: 26.13.0
+startDate: 2026-05-12
+endDate: 2026-08-01
 ---
+
 
 ## 목적
 
 MINI Tab Sally Campaign 리뉴얼에 맞춰, 신규 Daily Mission(MINI Tab 통한 MINI App 방문) 연동을 위한 MINI PF BE Spec 재검토 및 구현.
 
----
 
 ## 배경
 
@@ -31,7 +23,6 @@ Sally Campaign은 MINI Tab에서 정기적으로 운영하는 스탬프형 캠�
 이후 Wallet Planning(장소라, JP)에서 캠페인 구조 리뉴얼을 추진하면서, 신규 MINI App 미션 방식에 대한 MINI PF 측 연동 검토 요청.
 > Slack 논의 스레드: https://group-workers-hub.slack.com/archives/C08P8RNNJLE/p1778560009904859?thread_ts=1777273307.507299
 
----
 
 ## 리뉴얼 캠페인 변경 사항
 
@@ -42,7 +33,6 @@ Sally Campaign은 MINI Tab에서 정기적으로 운영하는 스탬프형 캠�
 | 미션 트리거 | 스탬프 N번째에 특정 앱 방문 | 당일 MINI Tab을 통해 최초 방문한 MINI App에서 체크 |
 | 기존 MINI 미션 | — | Weekly Mission 중 하나로 유지 |
 
----
 
 ## 신규 MINI 미션 스펙 (Daily Mission)
 
@@ -67,7 +57,6 @@ MINI PF에서 "MINI Tab을 통한 MINI App 방문 이력"을 Wallet Campaign BE�
 | Weekly Mission | 기존 Spec 그대로 사용 가능 |
 | 추가 검토 필요 | MINI App Home (2nd depth), Editors Pick 등 진입 경로 구분 필요 → utm_medium으로 대응 가능 |
 
----
 
 ## 진행 계획
 
@@ -137,7 +126,6 @@ MINI PF에서 "MINI Tab을 통한 MINI App 방문 이력"을 Wallet Campaign BE�
 
 _마지막 확인: 2026-07-10_
 
----
 
 ## 2026-06-12 현황
 
@@ -193,7 +181,21 @@ Wallet Planning(소라님 팀)에서 아래 2건 문의 → 개발자 확인 필
 - **MINI PF / LIFF Server REAL 배포: 8/26으로 변경** (MINI Tab 일정 지연으로 Wallet 릴리즈 8/27로 변경됨에 따라)
 - Slack: https://group-workers-hub.slack.com/archives/C08P8RNNJLE/p1783659033252529?thread_ts=1778657964.009709&cid=C08P8RNNJLE
 
----
+
+## 2026-07-15 현황
+
+### Universal Search 경유 유저 캠페인 참여 범위 검토 → **Scope 제외 확정**
+
+- MINI Tab 개발자(suchino san)가 Universal Search 팀에 UTM parameter 추가 구현 검토 요청
+  - 현재 Universal Search 경유 접근에는 UTM parameter가 없어 캠페인 참여 처리 불가 상태
+- Universal Search 개발자로부터 "SLM에서 LIFF URL에 UTM 붙이면 대응 가능"이라는 의견이 먼저 나왔으나, suchino san이 아래 이유로 불가함을 확인:
+  1. Universal Search는 MINI Tab 외 Talk Tab 등에서도 동작 → SLM에서 UTM을 일괄 붙이면 MINI Tab 이외 경로 유저도 캠페인 대상이 돼버림 (MINI Tab에서만 붙이는 로직을 SLM이 구현 불가)
+  2. SLM은 Abyss 검색엔진을 Universal Search Server가 직접 호출하는 구조 → SLM 측에서 query parameter 추가 자체가 구조적으로 어려움
+- **결론: Universal Search 경유 유저는 Sally Campaign Scope 제외**
+  - 대응하려면 Universal Search 서버/클라이언트 측에서 "MINI Tab에서의 검색 요청"임을 감지해 UTM을 붙이는 별도 작업이 필요하나, 이번 캠페인 일정 내 대응 범위 외로 판단
+- 보경님이 Search PM에게 배경 공유 완료 (cc. 소정님)
+- Slack: https://group-workers-hub.slack.com/archives/C08P98ADE8Y/p1784104395929499?thread_ts=1784102733.538979&cid=C08P98ADE8Y
+
 
 ## 참고 링크
 

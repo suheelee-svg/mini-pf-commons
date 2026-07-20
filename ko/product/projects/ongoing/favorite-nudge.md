@@ -1,29 +1,14 @@
 ---
-last_updated: 2026-07-15
-title: "Favorite Nudge PRD"
+title: Favorite Nudge
 owner: yongmin-kim
-commons_last_updated: 2026-07-03
-name: Favorite Nudge
+last_updated: 2026-07-20
 status: IN PROGRESS
-target: "26.14.0"
-startDate: "2026-06-12"
-endDate: "2026-10-20"
-pic: 김용민
 domain: UX
-expectedImpact: "일간 Favorite 순증 ~10만 건 (잠정)"
-wikiUrl: "https://wiki.workers-hub.com/display/CommunicationCompany/LINE+MINI+PF+-+Favorite+Nudge"
-milestones:
-  kickoff: "2026-06-19"
-  designStart: "2026-06-16"
-  designEnd: "2026-06-30"
-  devStart: "2026-07-27"
-  devEnd: "2026-08-07"
-  qaStart: "2026-08-14"
-  qaEnd: "2026-08-28"
-  release: "2026-08-31"
-  abtStart: "2026-09-28"
-  # 위키 Schedule 기준으로 동기화 (2026-07-02). 이전값: devStart=7/14, devEnd=8/11, qaStart=8/13, qaEnd=8/27
+target: 26.14.0
+startDate: 2026-06-12
+endDate: 2026-10-20
 ---
+
 
 ## 관련 문서
 
@@ -38,7 +23,6 @@ milestones:
 - 📄 [Non-triggering cases (Open Questions)](https://wiki.workers-hub.com/display/frontier/%28Open+Questions%29+Non-triggering+cases)
 - 📄 [LINE Touch Motion 스펙](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4156460554)
 
----
 
 ## 1. 배경 및 목적
 
@@ -233,9 +217,9 @@ Favorite Nudge 조건 동시 해당 시 **Favorite Nudge 우선** (확정, 경�
 |-------|----------|---------------|---------|-----------------|--------------|
 | Nudge impression | `favorite_nudge_impression` | Nudge 팝업 표시 시 | impression 수 및 트리거 유형 분포 측정 | mini_app_id | T group only |
 | "Add to Favorites" 탭 | `favorite_nudge_add` | Add 버튼 탭 시 | nudge → add 전환율 (Primary metric) | mini_app_id | T group only |
-| "Not Now" 탭 | `favorite_nudge_dismiss` | Dismiss 버튼 탭 시 | nudge 이탈률 측정 | mini_app_id | T group only |
+| "Not Now" 탭 / Android back button | `favorite_nudge_dismiss` | Dismiss 버튼 탭 또는 Android 뒤로가기 시 | nudge 이탈률 측정 | mini_app_id | T group only |
 
-> **Android back button UTS cancel 처리 방향**: PM 판단 후 개발팀 답변 필요 (오가와상 Q2, 미결)
+> **Android back button UTS cancel 처리 방향**: dismiss 이벤트 수집 확정 (오가와상 Q2 해결)
 
 ## 6. KPI / 성과 측정
 
@@ -260,11 +244,11 @@ Favorite Nudge 조건 동시 해당 시 **Favorite Nudge 우선** (확정, 경�
 |------|--------|--------------|
 | Success | Favorite add rate (UU) | Nudge를 통해 Favorite add 유저 비율 상승 확인 |
 | Sub | Favorite 영역 진입 DAU | Favorite 추가 후 실제 활용 유저 증가 확인 |
-| Sub | Favorite 경로 App CTR | Favorite shortcut을 통한 App 재실행 증가 확인 |
+| co-Success | Favorite 경로 App CTR | Favorite shortcut을 통한 App 재실행 증가 확인 |
 | Sub | 유저당 평균 Favorite add 수 | Nudge 노출이 개수 증가로 이어지는지 확인 |
 | Sub | 유저당 평균 Favorite remove 수 | 저품질 add로 인한 remove 증가 여부 확인 |
 | Guardrail | MINI 전체 DAU / Session | Nudge 도입으로 전체 사용량 감소 없는지 확인 |
-| Follow-up (P0) | MINI Tab 재방문율, Favorite 영역 재방문율 | 실제 재방문으로 이어지는지 확인 (Decision Criteria 직결) |
+| Follow-up (P0) | MINI Tab 재방문율, Favorite 영역 재방문율 | Rollout 결정은 Stage 1에서 완결. Stage 2는 방향성 확인 목적으로만 모니터링 |
 
 **Libra Setting**
 
@@ -280,23 +264,12 @@ Favorite Nudge 조건 동시 해당 시 **Favorite Nudge 우선** (확정, 경�
 
 | Stage | Category | Metric | Criteria | Outcome |
 |---|---|---|---|---|
-| Stage 1 / AB Test → 100% Rollout | Success | Favorite add rate | p < 0.05, uplift AA 후 확정 (TBD) | 아래 Scenarios 참고 |
-| | co-Success | Favorite App CTR | 방향성 상승 (기준 유진님 협의) | 아래 Scenarios 참고 |
+| Stage 1 / AB Test → 100% Rollout | Success | Favorite add rate | p < 0.05, uplift +10% 이상 (AA 후 확정) | 두 지표 모두 Up → 100% Rollout. 상세 Scenarios: [유진님 위키](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4182639256) |
+| | co-Success | Favorite App CTR | 방향성 상승 (기준 유진님 협의) | ↑ |
 | | Guardrail | per-user session | C 대비 유의미한 악화 없음 | 악화 시 → 릴리즈 보류 |
-| Stage 2 / Follow-up Monitoring | P0 | 14일 간의 MINI 전체 Session 수 | 방향성 확인 | - |
+| Stage 2 / Follow-up Monitoring *(Rollout 결정은 Stage 1에서 완결. Stage 2 결과는 방향성 확인 목적으로만 모니터링)* | P0 | 14일 간의 MINI 전체 Session 수 | 방향성 확인 | - |
 | | P0 | MINI Tab 1일/7일 이내 재방문율 | 방향성 확인 | - |
 | | P1 | Favorite 영역 App Click rate (1일/7일) | 방향성 확인 | - |
-
-**Scenarios**
-
-| Scenario | Decision |
-|---|---|
-| add rate ↑ + CTR ↑ | 100% Rollout 진행 |
-| add rate ↑ + CTR flat | 원인 분석 후 iteration 검토 |
-| add rate ↑ + CTR ↓ | Rollout 보류, 원인 분석 후 iteration |
-| add rate ↓ | 승자 없음 |
-
-- CTR 기준값 미정 (유진님 협의 중)
 
 ## 7. 일정
 
@@ -326,11 +299,12 @@ Favorite Nudge 조건 동시 해당 시 **Favorite Nudge 우선** (확정, 경�
 | Phase | 날짜 | 기간 |
 |-------|------|------|
 | Release | ~2026-08-31 | — |
-| AA Test | 2026-09-14 ~ 09-16 | 3일 |
-| AA Analysis | 2026-09-17 ~ 09-18 | 2일 |
-| AB Test | 2026-09-28 ~ 10-16 | 3주 |
+| AA Test | 2026-09-14 ~ 09-23 | 10일 |
+| AA Analysis | 2026-09-24 ~ 09-25 | 2일 |
+| AB Test | 2026-09-28 ~ 10-19 | 3주 |
 | AB Analysis | 2026-10-19 ~ 10-23 | 1주 |
-| Post-Analysis | 2026-10-26 ~ 11-06 | 2주 |
+| Rollout (100%) | 2026-10-26 ~ 11-06 | 2주 |
+| Stage 2 Follow-up Monitoring | 2026-10-26 ~ 11-06 | 2주 |
 
 ## 8. 엣지케이스
 
@@ -347,7 +321,6 @@ Favorite Nudge 조건 동시 해당 시 **Favorite Nudge 우선** (확정, 경�
 - Button: "Go to Apps" → MINI Tab 이동 (Unique ID 취득 시 앱 강조 모션 연출)
 - ABT 범위 외. 향후 별도 릴리즈 검토.
 
----
 
 ## 체크리스트
 
@@ -357,17 +330,17 @@ Favorite Nudge 조건 동시 해당 시 **Favorite Nudge 우선** (확정, 경�
 
 - [x] **[유진님] Non-triggering cases 합의 확인** — Android swipe dismiss 포함 트리거 O로 합의 완료 (2026-06-30). 스펙 반영 필요 (Reach 재산정 포함)
 - [x] **[오가와상] Q1 에러 케이스 PM 결정 후 답변** — 에러 팝업 + 로딩 disabled 방식으로 스펙 확정 (2026-07-01). 위키 반영 완료, 윤정님 UI 작업 요청, 오가와상 개발 확인 요청 중
-- [ ] **[오가와상] Q2 Android back button UTS cancel 처리 방향** — Dismiss 처리 여부 PM 판단 후 답변
+- [x] **[오가와상] Q2 Android back button UTS cancel 처리 방향** — dismiss 이벤트 수집 확정
 - [ ] **[유진님] UTS liff_id 결과 회신** — 구현 가능 확인 완료, PIA 검토 필요 여부 안내
 - [x] **[shuhei.nakano] OA Liff 외 unique ID 취득 불가 케이스 범위 확인** — OA Liff는 즐겨찾기 지원 불가로 Fav Nudge 대상 외. 이슈 범위 외 확정 (2026-06-30)
 
 ### 🟡 Phase 1: Design 완료 (~ 6/30)
 
-- [ ] **디자인 가이드 완료 확인** (윤정님, 6/30 마감) — Accessibility 검수 포함
+- [ ] **디자인 가이드 완료 확인** (윤정님) — Accessibility 검수 포함. **Darkmode 가이드 별도 추가 중 — 7/22 완료 예정** (주윤정님 2026-07-16 답변)
 - [x] **Android 뒤로가기 버튼 동작** — Dismiss 처리 확정. 스펙 위키 반영 완료 (2026-06-30)
 - [ ] **스펙 위키 업데이트** — Post-add 모션 URL scheme, unique ID 방식(`v1_<liffId>_<basicSearchId>`) 반영. Reach 재산정(swipe dismiss 포함) 반영
-- [ ] **[PIA] 사전 검토 요청** — UTS 로그(트리거 조건·클릭 행동) 신규 수집 해당. `#pia-pm` 채널 Slack 문의
-- [ ] **[XLT] 팝업 문구 다국어 번역 요청** — 최대 글자 수 확인 포함. 번역 완료 전 QA 일정 고정 금지
+- [ ] **[PIA] 사전 검토 요청** — UTS 로그(트리거 조건·클릭 행동) 신규 수집 해당. `#pia-pm` 채널 Slack 문의. **PIA 검토 포인트 개발팀(Ogawa/Morikubo/Onoue) 공유 완료 (2026-07-16) — 답변 대기 후 PIA 신청 여부 판단**
+- [x] **[XLT] 팝업 문구 다국어 번역 요청** — UXWL-2689 생성, XLT Request Wiki(4453735982) 작성, pj-mini-localization 발송 완료 (2026-07-15). Key 7/24 / All 7/31. **언어 범위: 19개 언어 전체 확정** (2026-07-16, Ted님 MINI PF 정책 기준)
 - [ ] **[디바이스 대응] Dark mode 미지원 확정** — Full Screen 팝업 기준, 스펙 반영 완료
 - [ ] **[특허/상표권] 검토 요청** — Nudge UI 패턴 대상, 지적재산부 의뢰
 
@@ -422,7 +395,7 @@ Favorite Nudge 조건 동시 해당 시 **Favorite Nudge 우선** (확정, 경�
 - [ ] **AB Test 개시** — ESC repeat_use / history_reentry T 그룹 = true로 변경 (9/28)
 - [ ] **AB Test 운영** — 3주 (9/28~10/16), 중간 결과 모니터링
 - [ ] **Final Approver 승인 취득 후 릴리즈 결정**
-- [ ] **릴리즈 후 후속 분석** — MINI Tab 재방문율, Favorite 영역 재방문율 (P0 Blocking)
+- [ ] **릴리즈 후 후속 분석** — MINI Tab 재방문율, Favorite 영역 재방문율 (방향성 확인)
 - [ ] **CS/운영/PR 사전 공유**
 - [ ] **SRM 확인**
 - [ ] **Test break 모니터링**
@@ -431,8 +404,9 @@ Favorite Nudge 조건 동시 해당 시 **Favorite Nudge 우선** (확정, 경�
 
 ## 진행 로그
 
-_마지막 확인: 2026-07-03_
+_마지막 확인: 2026-07-15_
 
+- **2026-07-15**: XLT 번역 요청 완료 — UXWL-2689 생성, XLT Request Wiki(4453735982, [LINE MINI app] 하위) 작성 (6개 키: 팝업 메인/서브/CTA Add/CTA Dismiss + 에러 메시지/확인 버튼), 스펙 위키 UXLT 행 업데이트(v198), pj-mini-localization 채널 발송 완료. 데드라인: Key 7/24 / All 7/31
 - **2026-07-03**: Decision Criteria 내부 논의 완료 (경민님 협업). co-Success로 Favorite App CTR 추가, Stage 2 Follow-up Monitoring으로 변경 (pass/fail 기준 없이 방향성 모니터링만), Scenarios 테이블 추가. 위키 v185 반영 완료. 유진님에게 변경 내용 공유 및 CTR 기준값 협의 요청 발송
 - **2026-07-01**: [오가와상] Q1 에러 케이스 — 에러 팝업 + 로딩 disabled 방식으로 스펙 확정. 위키 반영 완료, 윤정님 UI 작업 요청, 오가와상 개발 확인 요청 중
 - **2026-06-30**: Non-triggering cases 합의 완료 (유진님) — Android swipe dismiss 포함 트리거 O. Reach 재산정 및 스펙 위키 반영 필요

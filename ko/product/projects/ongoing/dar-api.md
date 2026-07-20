@@ -1,21 +1,14 @@
 ---
-name: DAR API (Declared Age Rating)
-status: DESIGN
-target: "26.14.0"
-startDate: "2026-05-19"
-endDate: "2026-09-04"
-pic: 김용민
-domain: IAP
-expectedImpact: "Apple MAPP 수수료 할인(15%) 실질 적용 조건 충족"
-wikiUrl: "https://wiki.workers-hub.com/display/CommunicationCompany/LINE+MINI+PF+-+Declared+Age+Rating+API"
-milestones:
-  devStart: "2026-07-27"
-  devEnd: "2026-08-07"
-  qaStart: "2026-08-14"
-  qaEnd: "2026-08-28"
+title: DAR API (Declared Age Rating)
 owner: yongmin-kim
-last_updated: 2026-07-15
+last_updated: 2026-07-20
+status: DESIGN
+domain: IAP
+target: 26.14.0
+startDate: 2026-05-19
+endDate: 2026-09-04
 ---
+
 
 ## 관련 문서
 
@@ -28,7 +21,6 @@ last_updated: 2026-07-15
 - 💬 [pj-line-dar-api](https://group-all-workers-hub.slack.com/archives/C0B05A5PE7N)
 - 🔗 관련 프로젝트: [iap-apple-mini-partner.md](./iap-apple-mini-partner.md) — ACA 출시 후에도 DAR 없으면 MAPP 15% 할인 미적용
 
----
 
 ## 1. 배경 및 목적
 
@@ -257,7 +249,6 @@ Apple MAPP(Mini App Partner Program) 요건 대응 — 사용자 연령대 확�
 - [ ] TestFlight 제출 계획 수립 (ACA 타이밍 고려)
 - [ ] 스펙 위키 Members 테이블 + Release Target(26.14.0) 업데이트
 
----
 
 ## 체크리스트
 
@@ -310,6 +301,8 @@ Apple MAPP(Mini App Partner Program) 요건 대응 — 사용자 연령대 확�
 
 - [ ] Pre-QA — Beta에서 스펙/XLT/디자인 이슈 직접 확인
 - [ ] QA 요청 (Maru)
+- [x] **LIFF PJ Epic 티켓 생성** — [LIFF-1549](https://jira.workers-hub.com/browse/LIFF-1549) 생성 완료, Toda-san 회신 완료 (2026-07-16)
+- [ ] **LIFF 수정 버전 `202608/M` 티켓에 LIFF-1549 Epic LINK 추가** → Toda-san 완료 회신 (Toda-san 2026-07-16 추가 요청)
 - [ ] Apple TestFlight 제출 / Apple QA — ERB 심사 준비
 - [ ] Gray PPT 작성 제출 — 26.14.0 Fix version 기준
 - [ ] LQA (UXLT팀)
@@ -325,7 +318,10 @@ Apple MAPP(Mini App Partner Program) 요건 대응 — 사용자 연령대 확�
 
 ## 진행 로그
 
-_마지막 확인: 2026-07-03 (스펙 위키 용어 정비, 담당자 테이블 동기화)_
+_마지막 확인: 2026-07-16 오후 (LIFF-1549 Epic 생성 완료, 202608/M LINK 추가 요청 수신)_
+
+- **2026-07-16 오후**: 용민이 LIFF PJ에 DAR Epic 티켓 **LIFF-1549** 생성 완료 → Toda-san 스레드 회신. Toda-san kamsahamnida 리액션 수신. Toda-san 추가 요청: LIFF 수정 버전 `202608/M` 티켓에도 LIFF-1549 Epic LINK 추가 요청.
+- **2026-07-16**: Toda-san(U05T9NVDMQA)이 team-mini_platform DAR QA schedule 스레드에서 v26.14.0 QA 임시 담당 확정 답변. 타 다건 QA 겹침으로 추후 조정 가능. LIFF PJ 측에 Epic 티켓 생성 + implement ticket LINK 요청 수신. Kudo-san gotit4 리액션 확인. → **096 Slack TODO**
 
 - **2026-07-03 (오후)**: [Claude Code 작업]
   - 스펙 위키(4149086259) 한국어 발음 영어 용어 → 영어 원문 일괄 치환 완료 (v123→v124). 총 44건: bottom sheet·popup·modal·trigger·flag·cache·error·parameter. XLT KO 열 user-facing 텍스트("다음 iOS 팝업에서 허용을 누르면")는 보존.

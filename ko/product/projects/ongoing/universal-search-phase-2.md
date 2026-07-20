@@ -1,20 +1,13 @@
 ---
-name: "Universal Search (Phase 2)"
-status: "DESIGN"
-target: "TBD"
-startDate: "2026-04-28"
-endDate: ""
-pic: "김소정"
-domain: "PLATFORM"
-expectedImpact: "SLM 의존 축소와 MINI API 기반 검색·추천 운영 일원화, 정렬·메타데이터 개선을 통한 MINI 탐색 효율·유입 강화"
-wikiUrl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=4062650936"
-last_updated: 2026-07-16
-milestones:
-  devStart: ""
-  devEnd: ""
-  qaStart: ""
-  qaEnd: ""
+title: Universal Search (Phase 2)
+owner: Jean.sjkim
+last_updated: 2026-07-20
+status: DESIGN
+domain: PLATFORM
+target: TBD
+startDate: 2026-04-28
 ---
+
 
 # Universal Search (Phase 2) Spec & Status
 
@@ -24,12 +17,12 @@ milestones:
 - Document Category: `기획 사양 / 상태 추적 / 히스토리 기준 문서`
 - Target Reader: `기획 / 개발 / QA / 검색 운영 / MINI PF Server / Universal Search`
 - Primary Source: [MINI PF - Universal Search (Phase2)_MINI Search Enhancement](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4062650936) (`pageId=4062650936`, `v47`)
-- Source Updated At: `2026-07-16 KST 확인 기준: primary wiki v47 / Specification 원문 번호 구조 반영`
-- 스킬 실행 일자: `260716`
+- Source Updated At: `2026-07-20 KST 확인 기준: primary wiki v47 유지 / 지난주 wrap-up 섹션 반영`
+- 스킬 실행 일자: `260720`
 
 ## 스킬 실행 시 업데이트 1줄 요약
 
-- `v47 기준 Phase 2는 MINI와 Universal Search를 분리하지 않고 공통 구조에서 진행하되, Specification의 Scope와 Detail을 Path / Spec No 기준으로 재반영`
+- `v47 기준 Phase 2는 MINI와 Universal Search를 분리하지 않고 공통 구조에서 진행하되, 이번 업데이트는 지난주 API 문서 수신 / kick-off 공유 / UTM follow-up을 주간 섹션에 반영`
 
 ## 한눈에 보기
 
@@ -559,6 +552,7 @@ Entry Page에 신규 추천 MINI UI를 추가하는 안은 제외됐지만, 기�
 | --- | --- | --- | --- |
 | P0 | MINI API schema / protocol 정리본 확보 | MINI PF Server / Universal Search Server | API 공유 Slack |
 | P0 | 2026-07-31 디자인 초안 수신 후 client 개발 검토 요청 | UI / Universal Search Client | 디자인 일정 Slack |
+| P1 | UTM Parameter 범위 정리 후 Universal Search 측 후속 필요 여부 회신 | PM / Bokyung / Universal Search | 2026-07-16 wrap-up |
 | P1 | 하위 버전 일괄 적용 가능 여부 확인 | Universal Search Client / Server | 7/14 회의록 |
 | P1 | GreenDot, 말줄임, XLT 상세 확정 | UI / Client | Primary wiki |
 | P1 | Release Checklist 작성 | PM / QA | Primary wiki |
@@ -567,11 +561,11 @@ Entry Page에 신규 추천 MINI UI를 추가하는 안은 제외됐지만, 기�
 
 | Source | Current Basis | When It Wins | Last Checked |
 | --- | --- | --- | --- |
-| Primary Wiki | [pageId=4062650936](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4062650936), `v47` | 최신 사양 본문과 History 기준 | 2026-07-16 |
+| Primary Wiki | [pageId=4062650936](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4062650936), `v47` | 최신 사양 본문과 History 기준 | 2026-07-20 |
 | Meeting Notes | 2026-06-08, 2026-06-16, 2026-07-14 회의록 | 방향 변경 배경과 회의 결정 기준 | 2026-07-16 |
 | Slack | API 공유, 디자인 일정, Search proposal thread | 위키에 아직 반영되지 않은 schedule / owner / follow-up 기준 | 2026-07-16 |
 | Jira | [LINEPLAN-82463](https://jira.workers-hub.com/browse/LINEPLAN-82463), [MINIPF-103](https://jira.workers-hub.com/browse/MINIPF-103), [CONSULTINGDD-339](https://jira.workers-hub.com/browse/CONSULTINGDD-339) | 티켓 상태, 담당, review tracking 기준 | 2026-07-16 |
-| Roadmap / ongoing | [ongoing.md](/Users/user/aiwork/md/me/ongoing.md) | active project list와 보조 상태 기준 | 2026-07-16 |
+| Roadmap / ongoing | [ongoing.md](/Users/user/aiwork/md/me/ongoing.md) | active project list와 보조 상태 기준 | 2026-07-20 |
 | 충돌 처리 원칙 | Primary wiki v47과 7/14 회의록 우선 | 과거 6/8 분리안, 기존 Entry Page 추천 MINI TBD 메모, 과거 UTS 검토 메모와 충돌할 때 | 현재 적용 중 |
 
 ## Related Documents
@@ -600,6 +594,27 @@ Entry Page에 신규 추천 MINI UI를 추가하는 안은 제외됐지만, 기�
 | [Slack: Search Phase 2 Proposal thread](https://group-workers-hub.slack.com/archives/C08P98ADE8Y/p1782107244742379?thread_ts=1782107057.023599&cid=C08P98ADE8Y) | 6/16 회의 후 방향 재공유 | 현재 MINI x Universal Search 관계를 유지하고 양쪽 검색 경험을 함께 개선하는 방향 공유 | 하이라이팅 / Category Sub-tab 제외, 메타데이터 / 추천 결과 API / 정렬 개선 유지 |
 | [Slack: API 문서 공유 thread](https://group-workers-hub.slack.com/archives/C08P98ADE8Y/p1783989741850399) | MINI API 자료 공유 | 구현 메모 위키와 SLM -> MINI API migration 위키 공유 | 최종 API schema 정리 필요, `현재 확인 포인트` |
 | [Slack: 디자인 일정 확인 thread](https://group-workers-hub.slack.com/archives/C08DKSGGEES/p1784022782970799?thread_ts=1777423744.546399&cid=C08DKSGGEES) | 디자인 guide 일정 | 2026-07-31 디자인 초안 공유, 2026년 8월 둘째 주 guide 전달 가능성 확인 | 개발 일정 협의 선행 조건, `상태 현황`, `다음 액션` |
+
+## 지난주 수행 업무 / 이번주 해야 할 일
+
+- 기준 주간: `2026-07-13 ~ 2026-07-17`
+- 업데이트 시각: `2026-07-20 09:04 KST`
+
+### 지난주 수행 업무
+- `2026-07-14`: Phase 2 참고용 `MINI API` 관련 문서 위치 확인
+- `2026-07-15`: `LIFF-890: Setup MINI search`, `SLM -> MINI API migration` 문서 수신
+- `2026-07-16`: kick-off 반영본을 Search / QA / 디자인 / 서버 담당자에게 공유
+- `2026-07-16`: 디자인 초안 7월 말, 디자인 가이드 8월 둘째 주 목표와 server sync-up 흐름 정리
+
+### 이번주 해야 할 일
+- 공유받은 MINI API 문서와 Phase 2 요구사항 연결 확인
+- UTM Parameter 범위를 Bokyung님과 정리 후 Universal Search 측 후속 필요 여부 회신
+- API spec 수신 후 server 일정과 target version 산정
+
+### 주간 근거 파일
+- [daily-wrap-up-2026-07-14-1800-kst_wrap_up.md](/Users/user/aiwork/md/daily/26-07-14/daily-wrap-up-2026-07-14-1800-kst_wrap_up.md)
+- [daily-wrap-up-2026-07-15-1006-kst_wrap_up.md](/Users/user/aiwork/md/daily/26-07-15/daily-wrap-up-2026-07-15-1006-kst_wrap_up.md)
+- [daily-wrap-up-2026-07-16-1826-kst_wrap_up.md](/Users/user/aiwork/md/daily/26-07-16/daily-wrap-up-2026-07-16-1826-kst_wrap_up.md)
 
 ## 메모
 

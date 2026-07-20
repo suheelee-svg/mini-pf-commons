@@ -1,24 +1,13 @@
 ---
-name: Android 17+ 백그라운드 오디오 재생 지원
-status: IN PROGRESS
-priority: P1
-track: A
-target: ""
-startDate: "2026-06-22"
-endDate: ""
-pic: 박보경
-domain: PLATFORM
-expectedImpact: "Android 17 단말에서 팟캐스트·오디오 학습 등 백그라운드 오디오 의존 MINI 앱의 재생 중단 방지"
-wikiUrl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=3946577078"
-jira: ""
-milestones:
-  devStart: ""
-  devEnd: ""
-  qaStart: ""
-  qaEnd: ""
+title: Android 17+ 백그라운드 오디오 재생 지원
 owner: bokyung-park
-last_updated: 2026-07-15
+last_updated: 2026-07-20
+status: IN PROGRESS
+domain: PLATFORM
+target: 
+startDate: 2026-06-22
 ---
+
 
 ## 목적
 
@@ -90,7 +79,18 @@ Android 17 Background Audio Hardening 정책 대응을 통해, Minimize 후에�
   - 이슈 시급도와 영향 유저 수 데이터 요청
   - TC 답변 대기 중
 
-## 검토 현황 (2026-07-14)
+### 2026-07-16
+
+- TC(TW MINI팀) 영향 규모 데이터 수신 ([Slack](https://group-workers-hub.slack.com/archives/C0761H8T62J/p1784077208079389?thread_ts=1780982135.816389&cid=C0761H8T62J))
+  - TW ENGR 추산: **월 약 35K 유저 영향, 사용량 증가 시 최대 45K**
+- IU 데이터로 비율 검증 (2026-06 실적 기준)
+  - TW Android MINI App 월간 유저: **약 462K**
+  - 전체 Android MINI App 월간 유저: **약 725K**
+  - **TW Android MINI 유저 대비: 35K → 약 7.6% / 45K → 약 9.7%**
+  - 전체 Android MINI 유저 대비: 약 0.5%
+  - TW 기준 약 8~10%로 무시하기 어려운 수준. Android 17 단말 보급 진행 중이므로 시간이 지날수록 비율 상승 예상
+
+## 검토 현황 (2026-07-16)
 
 | 항목 | 상태 | 담당 |
 |---|---|---|
@@ -99,13 +99,13 @@ Android 17 Background Audio Hardening 정책 대응을 통해, Minimize 후에�
 | MINI PF Dev 기술 검토 | ✅ 3가지 옵션 도출 (모두 UX 이슈 있음) | Suwa-san |
 | Chromium 공식 지원 여부 문의 | ❌ 답변 없음 → 기술 대응 불가 | Suwa-san |
 | AOS Client 담당자 구두 논의 | ✅ 출장 중 완료 — 구글 수정 없이 대응 불가 확인 | 보경님 |
-| TW TC에 시급도·영향 규모 데이터 요청 | ⏳ 답변 대기 중 | 보경님 → TC |
-| 방향 결정 | ⏸ TW 데이터 수신 후 결정 | 보경님 + 경민님 |
+| TW TC 영향 규모 데이터 수신 | ✅ 월 35K~45K (TW Android MINI 유저 대비 약 8~10%) | TC → 보경님 |
+| 방향 결정 | ⏸ 경민님과 논의 필요 | 보경님 + 경민님 |
 
 ## 다음 스텝
 
-- TC 답변 수신 대기
-- 데이터 결과에 따라 우선순위 재검토 또는 drop 결정 (경민님과 논의)
+- 영향 규모 데이터(TW 기준 약 8~10%) 바탕으로 경민님과 방향 논의
+  - Chromium 미응답 + 전체 옵션 UX 이슈 → drop 또는 장기 모니터링 여부 결정
 
 ## 참고 링크
 
@@ -115,4 +115,4 @@ Android 17 Background Audio Hardening 정책 대응을 통해, Minimize 후에�
 - TW ENGR 스터디 (dev 환경 구현 완료): https://wiki.workers-hub.com/x/h4Tj9g
 - TW 요청 스레드: https://group-workers-hub.slack.com/archives/C0761H8T62J/p1780982135816389
 
-_마지막 확인: 2026-07-14_
+_마지막 확인: 2026-07-16_
