@@ -1,4 +1,4 @@
-<!-- auto-translated: 2026-07-15 -->
+<!-- auto-translated: 2026-07-20 -->
 ---
 name: Android 17+ バックグラウンド音声再生対応
 status: IN PROGRESS
@@ -18,7 +18,7 @@ milestones:
   qaStart: ""
   qaEnd: ""
 owner: bokyung-park
-last_updated: 2026-07-15
+last_updated: 2026-07-20
 ---
 
 ## 目的
@@ -91,7 +91,18 @@ Android 17 Background Audio Hardening ポリシーへの対応を通じ、Minimi
   - 問題の緊急度と影響ユーザー数データを依頼
   - TC の回答待ち
 
-## 検討状況（2026-07-14）
+### 2026-07-16
+
+- TC（TW MINI チーム）から影響規模データを受信（[Slack](https://group-workers-hub.slack.com/archives/C0761H8T62J/p1784077208079389?thread_ts=1780982135.816389&cid=C0761H8T62J)）
+  - TW ENGR 推算：**月間約 35K ユーザーへ影響、利用拡大時は最大 45K**
+- IU データで比率を検証（2026-06 実績基準）
+  - TW Android MINI App 月間ユーザー：**約 462K**
+  - 全体 Android MINI App 月間ユーザー：**約 725K**
+  - **TW Android MINI ユーザー対比：35K → 約 7.6% / 45K → 約 9.7%**
+  - 全体 Android MINI ユーザー対比：約 0.5%
+  - TW 基準で約 8〜10% と無視しがたい水準。Android 17 端末の普及が進むにつれ比率は上昇見込み
+
+## 検討状況（2026-07-16）
 
 | 項目 | 状態 | 担当 |
 |---|---|---|
@@ -100,13 +111,13 @@ Android 17 Background Audio Hardening ポリシーへの対応を通じ、Minimi
 | MINI PF Dev の技術検討 | ✅ 3 つのオプションを導出（全て UX 問題あり） | Suwa-san |
 | Chromium 公式サポート可否の問い合わせ | ❌ 回答なし → 技術的対応不可 | Suwa-san |
 | AOS Client 担当者との口頭議論 | ✅ 出張中に完了 — Google 修正なしでは対応不可を確認 | 보경님 |
-| TW TC への緊急度・影響規模データ依頼 | ⏳ 回答待ち | 보경님 → TC |
-| 方向決定 | ⏸ TW データ受信後に決定 | 보경님 + 경민님 |
+| TW TC 影響規模データ受信 | ✅ 月 35K〜45K（TW Android MINI ユーザー対比 約 8〜10%） | TC → 보경님 |
+| 方向決定 | ⏸ 경민님と議論が必要 | 보경님 + 경민님 |
 
 ## 次のステップ
 
-- TC の回答受信待ち
-- データ結果に応じて優先順位の再検討または drop 決定（경민님と議論）
+- 影響規模データ（TW 基準 約 8〜10%）をもとに 경민님と方向を議論
+  - Chromium 無応答 ＋ 全オプションの UX 問題 → drop または長期モニタリングの要否を決定
 
 ## 参考リンク
 
@@ -116,4 +127,4 @@ Android 17 Background Audio Hardening ポリシーへの対応を通じ、Minimi
 - TW Engineering スタディ（dev 環境での実装完了）：https://wiki.workers-hub.com/x/h4Tj9g
 - TW リクエストスレッド：https://group-workers-hub.slack.com/archives/C0761H8T62J/p1780982135816389
 
-_最終確認：2026-07-14_
+_最終確認：2026-07-16_

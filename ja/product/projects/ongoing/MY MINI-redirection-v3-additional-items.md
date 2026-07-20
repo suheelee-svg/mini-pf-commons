@@ -1,4 +1,4 @@
-<!-- auto-translated: 2026-07-15 -->
+<!-- auto-translated: 2026-07-20 -->
 ---
 name: MY MINI Redirection Ver.3 — Additional Items
 status: IN PROGRESS
@@ -17,7 +17,7 @@ milestones:
   qaStart: ""
   qaEnd: ""
 owner: bokyung-park
-last_updated: 2026-07-15
+last_updated: 2026-07-20
 ---
 
 ## 関連ドキュメント
@@ -362,6 +362,28 @@ OASIS 分析が click 数基準で計算しているが、この値がセッシ�
 - 開発複雑度を確認後、**Top Page ランディング UI 改善のタイミングに合わせて進めるか、それ以降に先延ばしするか**を検討することに決定
 
 _最終確認：2026-07-10_
+
+### Dev. 議論結果（2026-07-15）
+
+関連 Slack: https://group-workers-hub.slack.com/archives/C08EQC9QZRD/p1782880054896589
+
+**短期対応：`liff_web_log` 活用 → 26.11.0 ロールアウトで迂回確認が可能**
+
+現在 client ロジック全体を変更することは困難なため、迂回する方法で確認する方向をとる。
+
+26.11.0 から client 側で `recordHistory` API 呼び出し時に `liff.liff_web_log` にログが出力されるよう実装されており、2026-07-15 のロールアウト開始により**当日から MY MINI History 経由のキャッシュ復元発生件数を確認可能**。
+
+この数値をもとにデータチーム（유진님）が session 数としてカウントできる形で分析予定。
+
+- 確認クエリ例: `select * from liff.liff_web_log where dt = '2026-07-15' and api_name = 'LiffServiceHandler.recordHistory' limit 100`
+
+**長期対応：ログ構造の根本改善 → 別途検討が必要**
+
+短期対応はあくまで迂回策であり、長期的には根本的な修正が必要という議論が出ている。
+
+- onoue-san 提案：MINI 全体の分析ログを **UTS ベースに集約**し、UTS で対応できないものだけサーバーログで補完する方針を策定
+- `liff_event_log` に `recordHistory` ログの追加実装（`page='LiffView'`、`request.utm.term='redirect'` 含む）を行えば、CBD KPI 集計ロジックの変更なしに Redirection session も含められる（工数：1 サイクル、拡張性あり）
+- ただし、event_log と UTS 間の session 数の差異、UTS の UTM ログ未保有など未解決課題が残り**追加議論予定**
 
 ---
 

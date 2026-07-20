@@ -1,4 +1,4 @@
-<!-- auto-translated: 2026-07-15 -->
+<!-- auto-translated: 2026-07-20 -->
 ---
 name: Renewed Sally Campaign
 status: QA
@@ -15,7 +15,7 @@ milestones:
   qaStart: "2026-07-28"
   qaEnd: "2026-08-24"
 owner: bokyung-park
-last_updated: 2026-07-15
+last_updated: 2026-07-20
 ---
 
 ## 目的
@@ -196,6 +196,21 @@ Wallet Planning（소라님チーム）から以下 2 件の問い合わせ → 
 - Slack：https://group-workers-hub.slack.com/archives/C08P8RNNJLE/p1783659033252529?thread_ts=1778657964.009709&cid=C08P8RNNJLE
 
 ---
+
+## 2026-07-15 状況
+
+### Universal Search 経由ユーザーのキャンペーン参加範囲の検討 → **Scope 除外に確定**
+
+- MINI Tab 開発者（suchino-san）が Universal Search チームに UTM parameter 追加実装の検討を依頼
+  - 現在 Universal Search 経由のアクセスには UTM parameter がなく、キャンペーン参加処理が不可な状態
+- Universal Search 開発者から「SLM で LIFF URL に UTM を付ければ対応可能」という意見が先に出たが、suchino-san が以下の理由で不可を確認：
+  1. Universal Search は MINI Tab 以外の Talk Tab 等でも動作 → SLM で UTM を一括で付けると MINI Tab 以外の経路のユーザーもキャンペーン対象になってしまう（MINI Tab だけに付けるロジックを SLM が実装不可）
+  2. SLM は Abyss 検索エンジンを Universal Search Server が直接呼び出す構造 → SLM 側で query parameter を追加する こと自体が構造的に困難
+- **結論：Universal Search 経由ユーザーは Sally Campaign のスコープ外**
+  - 対応するには Universal Search サーバー/クライアント側で「MINI Tab からの検索リクエスト」であることを検知して UTM を付ける別途作業が必要だが、今回のキャンペーンスケジュール内の対応範囲外と判断
+- 보경님が Search PM に背景を共有済み（cc. 소정님）
+- Slack: https://group-workers-hub.slack.com/archives/C08P98ADE8Y/p1784104395929499?thread_ts=1784102733.538979&cid=C08P98ADE8Y
+
 
 ## 参考リンク
 

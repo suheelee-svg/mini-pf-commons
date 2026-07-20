@@ -1,11 +1,11 @@
-<!-- auto-translated: 2026-07-16 -->
+<!-- auto-translated: 2026-07-20 -->
 ---
 title: Metadata Enrichment
 owner: Jean.sjkim
-last_updated: 2026-07-16
+last_updated: 2026-07-20
 status: DEV REVIEW
 domain: PLATFORM
-target: 26.15.0 (TBD)
+target: 2026/08/M
 startDate: 2026-07-15
 endDate: 2026-08-26
 ---
@@ -17,9 +17,9 @@ endDate: 2026-08-26
 - PIC: `김소정`
 - Document Category: `企画仕様 / 状態追跡 / ヒストリー基準文書`
 - Target Reader: `企画 / 開発 / QA / CBD 運営`
-- Primary Source: [LINE MINI PF - Data Platform - Metadata Enrichment](https://wiki.workers-hub.com/pages/viewpage.action?pageId=3854116559) (`pageId=3854116559`, `v41`)
-- Source Updated At: `2026-07-16 Slack 基準 開発 2026-07-15 開始、2026-08-26 LIFF server release 目標を反映`
-- スキル実行日: `260716`
+- Primary Source: [LINE MINI PF - Data Platform - Metadata Enrichment](https://wiki.workers-hub.com/pages/viewpage.action?pageId=3854116559) (`pageId=3854116559`, `v46`)
+- Source Updated At: `2026-07-20 KST 確認基準: primary wiki v46 / 260720 Updated 누락 사양 반映`
+- スキル実行日: `260720`
 
 ## スキル実行時更新1行要約
 
@@ -32,7 +32,7 @@ endDate: 2026-08-26
 | 項目 | 内容 |
 | --- | --- |
 | 現在の状態 | `DEV REVIEW` |
-| ターゲット | `26.15.0 (TBD)` |
+| ターゲット | `2026/08/M` |
 | 開発日程 | `2026-07-15 開始`、`2026-08-26 配布目標` |
 | 今回の範囲 | `Description / Category migration`、`既存 Active MINI App backfill`、`推薦 pool 拡大` |
 | 除外 / 分離 | `Text Badge migration 除外`、`Trending Now 推薦ロジック / 自動ソートは別プロジェクトに分離` |
@@ -61,7 +61,7 @@ endDate: 2026-08-26
 - 今回のプロジェクトの推薦関連の直接範囲は `推薦対象 pool 拡大` までに限定
 - Trending Now 推薦ロジック、自動ソート、順位決定方式は別プロジェクトに分離
 - `Phase 2` の新規メタデータ拡張は直接実装外の後続範囲
-- `Target Version` は `26.15.0 (TBD)` に更新されており、段階別反映基準と一部 `DEV CHECK / TBD` 値は未確定状態
+- `Target Version` は `2026/08/M` に更新されており、段階別反映基準と一部 `DEV CHECK / TBD` 値は未確定状態
 
 ## 状態現況
 

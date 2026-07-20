@@ -1,4 +1,4 @@
-<!-- auto-translated: 2026-07-15 -->
+<!-- auto-translated: 2026-07-20 -->
 ---
 name: DAR API (Declared Age Rating)
 status: DESIGN
@@ -15,7 +15,7 @@ milestones:
   qaStart: "2026-08-14"
   qaEnd: "2026-08-28"
 owner: yongmin-kim
-last_updated: 2026-07-15
+last_updated: 2026-07-20
 ---
 
 ## 関連文書
@@ -278,7 +278,9 @@ Apple MAPP（Mini App Partner Program）要件への対応 — ユーザー年�
 ### Phase 1 — 事前準備
 
 - [x] Apple Entitlement 確認完了 — 別途申請不要。App Config ダッシュボードのON/OFF（現在OFF）。開発着手時に hayaishi-san CC + sungmin.p に ON を依頼（2026-05-26）
-- [x] XLT 要請完了 — 同意モーダル・事前説明UI・拒否案内テキスト（UXWL-2672、2026-07-10、担当者着手水曜日、**完了 7/28 予定**）
+- [x] XLT 依頼完了 — 同意モーダル・事前説明UI・拒否案内テキスト（UXWL-2672、2026-07-10、윤하연님着手水曜日、**完了 7/28 予定**）
+- [x] **LIFF PJ Epic チケット作成** — [LIFF-1549](https://jira.workers-hub.com/browse/LIFF-1549) 作成完了、Toda-san 回答済み（2026-07-16）
+- [ ] **LIFF 修正バージョン `202608/M` チケットに LIFF-1549 Epic LINK 追加** → Toda-san 追加依頼（2026-07-16）
 - [x] UTS ログ設計 — DAR 同意率/拒否率のトラッキング（スペックWiki UTS セクション反映完了、Maru-san レビュー依頼完了 2026-07-02）
 - [ ] JIRA Plan BTS 登録 — Motivation + OKR 含む
 
@@ -326,7 +328,13 @@ Apple MAPP（Mini App Partner Program）要件への対応 — ユーザー年�
 
 ## 進行ログ
 
-_最終確認: 2026-07-03（スペックWiki 用語整備、担当者テーブルの同期）_
+_最終確認: 2026-07-16 午後（LIFF-1549 Epic 作成完了、202608/M LINK 追加依頼を受信）_
+
+- **2026-07-16 午後**: Yongmin が LIFF PJ に DAR Epic チケット **LIFF-1549** を作成完了 → Toda-san スレッドに回答。Toda-san が kamsahamnida リアクション。Toda-san の追加依頼：LIFF 修正バージョン `202608/M` チケットにも LIFF-1549 Epic LINK を追加してほしいとの依頼を受信。
+- **2026-07-16**: Toda-san（U05T9NVDMQA）が team-mini_platform の DAR QA schedule スレッドで v26.14.0 QA 暫定担当確定の回答。他複数 QA との重複により後日調整の可能性あり。LIFF PJ 側に Epic チケット作成 ＋ implement ticket LINK 依頼を受信。Kudo-san gotit4 リアクション確認。→ **096 Slack TODO**
+- **2026-07-15**: Apple Japan Toyama-san が MAPP 申請準備のための社内共有目的で ①ACA API ②DAR API ③Consumption API のリリース日＋MAPP 申請予定日を問い合わせるメールを送付。Matsumoto-san が Hayaishi-san・Kudo-san・Yongmin に共有。Yongmin が即座に回答：Consumption API ＝ Refund 機能でなく IAP 課金サーバー開発予定（ユーザー側の変更なし）。Matsumoto-san とリリース日確認後に Toyama-san に回答予定。Hayaishi-san が MAPP 申請完了可否を再確認する回答予定。→ **091 Slack TODO 確認項目**
+
+_（2026-07-03 ログは以下）_
 
 - **2026-07-03（午後）**: [Claude Code 作業]
   - スペックWiki（4149086259）韓国語読みの英語用語 → 英語原文に一括置換完了（v123→v124）。計44件: bottom sheet・popup・modal・trigger・flag・cache・error・parameter。XLT KO列の user-facing テキスト（「다음 iOS 팝업에서 허용을 누르면」）は保存。

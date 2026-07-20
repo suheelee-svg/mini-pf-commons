@@ -1,4 +1,4 @@
-<!-- auto-translated: 2026-07-16 -->
+<!-- auto-translated: 2026-07-20 -->
 ---
 name: "Universal Search (Phase 2)"
 status: "DESIGN"
@@ -9,7 +9,7 @@ pic: "김소정"
 domain: "PLATFORM"
 expectedImpact: "SLM依存の縮小とMINI APIベースの検索・推薦運用の一元化、ソート・メタデータ改善によるMINI探索効率・流入強化"
 wikiUrl: "https://wiki.workers-hub.com/pages/viewpage.action?pageId=4062650936"
-last_updated: 2026-07-16
+last_updated: 2026-07-20
 milestones:
   devStart: ""
   devEnd: ""
@@ -25,12 +25,12 @@ milestones:
 - Document Category: `企画仕様 / 状態追跡 / 履歴基準文書`
 - Target Reader: `企画 / 開発 / QA / 検索運用 / MINI PF Server / Universal Search`
 - Primary Source: [MINI PF - Universal Search (Phase2)_MINI Search Enhancement](https://wiki.workers-hub.com/pages/viewpage.action?pageId=4062650936) (`pageId=4062650936`, `v47`)
-- Source Updated At: `2026-07-16 KST確認基準: primary wiki v47 / Specification原文の番号構造を反映`
-- スキル実行日: `260716`
+- Source Updated At: `2026-07-20 KST確認基準: primary wiki v47 維持 / 先週 wrap-up セクション反映`
+- スキル実行日: `260720`
 
 ## スキル実行時の更新1行要約
 
-- `v47基準でPhase 2はMINIとUniversal Searchを分離せず共通構造で進め、SpecificationのScopeとDetailをPath / Spec No基準で再反映`
+- `v47基準でPhase 2はMINIとUniversal Searchを分離せず共通構造で進め、今回の更新は先週のAPI文書受領 / kick-off共有 / UTM follow-upを週次セクションに反映`
 
 ## 一目で確認
 
@@ -601,6 +601,27 @@ Entry Pageに新規推薦MINI UIを追加する案は除外されたが、既存
 | [Slack: Search Phase 2 Proposal thread](https://group-workers-hub.slack.com/archives/C08P98ADE8Y/p1782107244742379?thread_ts=1782107057.023599&cid=C08P98ADE8Y) | 6/16会議後の方向再共有 | 現在のMINI x Universal Search関係を維持し、両方の検索体験を同時改善する方向を共有 | Highlighting / Category Sub-tab除外、メタデータ / 推薦結果API / ソート改善維持 |
 | [Slack: API文書共有thread](https://group-workers-hub.slack.com/archives/C08P98ADE8Y/p1783989741850399) | MINI API資料共有 | 実装メモwikiとSLM -> MINI API migration wiki共有 | 最終API schema整理が必要、`現在確認ポイント` |
 | [Slack: デザイン日程確認thread](https://group-workers-hub.slack.com/archives/C08DKSGGEES/p1784022782970799?thread_ts=1777423744.546399&cid=C08DKSGGEES) | デザインguide日程 | 2026-07-31デザイン初案共有、2026年8月第2週guide提供可能性確認 | 開発日程協議の先行条件、`状態現況`、`次のアクション` |
+
+## 先週の業務 / 今週やること
+
+- 基準週: `2026-07-13 〜 2026-07-17`
+- 更新時刻: `2026-07-20 09:04 KST`
+
+### 先週の業務
+- `2026-07-14`: Phase 2参考用`MINI API`関連文書の場所を確認
+- `2026-07-15`: `LIFF-890: Setup MINI search`、`SLM -> MINI API migration`文書受領
+- `2026-07-16`: kick-off反映版をSearch / QA / デザイン / サーバー担当者に共有
+- `2026-07-16`: デザイン初案7月末、デザインガイド8月第2週目標とserver sync-upフローを整理
+
+### 今週やること
+- 受領したMINI API文書とPhase 2要件の紐付け確認
+- UTM Parameterの範囲をBokyungさんと整理後、Universal Search側の後続対応の要否を回答
+- API spec受領後にserver日程とtarget versionを算定
+
+### 週次根拠ファイル
+- [daily-wrap-up-2026-07-14-1800-kst_wrap_up.md](/Users/user/aiwork/md/daily/26-07-14/daily-wrap-up-2026-07-14-1800-kst_wrap_up.md)
+- [daily-wrap-up-2026-07-15-1006-kst_wrap_up.md](/Users/user/aiwork/md/daily/26-07-15/daily-wrap-up-2026-07-15-1006-kst_wrap_up.md)
+- [daily-wrap-up-2026-07-16-1826-kst_wrap_up.md](/Users/user/aiwork/md/daily/26-07-16/daily-wrap-up-2026-07-16-1826-kst_wrap_up.md)
 
 ## メモ
 

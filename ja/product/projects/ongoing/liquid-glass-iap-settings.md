@@ -1,7 +1,7 @@
-<!-- auto-translated: 2026-07-15 -->
+<!-- auto-translated: 2026-07-20 -->
 ---
 name: "Liquid Glass - IAP Settings Theme Support"
-status: "DEV"
+status: "QA"
 target: "26.12.0"
 startDate: "2026-06-16"
 endDate: "2026-07-29"
@@ -16,7 +16,7 @@ milestones:
   qaStart: "2026-07-14"
   qaEnd: "2026-07-29"
 owner: yongmin-kim
-last_updated: 2026-07-15
+last_updated: 2026-07-20
 ---
 
 # Liquid Glass - IAP Settings Theme Support

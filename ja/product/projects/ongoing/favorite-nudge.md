@@ -1,8 +1,8 @@
-<!-- auto-translated: 2026-07-15 -->
+<!-- auto-translated: 2026-07-20 -->
 ---
 title: "Favorite Nudge PRD"
 owner: yongmin-kim
-commons_last_updated: 2026-07-03
+commons_last_updated: 2026-07-20
 name: Favorite Nudge
 status: IN PROGRESS
 target: "26.14.0"
@@ -363,11 +363,11 @@ Favorite Nudge 条件に同時該当する場合は **Favorite Nudge 優先** (�
 
 ### 🟡 Phase 1: Design 完了 (~ 6/30)
 
-- [ ] **デザインガイド完了確認** (윤정님、6/30 締め切り) — Accessibility 検収含む
+- [ ] **デザインガイド完了確認** (윤정님) — Accessibility 検収含む。**Darkmode ガイドを別途追加中 — 7/22 完了予定** (주윤정님 2026-07-16 回答)
 - [x] **Android 戻るボタン動作** — Dismiss 処理確定。スペック Wiki 反映完了 (2026-06-30)
 - [ ] **スペック Wiki 更新** — Post-add モーション URL scheme、unique ID 方式(`v1_<liffId>_<basicSearchId>`) 反映。Reach 再算定(swipe dismiss 含む)反映
-- [ ] **[PIA] 事前検討依頼** — UTS ログ(トリガー条件・クリック行動)の新規収集に該当。`#pia-pm` チャンネル Slack 問い合わせ
-- [ ] **[XLT] ポップアップ文言の多言語翻訳依頼** — 最大文字数確認を含む。翻訳完了前に QA 日程固定禁止
+- [ ] **[PIA] 事前検討依頼** — UTS ログ（トリガー条件・クリック行動）の新規収集に該当。`#pia-pm` チャンネル Slack 問い合わせ。**PIA 検討ポイントを開発チーム（Ogawa/Morikubo/Onoue）に共有完了（2026-07-16）— 回答待ち後に PIA 申請可否を判断**
+- [x] **[XLT] ポップアップ文言の多言語翻訳依頼** — UXWL-2689 作成、XLT Request Wiki（4453735982）作成、pj-mini-localization 送付完了（2026-07-15）。Key 7/24 / All 7/31。**言語範囲：19 言語全体確定**（2026-07-16、Ted さん MINI PF ポリシー基準）
 - [ ] **[デバイス対応] Dark mode 非対応確定** — Full Screen ポップアップ基準、スペック反映完了
 - [ ] **[特許/商標権] 検討依頼** — Nudge UI パターン対象、知的財産部への依頼
 
@@ -431,7 +431,9 @@ Favorite Nudge 条件に同時該当する場合は **Favorite Nudge 優先** (�
 
 ## 進行ログ
 
-_最終確認: 2026-07-03_
+_最終確認: 2026-07-15_
+
+- **2026-07-15**: XLT 翻訳依頼完了 — UXWL-2689 作成、XLT Request Wiki（4453735982、[LINE MINI app] 配下）作成（6 つのキー：ポップアップメイン/サブ/CTA Add/CTA Dismiss＋エラーメッセージ/確認ボタン）、スペック Wiki UXLT 行を更新（v198）、pj-mini-localization チャンネルへ送付完了。デッドライン：Key 7/24 / All 7/31
 
 - **2026-07-03**: Decision Criteria 内部議論完了 (경민님 協働)。co-Success として Favorite App CTR 追加、Stage 2 Follow-up Monitoring に変更 (pass/fail 基準なしで方向性モニタリングのみ)、Scenarios テーブル追加。Wiki v185 反映完了。유진님 に変更内容を共有し CTR 基準値の協議を依頼
 - **2026-07-01**: [오가와상] Q1 エラーケース — エラーポップアップ + ローディング disabled 方式でスペック確定。Wiki 反映完了、윤정님 UI 作業依頼、오가와상 開発確認依頼中
