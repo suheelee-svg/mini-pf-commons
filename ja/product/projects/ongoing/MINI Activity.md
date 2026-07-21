@@ -1,4 +1,4 @@
-<!-- auto-translated: 2026-07-15 -->
+<!-- auto-translated: 2026-07-21 -->
 ---
 name: MINI Activity  # renamed from MINI Noti Hub
 status: DESIGN
@@ -160,6 +160,10 @@ Phase 1 検討候補 3 案をインタラクティブな試案として実装。
   - プロジェクト名 **MINI Noti Hub → MINI Activity** に変更
   - 連携データを段階別に分離：**Phase 1**（AOA パース基盤、予約リマインダー・History）/ **Phase 2**（リアルタイム状態、Live Activity + MINI Tab バナー）— Workshop で経民님の共有基準で最終確定
   - Field Research 結果整理完了後 Phase 1 対象サービス範囲および UX フロー詳細再検討予定
+- **7/14** Family Service（LINE Beauty / LINE 注文）Phase 1 包含可否 — Nakamura-san（CBD）に Wiki 基準で SaaS 側確認依頼完了 → SaaS 側回答待ち
+- **7/20** Phase 1 詳細内容整理完了 — AOA 共通 template 必須フィールド値、連携 Scope、バナー表示ロジック、History ページ考慮事項を含む。Wiki に記載完了（[MINI Activity_Phase 1](https://wiki.workers-hub.com/display/CommunicationCompany/MINI+Activity_Phase+1)）
+  - UX チーム（スラ님）に Phase 1 議論依頼 Slack 共有完了
+  - **7/22（水）16 時 UX MTG 予定** — MINI Tab Reminder バナーおよび History Page 必須フィールド値議論後 Dev. Feasibility レビュー並列進行予定
 
 ## 関連 Slack 議論
 
