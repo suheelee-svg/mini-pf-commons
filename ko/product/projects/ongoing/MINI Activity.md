@@ -1,22 +1,12 @@
 ---
-name: MINI Activity  # renamed from MINI Noti Hub
+title: MINI Activity
+owner: bokyung-park
+last_updated: 2026-07-21
 status: DESIGN
-target: 26.15.0 (TBD)
+domain: PLATFORM
+target: "26.15.0 (TBD)"
 startDate: "2026-05-13"
 endDate: ""
-pic: 박보경
-domain: PLATFORM
-expectedImpact: ""
-wikiUrl: "https://wiki.workers-hub.com/pages/viewpage.action?spaceKey=CommunicationCompany&title=Product+Brief%3A+MINI+Notification+Hub"
-prdUrl: ""
-jiraUrl: "https://jira.workers-hub.com/browse/LINEPLAN-82713"
-milestones:
-  devStart: ""
-  devEnd: ""
-  qaStart: ""
-  qaEnd: ""
-owner: bokyung-park
-last_updated: 2026-07-15
 ---
 
 ## 관련 문서
@@ -159,6 +149,10 @@ Phase 1 검토 후보 3개 안을 인터랙티브 시안으로 구현. 별도 re
   - 프로젝트명 **MINI Noti Hub → MINI Activity** 로 변경
   - 연동 데이터를 단계별로 분리: **Phase 1** (AOA 파싱 기반, 예약 리마인더·History) / **Phase 2** (실시간 상태, Live Activity + MINI Tab 배너) — Workshop에서 경민님 공유 기준으로 최종 확정
   - Field Research 결과 정리 완료 후 Phase 1 대상 서비스 범위 및 UX Flow 상세 재검토 예정
+- **7/14** Family Service (LINE Beauty / LINE 주문) Phase 1 포함 여부 — Nakamura-san(CBD)에 Wiki 기준으로 SaaS측 확인 요청 완료 → SaaS측 응답 대기 중
+- **7/20** Phase 1 상세 내용 정리 완료 — AOA 공통 template 필수 필드값, 연동 Scope, 배너 노출 로직, History 페이지 고려사항 포함. Wiki에 기재 완료 ([MINI Activity_Phase 1](https://wiki.workers-hub.com/display/CommunicationCompany/MINI+Activity_Phase+1))
+  - UX 팀(슬아님)에 Phase 1 논의 요청 Slack 공유 완료
+  - **7/22(수) 16시 UX MTG 예정** — MINI Tab Reminder 배너 및 History Page 필수 필드값 논의 후 Dev. Feasibility 리뷰 병렬 진행 예정
 
 ## 관련 Slack 논의
 
